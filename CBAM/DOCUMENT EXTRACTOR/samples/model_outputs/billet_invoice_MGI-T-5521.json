@@ -1,0 +1,294 @@
+{
+  "parties": {
+    "supplier_name": {
+      "found": true,
+      "value": "Gobindgarh Ispat Pvt Ltd (Sample)",
+      "evidence": {
+        "page": 1,
+        "source_text": "Gobindgarh Ispat Pvt Ltd (Sample)",
+        "box": {
+          "x0": 98.2,
+          "y0": 117.5,
+          "x1": 591.4,
+          "y1": 149.0
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "supplier_gstin": {
+      "found": true,
+      "value": "03AAGCI7531M1ZF",
+      "evidence": {
+        "page": 1,
+        "source_text": "GSTIN: 03AAGCI7531M1ZF",
+        "box": {
+          "x0": 98.2,
+          "y0": 192.2,
+          "x1": 388.4,
+          "y1": 215.1
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "supplier_address": {
+      "found": true,
+      "value": "Works: Village Ambe Majra, Mandi Gobindgarh 147301, Punjab",
+      "evidence": {
+        "page": 1,
+        "source_text": "Works: Village Ambe Majra, Mandi Gobindgarh 147301, Punjab",
+        "box": {
+          "x0": 98.2,
+          "y0": 159.5,
+          "x1": 711.6,
+          "y1": 182.4
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "buyer_name": {
+      "found": true,
+      "value": "Gobind Steel Re-Rolling Mills (Sample)",
+      "evidence": {
+        "page": 1,
+        "source_text": "Gobind Steel Re-Rolling Mills (Sample)",
+        "box": {
+          "x0": 98.2,
+          "y0": 370.1,
+          "x1": 523.6,
+          "y1": 395.8
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "buyer_gstin": {
+      "found": true,
+      "value": "03AAHFG4321P1ZE",
+      "evidence": {
+        "page": 1,
+        "source_text": "GSTIN: 03AAHFG4321P1ZE",
+        "box": {
+          "x0": 98.2,
+          "y0": 440.4,
+          "x1": 393.3,
+          "y1": 463.3
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "invoice_number": {
+      "found": true,
+      "value": "MGI/T/5521",
+      "evidence": {
+        "page": 1,
+        "source_text": "Invoice No: MGI/T/5521",
+        "box": {
+          "x0": 981.5,
+          "y0": 121.9,
+          "x1": 1274.7,
+          "y1": 147.6
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "invoice_date": {
+      "found": true,
+      "value": "2026-10-09",
+      "evidence": {
+        "page": 1,
+        "source_text": "Invoice Date: 09/10/2026",
+        "box": {
+          "x0": 981.5,
+          "y0": 160.1,
+          "x1": 1267.9,
+          "y1": 185.8
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "irn": {
+      "found": true,
+      "value": "a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2",
+      "evidence": {
+        "page": 1,
+        "source_text": "IRN: a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2",
+        "box": {
+          "x0": 98.2,
+          "y0": 276.2,
+          "x1": 799.9,
+          "y1": 296.3
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "eway_bill_number": {
+      "found": true,
+      "value": "3412 7781 4410",
+      "evidence": {
+        "page": 1,
+        "source_text": "E-Way Bill: 3412 7781 4410",
+        "box": {
+          "x0": 981.5,
+          "y0": 198.2,
+          "x1": 1322.5,
+          "y1": 224.0
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "vehicle_number": {
+      "found": true,
+      "value": "PB23J8812",
+      "evidence": {
+        "page": 1,
+        "source_text": "Vehicle No: PB23J8812",
+        "box": {
+          "x0": 981.5,
+          "y0": 236.4,
+          "x1": 1272.0,
+          "y1": 262.2
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    }
+  },
+  "lines": [
+    {
+      "description": {
+        "found": true,
+        "value": "MS Billets 100x100 mm, Fe 500D",
+        "evidence": {
+          "page": 1,
+          "source_text": "MS Billets 100x100 mm, Fe 500D",
+          "box": {
+            "x0": 163.6,
+            "y0": 555.0,
+            "x1": 488.5,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72071920",
+        "evidence": {
+          "page": 1,
+          "source_text": "72071920",
+          "box": {
+            "x0": 681.6,
+            "y0": 555.0,
+            "x1": 778.6,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "grade": {
+        "found": true,
+        "value": "Fe 500D",
+        "evidence": {
+          "page": 1,
+          "source_text": "MS Billets 100x100 mm, Fe 500D",
+          "box": {
+            "x0": 163.6,
+            "y0": 555.0,
+            "x1": 488.5,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.92
+      },
+      "quantity": {
+        "found": true,
+        "value": 250.36,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "250.360 MT",
+          "box": {
+            "x0": 817.9,
+            "y0": 555.0,
+            "x1": 1013.0,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "rate_inr": {
+        "found": true,
+        "value": 44200.0,
+        "unit": "Rs.",
+        "evidence": {
+          "page": 1,
+          "source_text": "44,200.00",
+          "box": {
+            "x0": 1090.6,
+            "y0": 555.0,
+            "x1": 1187.6,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "taxable_value_inr": {
+        "found": true,
+        "value": 11065912.0,
+        "unit": "Rs.",
+        "evidence": {
+          "page": 1,
+          "source_text": "1,10,65,912.00",
+          "box": {
+            "x0": 1381.3,
+            "y0": 555.0,
+            "x1": 1526.8,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "precursor_type": "billet",
+      "heat_numbers": [
+        "H24-1187",
+        "H24-1188",
+        "H24-1191"
+      ]
+    }
+  ],
+  "mill_test_certificate_refs": [
+    "MTC/2026/10/0457",
+    "MTC/2026/10/0458"
+  ],
+  "total_invoice_value_inr": {
+    "found": true,
+    "value": 13057776.16,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "Invoice Total (Rs.): 1,30,57,776.16",
+      "box": {
+        "x0": 981.5,
+        "y0": 724.6,
+        "x1": 1526.8,
+        "y1": 750.4
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  }
+}

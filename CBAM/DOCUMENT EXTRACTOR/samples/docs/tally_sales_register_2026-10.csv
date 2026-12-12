@@ -1,0 +1,7 @@
+Date,Voucher No,Party Name,Country,Item,HSN/SAC,Quantity,Unit,Amount (INR)
+03-10-2026,GSRM/EXP/101,Rhein Stahlhandel GmbH (Sample),Germany,TMT Bar Fe 500D 12 mm,72142090,120.450,MT,6812000.00
+08-10-2026,GSRM/EXP/102,Acciai Veneto S.r.l. (Sample),Italy,MS Angle 50x50x5,72162100,64.200,MT,3711000.00
+11-10-2026,GSRM/DOM/877,Doaba Builders (Sample),India,TMT Bar Fe 500D 16 mm,72142090,35.000,MT,1925000.00
+17-10-2026,GSRM/EXP/103,Gulf Rebar Trading LLC (Sample),United Arab Emirates,TMT Bar Fe 500D 16 mm,72142090,88.000,MT,4840000.00
+25-10-2026,GSRM/EXP/104,Maas Staal B.V. (Sample),Netherlands,TMT Bar Fe 500D 12 mm,72142090,42.750,MT,2416000.00
+,,Grand Total,,,,350.400,MT,19704000.00

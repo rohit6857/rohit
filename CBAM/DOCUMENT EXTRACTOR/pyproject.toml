@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cbam-extractor"
+version = "0.1.0"
+description = "Extract auditable CBAM activity data from Indian steel exporters' documents with Claude"
+requires-python = ">=3.10"
+dependencies = [
+  "anthropic>=2.20",
+  "pydantic>=2.7",
+  "pdfplumber>=0.11",
+  "pypdfium2>=4.30",
+  "pillow>=10",
+  "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "reportlab>=4"]
+
+[project.scripts]
+cbam-extract = "cbam_extractor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls the Claude API (needs ANTHROPIC_API_KEY or `ant auth login`)"]

@@ -1,0 +1,315 @@
+{
+  "discom_name": {
+    "found": true,
+    "value": "Sample Power Distribution Corporation Ltd",
+    "evidence": {
+      "page": 1,
+      "source_text": "SAMPLE POWER DISTRIBUTION CORPORATION LTD",
+      "box": {
+        "x0": 75.1,
+        "y0": 65.6,
+        "x1": 769.1,
+        "y1": 94.0
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "consumer_number": {
+    "found": true,
+    "value": "LS-3021-004417",
+    "evidence": {
+      "page": 1,
+      "source_text": "Consumer No: LS-3021-004417",
+      "box": {
+        "x0": 75.1,
+        "y0": 155.6,
+        "x1": 390.0,
+        "y1": 175.3
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "consumer_name": {
+    "found": true,
+    "value": "Gobind Steel Re-Rolling Mills (Sample)",
+    "evidence": {
+      "page": 1,
+      "source_text": "Name: Gobind Steel Re-Rolling Mills (Sample)",
+      "box": {
+        "x0": 75.1,
+        "y0": 186.9,
+        "x1": 575.5,
+        "y1": 206.6
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "premises_address": {
+    "found": true,
+    "value": "Plot 41, Focal Point Phase VIII, Ludhiana 141010",
+    "evidence": {
+      "page": 1,
+      "source_text": "Address: Plot 41, Focal Point Phase VIII, Ludhiana 141010",
+      "box": {
+        "x0": 75.1,
+        "y0": 218.1,
+        "x1": 660.1,
+        "y1": 237.8
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "bill_number": {
+    "found": true,
+    "value": "LDH/LS/26/10/88213",
+    "evidence": {
+      "page": 1,
+      "source_text": "Bill No: LDH/LS/26/10/88213",
+      "box": {
+        "x0": 687.9,
+        "y0": 155.6,
+        "x1": 988.3,
+        "y1": 175.3
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "bill_date": {
+    "found": true,
+    "value": "2026-11-02",
+    "evidence": {
+      "page": 1,
+      "source_text": "Bill Date: 02/11/2026",
+      "box": {
+        "x0": 687.9,
+        "y0": 186.9,
+        "x1": 906.9,
+        "y1": 206.6
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "billing_period_start": {
+    "found": true,
+    "value": "2026-09-28",
+    "evidence": {
+      "page": 1,
+      "source_text": "Previous Reading (28/09/2026):",
+      "box": {
+        "x0": 75.1,
+        "y0": 372.3,
+        "x1": 340.0,
+        "y1": 392.0
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "billing_period_end": {
+    "found": true,
+    "value": "2026-10-28",
+    "evidence": {
+      "page": 1,
+      "source_text": "Current Reading (28/10/2026):",
+      "box": {
+        "x0": 75.1,
+        "y0": 403.5,
+        "x1": 329.5,
+        "y1": 423.2
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "tariff_category": {
+    "found": true,
+    "value": "LS - Large Supply Industrial",
+    "evidence": {
+      "page": 1,
+      "source_text": "Category: LS - Large Supply Industrial",
+      "box": {
+        "x0": 75.1,
+        "y0": 249.3,
+        "x1": 481.7,
+        "y1": 269.1
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "contract_demand_kva": {
+    "found": true,
+    "value": 1850,
+    "unit": "kVA",
+    "evidence": {
+      "page": 1,
+      "source_text": "Contract Demand: 1,850 kVA",
+      "box": {
+        "x0": 687.9,
+        "y0": 249.3,
+        "x1": 962.1,
+        "y1": 269.1
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "meter_number": {
+    "found": true,
+    "value": "PSM-77120934",
+    "evidence": {
+      "page": 1,
+      "source_text": "Meter No: PSM-77120934",
+      "box": {
+        "x0": 75.1,
+        "y0": 341.0,
+        "x1": 380.6,
+        "y1": 360.7
+      },
+      "cell": ""
+    },
+    "confidence": 0.82
+  },
+  "multiplying_factor": {
+    "found": true,
+    "value": 20,
+    "unit": "",
+    "evidence": {
+      "page": 1,
+      "source_text": "Multiplying Factor: 20",
+      "box": {
+        "x0": 687.9,
+        "y0": 341.0,
+        "x1": 917.3,
+        "y1": 360.7
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "previous_reading_kwh": {
+    "found": true,
+    "value": 451230,
+    "unit": "",
+    "evidence": {
+      "page": 1,
+      "source_text": "Previous Reading (28/09/2026): 4,51,230",
+      "box": {
+        "x0": 75.1,
+        "y0": 372.3,
+        "x1": 687.9,
+        "y1": 392.0
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "current_reading_kwh": {
+    "found": true,
+    "value": 513510,
+    "unit": "",
+    "evidence": {
+      "page": 1,
+      "source_text": "Current Reading (28/10/2026): 5,13,510",
+      "box": {
+        "x0": 75.1,
+        "y0": 403.5,
+        "x1": 687.9,
+        "y1": 423.2
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "units_consumed_kwh": {
+    "found": true,
+    "value": 1245600,
+    "unit": "kWh",
+    "evidence": {
+      "page": 1,
+      "source_text": "Units Consumed (kWh): 12,45,600",
+      "box": {
+        "x0": 75.1,
+        "y0": 434.8,
+        "x1": 687.9,
+        "y1": 454.5
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "units_consumed_kvah": {
+    "found": true,
+    "value": 1311158,
+    "unit": "kVAh",
+    "evidence": {
+      "page": 1,
+      "source_text": "kVAh Consumed: 13,11,158",
+      "box": {
+        "x0": 75.1,
+        "y0": 466.0,
+        "x1": 687.9,
+        "y1": 485.7
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "open_access_units_kwh": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0.0,
+        "y0": 0.0,
+        "x1": 0.0,
+        "y1": 0.0
+      },
+      "cell": ""
+    },
+    "confidence": 0.0
+  },
+  "captive_or_solar_units_kwh": {
+    "found": true,
+    "value": 18400,
+    "unit": "kWh",
+    "evidence": {
+      "page": 1,
+      "source_text": "Solar Net-Metered Units (kWh): 18,400",
+      "box": {
+        "x0": 75.1,
+        "y0": 497.3,
+        "x1": 687.9,
+        "y1": 517.0
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  },
+  "total_amount_inr": {
+    "found": true,
+    "value": 9840240.0,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "Total Amount Payable (Rs.): 98,40,240.00",
+      "box": {
+        "x0": 75.1,
+        "y0": 718.1,
+        "x1": 687.9,
+        "y1": 737.8
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "parties": {
+    "supplier_name": {
+      "found": true,
+      "value": "Shakti Coal Traders (Sample)",
+      "evidence": {
+        "page": 1,
+        "source_text": "Shakti Coal Traders (Sample)",
+        "box": {
+          "x0": 98.2,
+          "y0": 117.5,
+          "x1": 514.8,
+          "y1": 149.0
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "supplier_gstin": {
+      "found": true,
+      "value": "03ABDFS2468Q1ZQ",
+      "evidence": {
+        "page": 1,
+        "source_text": "GSTIN: 03ABDFS2468Q1ZQ",
+        "box": {
+          "x0": 98.2,
+          "y0": 192.2,
+          "x1": 395.7,
+          "y1": 215.1
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "supplier_address": {
+      "found": true,
+      "value": "Yard 7, G.T. Road, Mandi Gobindgarh 147301, Punjab",
+      "evidence": {
+        "page": 1,
+        "source_text": "Yard 7, G.T. Road, Mandi Gobindgarh 147301, Punjab",
+        "box": {
+          "x0": 98.2,
+          "y0": 159.5,
+          "x1": 625.6,
+          "y1": 182.4
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "buyer_name": {
+      "found": true,
+      "value": "Gobind Steel Re-Rolling Mills (Sample)",
+      "evidence": {
+        "page": 1,
+        "source_text": "Gobind Steel Re-Rolling Mills (Sample)",
+        "box": {
+          "x0": 98.2,
+          "y0": 370.1,
+          "x1": 523.6,
+          "y1": 395.8
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "buyer_gstin": {
+      "found": true,
+      "value": "03AAHFG4321P1ZE",
+      "evidence": {
+        "page": 1,
+        "source_text": "GSTIN: 03AAHFG4321P1ZE",
+        "box": {
+          "x0": 98.2,
+          "y0": 440.4,
+          "x1": 393.3,
+          "y1": 463.3
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "invoice_number": {
+      "found": true,
+      "value": "SCT/2026-27/1142",
+      "evidence": {
+        "page": 1,
+        "source_text": "Invoice No: SCT/2026-27/1142",
+        "box": {
+          "x0": 981.5,
+          "y0": 121.9,
+          "x1": 1352.4,
+          "y1": 147.6
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "invoice_date": {
+      "found": true,
+      "value": "2026-10-14",
+      "evidence": {
+        "page": 1,
+        "source_text": "Invoice Date: 14/10/2026",
+        "box": {
+          "x0": 981.5,
+          "y0": 160.1,
+          "x1": 1267.9,
+          "y1": 185.8
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "irn": {
+      "found": true,
+      "value": "8f1c2a9e44b07d3365e1f0b9c2d7a6e5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9",
+      "evidence": {
+        "page": 1,
+        "source_text": "IRN: 8f1c2a9e44b07d3365e1f0b9c2d7a6e5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9",
+        "box": {
+          "x0": 98.2,
+          "y0": 276.2,
+          "x1": 805.2,
+          "y1": 296.3
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "eway_bill_number": {
+      "found": true,
+      "value": "3412 7788 9021",
+      "evidence": {
+        "page": 1,
+        "source_text": "E-Way Bill: 3412 7788 9021",
+        "box": {
+          "x0": 981.5,
+          "y0": 198.2,
+          "x1": 1322.5,
+          "y1": 224.0
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "vehicle_number": {
+      "found": true,
+      "value": "PB10HK4471",
+      "evidence": {
+        "page": 1,
+        "source_text": "Vehicle No: PB10HK4471",
+        "box": {
+          "x0": 981.5,
+          "y0": 236.4,
+          "x1": 1293.8,
+          "y1": 262.2
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    }
+  },
+  "lines": [
+    {
+      "description": {
+        "found": true,
+        "value": "Imported Steam Coal (Indonesian), 0-50 mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "Imported Steam Coal (Indonesian), 0-50 mm",
+          "box": {
+            "x0": 163.6,
+            "y0": 555.0,
+            "x1": 595.1,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "27011920",
+        "evidence": {
+          "page": 1,
+          "source_text": "27011920",
+          "box": {
+            "x0": 681.6,
+            "y0": 555.0,
+            "x1": 778.6,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "grade": {
+        "found": true,
+        "value": "GCV 5000 kcal/kg (ARB)",
+        "evidence": {
+          "page": 1,
+          "source_text": "Grade: GCV 5000 kcal/kg (ARB)",
+          "box": {
+            "x0": 163.6,
+            "y0": 587.1,
+            "x1": 438.3,
+            "y1": 607.2
+          },
+          "cell": ""
+        },
+        "confidence": 0.9
+      },
+      "quantity": {
+        "found": true,
+        "value": 48.5,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "48.500 MT",
+          "box": {
+            "x0": 817.9,
+            "y0": 555.0,
+            "x1": 1013.0,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "rate_inr": {
+        "found": true,
+        "value": 9850.0,
+        "unit": "Rs.",
+        "evidence": {
+          "page": 1,
+          "source_text": "9,850.00",
+          "box": {
+            "x0": 1090.6,
+            "y0": 555.0,
+            "x1": 1175.5,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "taxable_value_inr": {
+        "found": true,
+        "value": 477725.0,
+        "unit": "Rs.",
+        "evidence": {
+          "page": 1,
+          "source_text": "4,77,725.00",
+          "box": {
+            "x0": 1411.6,
+            "y0": 555.0,
+            "x1": 1526.8,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "fuel_type": "coal"
+    }
+  ],
+  "gross_calorific_value": {
+    "found": true,
+    "value": 5000,
+    "unit": "kcal/kg",
+    "evidence": {
+      "page": 1,
+      "source_text": "Grade: GCV 5000 kcal/kg (ARB)",
+      "box": {
+        "x0": 163.6,
+        "y0": 587.1,
+        "x1": 438.3,
+        "y1": 607.2
+      },
+      "cell": ""
+    },
+    "confidence": 0.9
+  },
+  "net_calorific_value": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "confidence": 0.0
+  },
+  "total_invoice_value_inr": {
+    "found": true,
+    "value": 501611.25,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "Invoice Total (Rs.): 5,01,611.25",
+      "box": {
+        "x0": 981.5,
+        "y0": 724.6,
+        "x1": 1526.8,
+        "y1": 750.4
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  }
+}

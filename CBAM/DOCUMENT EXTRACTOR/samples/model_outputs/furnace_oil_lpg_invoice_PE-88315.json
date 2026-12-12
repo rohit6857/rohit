@@ -1,0 +1,421 @@
+{
+  "parties": {
+    "supplier_name": {
+      "found": true,
+      "value": "Punjab Energy Distributors (Sample)",
+      "evidence": {
+        "page": 1,
+        "source_text": "Punjab Energy Distributors (Sample)",
+        "box": {
+          "x0": 98.2,
+          "y0": 117.5,
+          "x1": 621.4,
+          "y1": 149.0
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "supplier_gstin": {
+      "found": true,
+      "value": "03AAACP9012R1Z8",
+      "evidence": {
+        "page": 1,
+        "source_text": "GSTIN: 03AAACP9012R1Z8",
+        "box": {
+          "x0": 98.2,
+          "y0": 192.2,
+          "x1": 390.9,
+          "y1": 215.1
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "supplier_address": {
+      "found": true,
+      "value": "SCO 18, Industrial Area-A, Ludhiana 141003, Punjab",
+      "evidence": {
+        "page": 1,
+        "source_text": "SCO 18, Industrial Area-A, Ludhiana 141003, Punjab",
+        "box": {
+          "x0": 98.2,
+          "y0": 159.5,
+          "x1": 611.0,
+          "y1": 182.4
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "buyer_name": {
+      "found": true,
+      "value": "Gobind Steel Re-Rolling Mills (Sample)",
+      "evidence": {
+        "page": 1,
+        "source_text": "Gobind Steel Re-Rolling Mills (Sample)",
+        "box": {
+          "x0": 98.2,
+          "y0": 370.1,
+          "x1": 523.6,
+          "y1": 395.8
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "buyer_gstin": {
+      "found": true,
+      "value": "03AAHFG4321P1ZE",
+      "evidence": {
+        "page": 1,
+        "source_text": "GSTIN: 03AAHFG4321P1ZE",
+        "box": {
+          "x0": 98.2,
+          "y0": 440.4,
+          "x1": 393.3,
+          "y1": 463.3
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "invoice_number": {
+      "found": true,
+      "value": "PE/88315",
+      "evidence": {
+        "page": 1,
+        "source_text": "Invoice No: PE/88315",
+        "box": {
+          "x0": 981.5,
+          "y0": 121.9,
+          "x1": 1252.9,
+          "y1": 147.6
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "invoice_date": {
+      "found": true,
+      "value": "2026-10-21",
+      "evidence": {
+        "page": 1,
+        "source_text": "Invoice Date: 21/10/2026",
+        "box": {
+          "x0": 981.5,
+          "y0": 160.1,
+          "x1": 1267.9,
+          "y1": 185.8
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "irn": {
+      "found": false,
+      "value": "",
+      "evidence": {
+        "page": 0,
+        "source_text": "",
+        "box": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 0,
+          "y1": 0
+        },
+        "cell": ""
+      },
+      "confidence": 0.0
+    },
+    "eway_bill_number": {
+      "found": true,
+      "value": "3412 7790 1188",
+      "evidence": {
+        "page": 1,
+        "source_text": "E-Way Bill: 3412 7790 1188",
+        "box": {
+          "x0": 981.5,
+          "y0": 198.2,
+          "x1": 1322.5,
+          "y1": 224.0
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "vehicle_number": {
+      "found": true,
+      "value": "PB10GT2290",
+      "evidence": {
+        "page": 1,
+        "source_text": "Vehicle No: PB10GT2290",
+        "box": {
+          "x0": 981.5,
+          "y0": 236.4,
+          "x1": 1293.8,
+          "y1": 262.2
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    }
+  },
+  "lines": [
+    {
+      "description": {
+        "found": true,
+        "value": "Furnace Oil FO 180 CST",
+        "evidence": {
+          "page": 1,
+          "source_text": "Furnace Oil FO 180 CST",
+          "box": {
+            "x0": 163.6,
+            "y0": 555.0,
+            "x1": 404.8,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "27101950",
+        "evidence": {
+          "page": 1,
+          "source_text": "27101950",
+          "box": {
+            "x0": 681.6,
+            "y0": 555.0,
+            "x1": 778.6,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "grade": {
+        "found": true,
+        "value": "FO 180 CST",
+        "evidence": {
+          "page": 1,
+          "source_text": "Furnace Oil FO 180 CST",
+          "box": {
+            "x0": 163.6,
+            "y0": 555.0,
+            "x1": 404.8,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.9
+      },
+      "quantity": {
+        "found": true,
+        "value": 12.0,
+        "unit": "KL",
+        "evidence": {
+          "page": 1,
+          "source_text": "12.000 KL",
+          "box": {
+            "x0": 817.9,
+            "y0": 555.0,
+            "x1": 1008.2,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "rate_inr": {
+        "found": true,
+        "value": 52400.0,
+        "unit": "Rs.",
+        "evidence": {
+          "page": 1,
+          "source_text": "52,400.00",
+          "box": {
+            "x0": 1090.6,
+            "y0": 555.0,
+            "x1": 1187.6,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "taxable_value_inr": {
+        "found": true,
+        "value": 628800.0,
+        "unit": "Rs.",
+        "evidence": {
+          "page": 1,
+          "source_text": "6,28,800.00",
+          "box": {
+            "x0": 1411.6,
+            "y0": 555.0,
+            "x1": 1526.8,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "fuel_type": "furnace_oil"
+    },
+    {
+      "description": {
+        "found": true,
+        "value": "LPG (Bulk, Industrial)",
+        "evidence": {
+          "page": 1,
+          "source_text": "LPG (Bulk, Industrial)",
+          "box": {
+            "x0": 163.6,
+            "y0": 604.0,
+            "x1": 370.9,
+            "y1": 627.0
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "27111900",
+        "evidence": {
+          "page": 1,
+          "source_text": "27111900",
+          "box": {
+            "x0": 681.6,
+            "y0": 604.0,
+            "x1": 778.6,
+            "y1": 627.0
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "grade": {
+        "found": true,
+        "value": "Bulk, Industrial",
+        "evidence": {
+          "page": 1,
+          "source_text": "LPG (Bulk, Industrial)",
+          "box": {
+            "x0": 163.6,
+            "y0": 604.0,
+            "x1": 370.9,
+            "y1": 627.0
+          },
+          "cell": ""
+        },
+        "confidence": 0.9
+      },
+      "quantity": {
+        "found": true,
+        "value": 1850.0,
+        "unit": "Kgs",
+        "evidence": {
+          "page": 1,
+          "source_text": "1,850 Kgs",
+          "box": {
+            "x0": 817.9,
+            "y0": 604.0,
+            "x1": 1019.1,
+            "y1": 627.0
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "rate_inr": {
+        "found": true,
+        "value": 78.5,
+        "unit": "Rs.",
+        "evidence": {
+          "page": 1,
+          "source_text": "78.50",
+          "box": {
+            "x0": 1090.6,
+            "y0": 604.0,
+            "x1": 1145.2,
+            "y1": 627.0
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "taxable_value_inr": {
+        "found": true,
+        "value": 145225.0,
+        "unit": "Rs.",
+        "evidence": {
+          "page": 1,
+          "source_text": "1,45,225.00",
+          "box": {
+            "x0": 1411.6,
+            "y0": 604.0,
+            "x1": 1526.8,
+            "y1": 627.0
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "fuel_type": "lpg"
+    }
+  ],
+  "gross_calorific_value": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "confidence": 0.0
+  },
+  "net_calorific_value": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "confidence": 0.0
+  },
+  "total_invoice_value_inr": {
+    "found": true,
+    "value": 913349.5,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "Invoice Total (Rs.): 9,13,349.50",
+      "box": {
+        "x0": 981.5,
+        "y0": 743.7,
+        "x1": 1526.8,
+        "y1": 769.5
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  }
+}
