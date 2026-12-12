@@ -1,0 +1,712 @@
+{
+  "company_name": {
+    "found": false,
+    "value": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "confidence": 0.0
+  },
+  "period_start": {
+    "found": true,
+    "value": "2026-10-03",
+    "evidence": {
+      "page": 1,
+      "source_text": "03-10-2026",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": "tally_sales_register_2026-10!A2"
+    },
+    "confidence": 0.8
+  },
+  "period_end": {
+    "found": true,
+    "value": "2026-10-25",
+    "evidence": {
+      "page": 1,
+      "source_text": "25-10-2026",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": "tally_sales_register_2026-10!A6"
+    },
+    "confidence": 0.8
+  },
+  "entries": [
+    {
+      "voucher_date": {
+        "found": true,
+        "value": "2026-10-03",
+        "evidence": {
+          "page": 1,
+          "source_text": "03-10-2026",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!A2"
+        },
+        "confidence": 0.97
+      },
+      "voucher_number": {
+        "found": true,
+        "value": "GSRM/EXP/101",
+        "evidence": {
+          "page": 1,
+          "source_text": "GSRM/EXP/101",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!B2"
+        },
+        "confidence": 0.98
+      },
+      "buyer_name": {
+        "found": true,
+        "value": "Rhein Stahlhandel GmbH (Sample)",
+        "evidence": {
+          "page": 1,
+          "source_text": "Rhein Stahlhandel GmbH (Sample)",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!C2"
+        },
+        "confidence": 0.98
+      },
+      "destination_country": {
+        "found": true,
+        "value": "Germany",
+        "evidence": {
+          "page": 1,
+          "source_text": "Germany",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!D2"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT Bar Fe 500D 12 mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT Bar Fe 500D 12 mm",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!E2"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72142090",
+        "evidence": {
+          "page": 1,
+          "source_text": "72142090",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!F2"
+        },
+        "confidence": 0.98
+      },
+      "quantity": {
+        "found": true,
+        "value": 120.45,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "120.450",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!G2"
+        },
+        "confidence": 0.98
+      },
+      "value_inr": {
+        "found": true,
+        "value": 6812000.0,
+        "unit": "INR",
+        "evidence": {
+          "page": 1,
+          "source_text": "6812000.00",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!I2"
+        },
+        "confidence": 0.98
+      }
+    },
+    {
+      "voucher_date": {
+        "found": true,
+        "value": "2026-10-08",
+        "evidence": {
+          "page": 1,
+          "source_text": "08-10-2026",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!A3"
+        },
+        "confidence": 0.97
+      },
+      "voucher_number": {
+        "found": true,
+        "value": "GSRM/EXP/102",
+        "evidence": {
+          "page": 1,
+          "source_text": "GSRM/EXP/102",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!B3"
+        },
+        "confidence": 0.98
+      },
+      "buyer_name": {
+        "found": true,
+        "value": "Acciai Veneto S.r.l. (Sample)",
+        "evidence": {
+          "page": 1,
+          "source_text": "Acciai Veneto S.r.l. (Sample)",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!C3"
+        },
+        "confidence": 0.98
+      },
+      "destination_country": {
+        "found": true,
+        "value": "Italy",
+        "evidence": {
+          "page": 1,
+          "source_text": "Italy",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!D3"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "MS Angle 50x50x5",
+        "evidence": {
+          "page": 1,
+          "source_text": "MS Angle 50x50x5",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!E3"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72162100",
+        "evidence": {
+          "page": 1,
+          "source_text": "72162100",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!F3"
+        },
+        "confidence": 0.98
+      },
+      "quantity": {
+        "found": true,
+        "value": 64.2,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "64.200",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!G3"
+        },
+        "confidence": 0.98
+      },
+      "value_inr": {
+        "found": true,
+        "value": 3711000.0,
+        "unit": "INR",
+        "evidence": {
+          "page": 1,
+          "source_text": "3711000.00",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!I3"
+        },
+        "confidence": 0.98
+      }
+    },
+    {
+      "voucher_date": {
+        "found": true,
+        "value": "2026-10-11",
+        "evidence": {
+          "page": 1,
+          "source_text": "11-10-2026",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!A4"
+        },
+        "confidence": 0.97
+      },
+      "voucher_number": {
+        "found": true,
+        "value": "GSRM/DOM/877",
+        "evidence": {
+          "page": 1,
+          "source_text": "GSRM/DOM/877",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!B4"
+        },
+        "confidence": 0.98
+      },
+      "buyer_name": {
+        "found": true,
+        "value": "Doaba Builders (Sample)",
+        "evidence": {
+          "page": 1,
+          "source_text": "Doaba Builders (Sample)",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!C4"
+        },
+        "confidence": 0.98
+      },
+      "destination_country": {
+        "found": true,
+        "value": "India",
+        "evidence": {
+          "page": 1,
+          "source_text": "India",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!D4"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT Bar Fe 500D 16 mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT Bar Fe 500D 16 mm",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!E4"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72142090",
+        "evidence": {
+          "page": 1,
+          "source_text": "72142090",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!F4"
+        },
+        "confidence": 0.98
+      },
+      "quantity": {
+        "found": true,
+        "value": 35.0,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "35.000",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!G4"
+        },
+        "confidence": 0.98
+      },
+      "value_inr": {
+        "found": true,
+        "value": 1925000.0,
+        "unit": "INR",
+        "evidence": {
+          "page": 1,
+          "source_text": "1925000.00",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!I4"
+        },
+        "confidence": 0.98
+      }
+    },
+    {
+      "voucher_date": {
+        "found": true,
+        "value": "2026-10-17",
+        "evidence": {
+          "page": 1,
+          "source_text": "17-10-2026",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!A5"
+        },
+        "confidence": 0.97
+      },
+      "voucher_number": {
+        "found": true,
+        "value": "GSRM/EXP/103",
+        "evidence": {
+          "page": 1,
+          "source_text": "GSRM/EXP/103",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!B5"
+        },
+        "confidence": 0.98
+      },
+      "buyer_name": {
+        "found": true,
+        "value": "Gulf Rebar Trading LLC (Sample)",
+        "evidence": {
+          "page": 1,
+          "source_text": "Gulf Rebar Trading LLC (Sample)",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!C5"
+        },
+        "confidence": 0.98
+      },
+      "destination_country": {
+        "found": true,
+        "value": "United Arab Emirates",
+        "evidence": {
+          "page": 1,
+          "source_text": "United Arab Emirates",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!D5"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT Bar Fe 500D 16 mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT Bar Fe 500D 16 mm",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!E5"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72142090",
+        "evidence": {
+          "page": 1,
+          "source_text": "72142090",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!F5"
+        },
+        "confidence": 0.98
+      },
+      "quantity": {
+        "found": true,
+        "value": 88.0,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "88.000",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!G5"
+        },
+        "confidence": 0.98
+      },
+      "value_inr": {
+        "found": true,
+        "value": 4840000.0,
+        "unit": "INR",
+        "evidence": {
+          "page": 1,
+          "source_text": "4840000.00",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!I5"
+        },
+        "confidence": 0.98
+      }
+    },
+    {
+      "voucher_date": {
+        "found": true,
+        "value": "2026-10-25",
+        "evidence": {
+          "page": 1,
+          "source_text": "25-10-2026",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!A6"
+        },
+        "confidence": 0.97
+      },
+      "voucher_number": {
+        "found": true,
+        "value": "GSRM/EXP/104",
+        "evidence": {
+          "page": 1,
+          "source_text": "GSRM/EXP/104",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!B6"
+        },
+        "confidence": 0.98
+      },
+      "buyer_name": {
+        "found": true,
+        "value": "Maas Staal B.V. (Sample)",
+        "evidence": {
+          "page": 1,
+          "source_text": "Maas Staal B.V. (Sample)",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!C6"
+        },
+        "confidence": 0.98
+      },
+      "destination_country": {
+        "found": true,
+        "value": "Netherlands",
+        "evidence": {
+          "page": 1,
+          "source_text": "Netherlands",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!D6"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT Bar Fe 500D 12 mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT Bar Fe 500D 12 mm",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!E6"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72142090",
+        "evidence": {
+          "page": 1,
+          "source_text": "72142090",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!F6"
+        },
+        "confidence": 0.98
+      },
+      "quantity": {
+        "found": true,
+        "value": 42.75,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "42.750",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!G6"
+        },
+        "confidence": 0.98
+      },
+      "value_inr": {
+        "found": true,
+        "value": 2416000.0,
+        "unit": "INR",
+        "evidence": {
+          "page": 1,
+          "source_text": "2416000.00",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "tally_sales_register_2026-10!I6"
+        },
+        "confidence": 0.98
+      }
+    }
+  ]
+}

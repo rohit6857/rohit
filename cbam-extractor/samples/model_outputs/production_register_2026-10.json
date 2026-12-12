@@ -1,0 +1,1062 @@
+{
+  "plant_name": {
+    "found": true,
+    "value": "Gobind Steel Re-Rolling Mills (Sample)",
+    "evidence": {
+      "page": 1,
+      "source_text": "Gobind Steel Re-Rolling Mills (Sample) - Rolling Mill Production Register, October 2026",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": "Oct-2026!A1"
+    },
+    "confidence": 0.95
+  },
+  "period_start": {
+    "found": false,
+    "value": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "confidence": 0.0
+  },
+  "period_end": {
+    "found": false,
+    "value": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "confidence": 0.0
+  },
+  "entries": [
+    {
+      "date": {
+        "found": true,
+        "value": "2026-10-01",
+        "evidence": {
+          "page": 1,
+          "source_text": "2026-10-01",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!A4"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT Bar Fe 500D 16 mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT Bar Fe 500D 16 mm",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!B4"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72142090",
+        "evidence": {
+          "page": 1,
+          "source_text": "72142090",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!C4"
+        },
+        "confidence": 0.98
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 83.829,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "83.829",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!E4"
+        },
+        "confidence": 0.97
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 87.779,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "87.779",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!D4"
+        },
+        "confidence": 0.97
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 20.5,
+        "unit": "h",
+        "evidence": {
+          "page": 1,
+          "source_text": "20.5",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!F4"
+        },
+        "confidence": 0.97
+      }
+    },
+    {
+      "date": {
+        "found": true,
+        "value": "2026-10-02",
+        "evidence": {
+          "page": 1,
+          "source_text": "2026-10-02",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!A5"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "MS Angle 50x50x5",
+        "evidence": {
+          "page": 1,
+          "source_text": "MS Angle 50x50x5",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!B5"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72162100",
+        "evidence": {
+          "page": 1,
+          "source_text": "72162100",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!C5"
+        },
+        "confidence": 0.98
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 89.717,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "89.717",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!E5"
+        },
+        "confidence": 0.97
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 93.945,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "93.945",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!D5"
+        },
+        "confidence": 0.97
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 20.3,
+        "unit": "h",
+        "evidence": {
+          "page": 1,
+          "source_text": "20.3",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!F5"
+        },
+        "confidence": 0.97
+      }
+    },
+    {
+      "date": {
+        "found": true,
+        "value": "2026-10-03",
+        "evidence": {
+          "page": 1,
+          "source_text": "2026-10-03",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!A6"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT Bar Fe 500D 12 mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT Bar Fe 500D 12 mm",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!B6"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72142090",
+        "evidence": {
+          "page": 1,
+          "source_text": "72142090",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!C6"
+        },
+        "confidence": 0.98
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 87.646,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "87.646",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!E6"
+        },
+        "confidence": 0.97
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 91.776,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "91.776",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!D6"
+        },
+        "confidence": 0.97
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 21.3,
+        "unit": "h",
+        "evidence": {
+          "page": 1,
+          "source_text": "21.3",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!F6"
+        },
+        "confidence": 0.97
+      }
+    },
+    {
+      "date": {
+        "found": true,
+        "value": "2026-10-04",
+        "evidence": {
+          "page": 1,
+          "source_text": "2026-10-04",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!A7"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT Bar Fe 500D 16 mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT Bar Fe 500D 16 mm",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!B7"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72142090",
+        "evidence": {
+          "page": 1,
+          "source_text": "72142090",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!C7"
+        },
+        "confidence": 0.98
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 79.044,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "79.044",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!E7"
+        },
+        "confidence": 0.97
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 82.769,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "82.769",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!D7"
+        },
+        "confidence": 0.97
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 21.8,
+        "unit": "h",
+        "evidence": {
+          "page": 1,
+          "source_text": "21.8",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!F7"
+        },
+        "confidence": 0.97
+      }
+    },
+    {
+      "date": {
+        "found": true,
+        "value": "2026-10-05",
+        "evidence": {
+          "page": 1,
+          "source_text": "2026-10-05",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!A8"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "MS Angle 50x50x5",
+        "evidence": {
+          "page": 1,
+          "source_text": "MS Angle 50x50x5",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!B8"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72162100",
+        "evidence": {
+          "page": 1,
+          "source_text": "72162100",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!C8"
+        },
+        "confidence": 0.98
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 78.675,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "78.675",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!E8"
+        },
+        "confidence": 0.97
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 82.382,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "82.382",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!D8"
+        },
+        "confidence": 0.97
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 21.5,
+        "unit": "h",
+        "evidence": {
+          "page": 1,
+          "source_text": "21.5",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!F8"
+        },
+        "confidence": 0.97
+      }
+    },
+    {
+      "date": {
+        "found": true,
+        "value": "2026-10-06",
+        "evidence": {
+          "page": 1,
+          "source_text": "2026-10-06",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!A9"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT Bar Fe 500D 12 mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT Bar Fe 500D 12 mm",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!B9"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72142090",
+        "evidence": {
+          "page": 1,
+          "source_text": "72142090",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!C9"
+        },
+        "confidence": 0.98
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 79.257,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "79.257",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!E9"
+        },
+        "confidence": 0.97
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 82.992,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "82.992",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!D9"
+        },
+        "confidence": 0.97
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 20.3,
+        "unit": "h",
+        "evidence": {
+          "page": 1,
+          "source_text": "20.3",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!F9"
+        },
+        "confidence": 0.97
+      }
+    },
+    {
+      "date": {
+        "found": true,
+        "value": "2026-10-07",
+        "evidence": {
+          "page": 1,
+          "source_text": "2026-10-07",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!A10"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT Bar Fe 500D 16 mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT Bar Fe 500D 16 mm",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!B10"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72142090",
+        "evidence": {
+          "page": 1,
+          "source_text": "72142090",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!C10"
+        },
+        "confidence": 0.98
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 85.641,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "85.641",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!E10"
+        },
+        "confidence": 0.97
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 89.676,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "89.676",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!D10"
+        },
+        "confidence": 0.97
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 22.9,
+        "unit": "h",
+        "evidence": {
+          "page": 1,
+          "source_text": "22.9",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!F10"
+        },
+        "confidence": 0.97
+      }
+    },
+    {
+      "date": {
+        "found": true,
+        "value": "2026-10-08",
+        "evidence": {
+          "page": 1,
+          "source_text": "2026-10-08",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!A11"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "MS Angle 50x50x5",
+        "evidence": {
+          "page": 1,
+          "source_text": "MS Angle 50x50x5",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!B11"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72162100",
+        "evidence": {
+          "page": 1,
+          "source_text": "72162100",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!C11"
+        },
+        "confidence": 0.98
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 80.228,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "80.228",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!E11"
+        },
+        "confidence": 0.97
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 84.008,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "84.008",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!D11"
+        },
+        "confidence": 0.97
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 20.8,
+        "unit": "h",
+        "evidence": {
+          "page": 1,
+          "source_text": "20.8",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!F11"
+        },
+        "confidence": 0.97
+      }
+    },
+    {
+      "date": {
+        "found": true,
+        "value": "2026-10-09",
+        "evidence": {
+          "page": 1,
+          "source_text": "2026-10-09",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!A12"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT Bar Fe 500D 12 mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT Bar Fe 500D 12 mm",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!B12"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72142090",
+        "evidence": {
+          "page": 1,
+          "source_text": "72142090",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!C12"
+        },
+        "confidence": 0.98
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 89.294,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "89.294",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!E12"
+        },
+        "confidence": 0.97
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 93.502,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "93.502",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!D12"
+        },
+        "confidence": 0.97
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 23.3,
+        "unit": "h",
+        "evidence": {
+          "page": 1,
+          "source_text": "23.3",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!F12"
+        },
+        "confidence": 0.97
+      }
+    },
+    {
+      "date": {
+        "found": true,
+        "value": "2026-10-10",
+        "evidence": {
+          "page": 1,
+          "source_text": "2026-10-10",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!A13"
+        },
+        "confidence": 0.98
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT Bar Fe 500D 16 mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT Bar Fe 500D 16 mm",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!B13"
+        },
+        "confidence": 0.98
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72142090",
+        "evidence": {
+          "page": 1,
+          "source_text": "72142090",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!C13"
+        },
+        "confidence": 0.98
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 88.388,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "88.388",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!E13"
+        },
+        "confidence": 0.97
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 92.553,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "92.553",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!D13"
+        },
+        "confidence": 0.97
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 21.4,
+        "unit": "h",
+        "evidence": {
+          "page": 1,
+          "source_text": "21.4",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": "Oct-2026!F13"
+        },
+        "confidence": 0.97
+      }
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "parties": {
+    "supplier_name": {
+      "found": true,
+      "value": "Sukhmani Metals (Sample)",
+      "evidence": {
+        "page": 1,
+        "source_text": "Sukhmani Metals (Sample)",
+        "box": {
+          "x0": 98.2,
+          "y0": 117.5,
+          "x1": 478.1,
+          "y1": 149.0
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "supplier_gstin": {
+      "found": true,
+      "value": "03AAFCM5678L1Z2",
+      "evidence": {
+        "page": 1,
+        "source_text": "GSTIN: 03AAFCM5678L1Z2",
+        "box": {
+          "x0": 98.2,
+          "y0": 192.2,
+          "x1": 389.7,
+          "y1": 215.1
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "supplier_address": {
+      "found": true,
+      "value": "Plot 9, Dhandari Kalan, Ludhiana 141014, Punjab",
+      "evidence": {
+        "page": 1,
+        "source_text": "Plot 9, Dhandari Kalan, Ludhiana 141014, Punjab",
+        "box": {
+          "x0": 98.2,
+          "y0": 159.5,
+          "x1": 577.1,
+          "y1": 182.4
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "buyer_name": {
+      "found": true,
+      "value": "Gobind Steel Re-Rolling Mills (Sample)",
+      "evidence": {
+        "page": 1,
+        "source_text": "Gobind Steel Re-Rolling Mills (Sample)",
+        "box": {
+          "x0": 98.2,
+          "y0": 370.1,
+          "x1": 523.6,
+          "y1": 395.8
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "buyer_gstin": {
+      "found": true,
+      "value": "03AAHFG4321P1ZE",
+      "evidence": {
+        "page": 1,
+        "source_text": "GSTIN: 03AAHFG4321P1ZE",
+        "box": {
+          "x0": 98.2,
+          "y0": 440.4,
+          "x1": 393.3,
+          "y1": 463.3
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "invoice_number": {
+      "found": true,
+      "value": "SM/0931",
+      "evidence": {
+        "page": 1,
+        "source_text": "Invoice No: SM/0931",
+        "box": {
+          "x0": 981.5,
+          "y0": 121.9,
+          "x1": 1243.3,
+          "y1": 147.6
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "invoice_date": {
+      "found": true,
+      "value": "2026-10-24",
+      "evidence": {
+        "page": 1,
+        "source_text": "Invoice Date: 24/10/2026",
+        "box": {
+          "x0": 981.5,
+          "y0": 160.1,
+          "x1": 1267.9,
+          "y1": 185.8
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "irn": {
+      "found": false,
+      "value": "",
+      "evidence": {
+        "page": 0,
+        "source_text": "",
+        "box": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 0,
+          "y1": 0
+        },
+        "cell": ""
+      },
+      "confidence": 0.0
+    },
+    "eway_bill_number": {
+      "found": true,
+      "value": "3412 7795 6602",
+      "evidence": {
+        "page": 1,
+        "source_text": "E-Way Bill: 3412 7795 6602",
+        "box": {
+          "x0": 981.5,
+          "y0": 198.2,
+          "x1": 1322.5,
+          "y1": 224.0
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    },
+    "vehicle_number": {
+      "found": true,
+      "value": "PB91A3307",
+      "evidence": {
+        "page": 1,
+        "source_text": "Vehicle No: PB91A3307",
+        "box": {
+          "x0": 981.5,
+          "y0": 236.4,
+          "x1": 1276.1,
+          "y1": 262.2
+        },
+        "cell": ""
+      },
+      "confidence": 0.96
+    }
+  },
+  "lines": [
+    {
+      "description": {
+        "found": true,
+        "value": "HMS 1&2 (80:20) Melting Scrap",
+        "evidence": {
+          "page": 1,
+          "source_text": "HMS 1&2 (80:20) Melting Scrap",
+          "box": {
+            "x0": 163.6,
+            "y0": 555.0,
+            "x1": 471.5,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72044900",
+        "evidence": {
+          "page": 1,
+          "source_text": "72044900",
+          "box": {
+            "x0": 681.6,
+            "y0": 555.0,
+            "x1": 778.6,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "grade": {
+        "found": true,
+        "value": "HMS 1&2 (80:20)",
+        "evidence": {
+          "page": 1,
+          "source_text": "HMS 1&2 (80:20) Melting Scrap",
+          "box": {
+            "x0": 163.6,
+            "y0": 555.0,
+            "x1": 471.5,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.9
+      },
+      "quantity": {
+        "found": true,
+        "value": 32.75,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "32.750 MT",
+          "box": {
+            "x0": 817.9,
+            "y0": 555.0,
+            "x1": 1013.0,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "rate_inr": {
+        "found": true,
+        "value": 31500.0,
+        "unit": "Rs.",
+        "evidence": {
+          "page": 1,
+          "source_text": "31,500.00",
+          "box": {
+            "x0": 1090.6,
+            "y0": 555.0,
+            "x1": 1187.6,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "taxable_value_inr": {
+        "found": true,
+        "value": 1031625.0,
+        "unit": "Rs.",
+        "evidence": {
+          "page": 1,
+          "source_text": "10,31,625.00",
+          "box": {
+            "x0": 1399.5,
+            "y0": 555.0,
+            "x1": 1526.8,
+            "y1": 577.9
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "precursor_type": "scrap",
+      "heat_numbers": []
+    },
+    {
+      "description": {
+        "found": true,
+        "value": "Re-rollable End Cuttings",
+        "evidence": {
+          "page": 1,
+          "source_text": "Re-rollable End Cuttings",
+          "box": {
+            "x0": 163.6,
+            "y0": 604.0,
+            "x1": 400.0,
+            "y1": 627.0
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "hsn_code": {
+        "found": true,
+        "value": "72044100",
+        "evidence": {
+          "page": 1,
+          "source_text": "72044100",
+          "box": {
+            "x0": 681.6,
+            "y0": 604.0,
+            "x1": 778.6,
+            "y1": 627.0
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "grade": {
+        "found": true,
+        "value": "End cuttings",
+        "evidence": {
+          "page": 1,
+          "source_text": "Re-rollable End Cuttings",
+          "box": {
+            "x0": 163.6,
+            "y0": 604.0,
+            "x1": 400.0,
+            "y1": 627.0
+          },
+          "cell": ""
+        },
+        "confidence": 0.9
+      },
+      "quantity": {
+        "found": true,
+        "value": 8400.0,
+        "unit": "Kgs",
+        "evidence": {
+          "page": 1,
+          "source_text": "8,400 Kgs",
+          "box": {
+            "x0": 817.9,
+            "y0": 604.0,
+            "x1": 1019.1,
+            "y1": 627.0
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "rate_inr": {
+        "found": true,
+        "value": 33.0,
+        "unit": "Rs.",
+        "evidence": {
+          "page": 1,
+          "source_text": "33.00",
+          "box": {
+            "x0": 1090.6,
+            "y0": 604.0,
+            "x1": 1145.2,
+            "y1": 627.0
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "taxable_value_inr": {
+        "found": true,
+        "value": 277200.0,
+        "unit": "Rs.",
+        "evidence": {
+          "page": 1,
+          "source_text": "2,77,200.00",
+          "box": {
+            "x0": 1411.6,
+            "y0": 604.0,
+            "x1": 1526.8,
+            "y1": 627.0
+          },
+          "cell": ""
+        },
+        "confidence": 0.96
+      },
+      "precursor_type": "scrap",
+      "heat_numbers": []
+    }
+  ],
+  "mill_test_certificate_refs": [],
+  "total_invoice_value_inr": {
+    "found": true,
+    "value": 1544413.5,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "Invoice Total (Rs.): 15,44,413.50",
+      "box": {
+        "x0": 981.5,
+        "y0": 743.7,
+        "x1": 1526.8,
+        "y1": 769.5
+      },
+      "cell": ""
+    },
+    "confidence": 0.96
+  }
+}
