@@ -42,7 +42,7 @@ Re-uploads are caught by file hash and by business key (supplier GSTIN + invoice
 ## Run it
 
 ```bash
-cd cbam-extractor
+cd "CBAM/DOCUMENT EXTRACTOR"
 pip install -e ".[dev]"
 ant auth login   # or set ANTHROPIC_API_KEY
 
