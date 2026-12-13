@@ -38,7 +38,16 @@ Hindi or Punjabi text values to English.
 character from the page in its original script (include the printed label when it is on the same line), \
 and the bounding box of source_text in absolute pixels of that page's image (origin top-left). For \
 spreadsheets give the cell reference (Sheet!A1) and an all-zero box.
-- Keep the unit exactly as printed (MT, M.T., KL, Ltr, Kgs, SCM, kWh, KVAH, Units).
+- Keep the unit exactly as printed (MT, M.T., KL, Ltr, Kgs, SCM, kWh, KVAH, Units, टन, ਕਿਲੋ).
+- Numbers printed in Devanagari or Gurmukhi digits (१२४५६०, ੧੨੪੫੬੦) are returned as ordinary numbers; \
+source_text keeps the original digits.
+- Say how each value appears in legibility. Handwritten books and kachha slips are normal here: read them, \
+but mark them handwritten. When a figure is struck through or overwritten, report the final figure and \
+mark it corrected. When a stamp, signature or tape covers part of a value, mark it stamped_over and lower \
+confidence; if you cannot read it, mark it not found rather than guessing. A ditto mark or "do" may be \
+resolved to the value above; mark it ditto and quote the ditto mark.
+- If the text layer disagrees with what the image shows (old Hindi fonts and phone-scanner OCR often \
+produce garbage), trust the image.
 - Dates on Indian documents are day-first (05/10/2026 is 5 October 2026).
 - Confidence is your probability that the value and unit are right: about 0.95 for clean printed text, \
 0.7 to 0.85 for faint, skewed or overlapping print, below 0.6 for handwriting you are unsure of or when \
@@ -53,20 +62,31 @@ TYPE_HINTS = {
     ),
     DocType.fuel_invoice: (
         "This is a fuel purchase invoice (GST tax invoice or e-invoice). Give one line per fuel item. "
-        "Calorific values are often on a separate lab section or annexure; report them only if printed."
+        "Calorific values are often on a separate lab section or annexure; report them only if printed. "
+        "Set document_kind from the title (tax invoice, credit note, delivery challan ...). Freight, loading "
+        "and other charges are lines too, with line_kind set accordingly. Ship-to is the consignee or "
+        "delivery address when it differs from bill-to."
     ),
     DocType.precursor_invoice: (
         "This is a purchase invoice for steel precursors (billets, ingots, scrap, pig iron, DRI, coils). "
         "Give one line per item with heat numbers verbatim, and every mill test certificate number referenced. "
         "supplier_address should be the works / dispatch-from address when printed, since it identifies the "
-        "producing installation."
+        "producing installation. Set document_kind from the title; for credit and debit notes say whether "
+        "they change quantity or only the rate. Freight and other charges are lines with line_kind set. "
+        "Ship-to is the consignee or delivery address when it differs from bill-to."
     ),
     DocType.production_log: (
-        "This is a production register or furnace log. Give one entry per production row, not totals."
+        "This is a production register or furnace log, often handwritten. Give one entry per production "
+        "row, not totals. Where a row lists several products or shifts, give one entry for each."
     ),
     DocType.sales_register: (
         "This is a sales register or ERP export. Give one entry per sale row, not totals. "
-        "destination_country is the buyer's country if stated."
+        "destination_country is the buyer's country if stated. Exports often carry headers, sub-headers, "
+        "blank rows and totals: skip anything that is not one sale."
+    ),
+    DocType.weighbridge_slip: (
+        "This is a weighbridge (dharam kanta) slip, often printed on a dot-matrix printer or filled in by hand. "
+        "Report gross, tare and net weights with their units exactly as printed."
     ),
 }
 
@@ -107,6 +127,8 @@ class Backend(Protocol):
 
 def page_blocks(page: Page, total: int) -> list[dict[str, Any]]:
     blocks: list[dict[str, Any]] = []
+    if page.source_file:
+        blocks.append({"type": "text", "text": f"<file name={page.source_file!r}/>"})
     if page.kind == "sheet":
         blocks.append({"type": "text", "text": f"<sheet number={page.number} name={page.sheet_name!r}>\n{page.text}\n</sheet>"})
         return blocks
@@ -116,7 +138,7 @@ def page_blocks(page: Page, total: int) -> list[dict[str, Any]]:
         "type": "image",
         "source": {"type": "base64", "media_type": "image/png", "data": base64.b64encode(page.image_png).decode()},
     })
-    if page.text.strip():
+    if page.text.strip() and page.text_layer_ok:
         blocks.append({"type": "text", "text": f"<text_layer page={page.number}>\n{page.text}\n</text_layer>"})
     blocks.append({"type": "text", "text": "</page>"})
     return blocks
@@ -168,7 +190,9 @@ class ClaudeBackend:
     def extract(self, doc: LoadedDocument, doc_type: DocType) -> tuple[BaseModel, CallInfo]:
         schema = SCHEMA_BY_TYPE[doc_type]
         content = document_blocks(doc)
-        content.append({"type": "text", "text": f"{TYPE_HINTS[doc_type]}\n\nExtract every field of the schema."})
+        note = f"\n\n{doc.chunk_note}" if doc.chunk_note else ""
+        content.append({"type": "text",
+                        "text": f"{TYPE_HINTS[doc_type]}{note}\n\nExtract every field of the schema."})
         return self._call(f"extract:{doc_type.value}", self.extraction_model, self.effort, content, schema,
                           fallbacks=self.use_fallbacks, max_tokens=self.max_tokens)
 

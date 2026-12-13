@@ -15,15 +15,19 @@ from pydantic import BaseModel, Field
 
 from .documents import (
     DocType,
+    DocumentKind,
     ElectricityBill,
     FuelInvoice,
+    LineKind,
+    NoteReason,
     PrecursorInvoice,
     ProductionLog,
     SalesRegister,
+    WeighbridgeSlip,
 )
 from .grounding import NormBox
 from .units import normalise
-from .validation import parse_date
+from .validation import is_cbam_steel, parse_date
 
 DataQuality = Literal["ok", "needs_review"]
 
@@ -43,6 +47,7 @@ class FieldResult(BaseModel):
     path: str
     value: Union[float, str, None]
     unit: Optional[str] = None
+    legibility: Optional[str] = None
     source_text: Optional[str] = None
     page: Optional[int] = None
     box: Optional[NormBox] = None
@@ -64,6 +69,8 @@ class _Record(BaseModel):
     evidence: list[FieldRef]
     confidence: float
     data_quality: DataQuality
+    installation_id: Optional[str] = None  # set by the batch step from the installation map
+    notes: list[str] = Field(default_factory=list)
 
 
 class ElectricityRecord(_Record):
@@ -74,6 +81,9 @@ class ElectricityRecord(_Record):
     source: Literal["grid", "open_access", "captive"]
     quantity_mwh: float
     consumer_number: Optional[str]
+    allocation: Literal["whole_bill", "pro_rata_days"] = "whole_bill"
+    allocated_share: float = 1.0  # share of the bill's units in this record's month
+    estimated_from_kvah: bool = False
     factor_choice: Optional[str] = None  # set later by the calculation engine
 
 
@@ -92,6 +102,11 @@ class ActivityRecord(_Record):
     supplier_name: Optional[str]
     supplier_gstin: Optional[str]
     invoice_number: Optional[str]
+    document_kind: str = "tax_invoice"
+    reference_invoice_number: Optional[str] = None  # credit / debit notes: the invoice they adjust
+    ship_to_address: Optional[str] = None
+    vehicle_number: Optional[str] = None
+    invoice_date: Optional[str] = None
 
 
 class PrecursorInput(_Record):
@@ -108,6 +123,11 @@ class PrecursorInput(_Record):
     heat_numbers: list[str]
     mill_test_certificate_refs: list[str]
     invoice_number: Optional[str]
+    document_kind: str = "tax_invoice"
+    reference_invoice_number: Optional[str] = None  # credit / debit notes: the invoice they adjust
+    ship_to_address: Optional[str] = None
+    vehicle_number: Optional[str] = None
+    invoice_date: Optional[str] = None
     see_value: Optional[float] = None
     value_type: Literal["actual-verified", "actual-unverified", "default", "pending"] = "pending"
 
@@ -122,6 +142,8 @@ class GoodOutput(_Record):
     tonnes: float
     input_material_t: Optional[float] = None
     furnace_hours: Optional[float] = None
+    plant_name: Optional[str] = None
+    cbam_good: Optional[bool] = None  # False for scrap (7204) and goods outside chapters 72-73
 
 
 class GoodSale(_Record):
@@ -136,9 +158,23 @@ class GoodSale(_Record):
     product_description: Optional[str]
     tonnes: float
     value_inr: Optional[float]
+    cbam_good: Optional[bool] = None
 
 
-AnyRecord = Union[ElectricityRecord, ActivityRecord, PrecursorInput, GoodOutput, GoodSale]
+class WeighmentRecord(_Record):
+    """A weighbridge slip: not activity data itself, but evidence to reconcile invoice quantities against."""
+
+    record_type: Literal["weighment"] = "weighment"
+    date: Optional[str]
+    period: Optional[str]
+    slip_number: Optional[str]
+    vehicle_number: Optional[str]
+    party_name: Optional[str]
+    material: Optional[str]
+    net_t: float
+
+
+AnyRecord = Union[ElectricityRecord, ActivityRecord, PrecursorInput, GoodOutput, GoodSale, WeighmentRecord]
 
 EU_COUNTRIES = {
     "austria", "belgium", "bulgaria", "croatia", "cyprus", "czechia", "czech republic", "denmark", "estonia",
@@ -181,6 +217,32 @@ def _majority_month(start: Optional[date], end: Optional[date]) -> Optional[str]
     return max(counts, key=counts.get) if counts else _month(end)
 
 
+def _month_shares(start: date, end: date) -> dict[str, float]:
+    """Share of the days from start (exclusive, the previous reading) to end (inclusive) in each month."""
+    counts: dict[str, int] = {}
+    d = start + timedelta(days=1)
+    while d <= end:
+        counts[d.strftime("%Y-%m")] = counts.get(d.strftime("%Y-%m"), 0) + 1
+        d += timedelta(days=1)
+    total = sum(counts.values())
+    return {m: n / total for m, n in counts.items()}
+
+
+# Bills longer than this are split across months by days; monthly bills go to the month with most days.
+SPLIT_BILLS_LONGER_THAN_DAYS = 40
+
+
+def _sign(kind: DocumentKind, reason: NoteReason) -> Optional[int]:
+    """+1 / -1 for how a document moves quantities, None when it moves none."""
+    if kind in (DocumentKind.tax_invoice, DocumentKind.bill_of_supply):
+        return 1
+    if kind in (DocumentKind.credit_note, DocumentKind.debit_note):
+        if reason == NoteReason.rate_difference:
+            return None
+        return -1 if kind == DocumentKind.credit_note else 1
+    return None  # proforma, delivery challan, other: the tax invoice carries the quantity
+
+
 def _hsn8(code: Optional[str]) -> Optional[str]:
     digits = re.sub(r"\D", "", code or "")
     return digits[:8] if len(digits) >= 8 else None
@@ -198,34 +260,67 @@ def _electricity(b: ElectricityBill, ctx: _Ctx) -> list[AnyRecord]:
         consumer_number=b.consumer_number.value,
     )
     period_paths = ["billing_period_start", "billing_period_end", "consumer_number"]
+    split = None
+    if start and end and (end - start).days > SPLIT_BILLS_LONGER_THAN_DAYS:
+        split = _month_shares(start, end)
     out: list[AnyRecord] = []
     for source, path in (("grid", "units_consumed_kwh"), ("open_access", "open_access_units_kwh"),
                          ("captive", "captive_or_solar_units_kwh")):
         f = getattr(b, path)
-        if f.value is None or f.value == 0:
-            continue
-        conv = normalise(f.value, f.unit, default="kWh")
-        common = ctx.common(f"{ctx.document_id}:elec:{source}", [path] + period_paths)
+        estimated = False
+        paths = [path]
+        if source == "grid" and f.value is None and b.units_consumed_kvah.value:
+            # kVAh-billed connection with no kWh printed: kWh = kVAh x PF, an estimate a reviewer must accept.
+            pf = b.average_power_factor.value
+            if not pf:
+                continue
+            kwh = b.units_consumed_kvah.value * pf
+            paths = ["units_consumed_kvah", "average_power_factor"]
+            estimated = True
+            conv = normalise(kwh, "kWh")
+        else:
+            if f.value is None or f.value == 0:
+                continue
+            conv = normalise(f.value, f.unit, default="kWh")
+        common = ctx.common(f"{ctx.document_id}:elec:{source}", paths + period_paths)
         if conv is None or conv.unit != "MWh":
             # Unknown unit: assume kWh as DISCOM bills print, but force review.
             conv = normalise(f.value, "kWh")
             common["data_quality"] = "needs_review"
-        out.append(ElectricityRecord(**common, source=source, quantity_mwh=round(conv.value, 6), **base))
+        if estimated:
+            common["data_quality"] = "needs_review"
+            common["notes"] = ["kWh estimated as kVAh x average power factor"]
+        if not split:
+            out.append(ElectricityRecord(**common, source=source, quantity_mwh=round(conv.value, 6),
+                                         estimated_from_kvah=estimated, **base))
+            continue
+        for month, share in split.items():
+            rec = dict(common, record_id=f"{common['record_id']}:{month}",
+                       notes=common.get("notes", []) + [f"{share:.1%} of a {(end - start).days}-day bill, split by days"])
+            out.append(ElectricityRecord(**rec, source=source, quantity_mwh=round(conv.value * share, 6),
+                                         allocation="pro_rata_days", allocated_share=round(share, 6),
+                                         estimated_from_kvah=estimated, **dict(base, period=month)))
     return out
 
 
 def _fuel(inv: FuelInvoice, ctx: _Ctx) -> list[AnyRecord]:
     p = inv.parties
     period = _month(parse_date(p.invoice_date))
+    sign = _sign(p.document_kind, p.note_reason)
+    if sign is None:
+        return []
     out: list[AnyRecord] = []
     for i, line in enumerate(inv.lines):
         q = line.quantity
-        if q.value is None:
+        if q.value is None or line.line_kind != LineKind.goods:
             continue
         conv = normalise(q.value, q.unit)
         paths = [f"lines[{i}].quantity", f"lines[{i}].description", "parties.invoice_date", "parties.supplier_name"]
         common = ctx.common(f"{ctx.document_id}:fuel:{i}", paths)
         if conv is None:
+            common["data_quality"] = "needs_review"
+        common["notes"] = _note_notes(p)
+        if p.note_reason == NoteReason.other:
             common["data_quality"] = "needs_review"
         ncv = inv.net_calorific_value
         out.append(ActivityRecord(
@@ -233,10 +328,15 @@ def _fuel(inv: FuelInvoice, ctx: _Ctx) -> list[AnyRecord]:
             source_stream=line.fuel_type.value,
             description=line.description.value,
             period=period,
-            quantity=round(conv.value, 6) if conv else q.value,
+            quantity=sign * (round(conv.value, 6) if conv else q.value),
             unit=conv.unit if conv else (q.unit or "unknown"),
-            original_quantity=q.value,
+            original_quantity=sign * q.value,
             original_unit=q.unit,
+            document_kind=p.document_kind.value,
+            reference_invoice_number=p.reference_invoice_number.value,
+            ship_to_address=p.ship_to_address.value,
+            vehicle_number=p.vehicle_number.value,
+            invoice_date=p.invoice_date.value,
             ncv=ncv.value,
             ncv_unit=ncv.unit,
             supplier_name=p.supplier_name.value,
@@ -246,19 +346,33 @@ def _fuel(inv: FuelInvoice, ctx: _Ctx) -> list[AnyRecord]:
     return out
 
 
+def _note_notes(p) -> list[str]:
+    if p.document_kind in (DocumentKind.credit_note, DocumentKind.debit_note):
+        ref = p.reference_invoice_number.value or "an unnamed invoice"
+        verb = "subtracts from" if p.document_kind == DocumentKind.credit_note else "adds to"
+        return [f"{p.document_kind.value.replace('_', ' ').capitalize()} {verb} {ref}"]
+    return []
+
+
 def _precursor(inv: PrecursorInvoice, ctx: _Ctx) -> list[AnyRecord]:
     p = inv.parties
     period = _month(parse_date(p.invoice_date))
+    sign = _sign(p.document_kind, p.note_reason)
+    if sign is None:
+        return []
     out: list[AnyRecord] = []
     for i, line in enumerate(inv.lines):
         q = line.quantity
-        if q.value is None:
+        if q.value is None or line.line_kind != LineKind.goods:
             continue
         conv = normalise(q.value, q.unit)
         paths = [f"lines[{i}].quantity", f"lines[{i}].description", "parties.invoice_date",
                  "parties.supplier_name", "parties.supplier_gstin"]
         common = ctx.common(f"{ctx.document_id}:precursor:{i}", paths)
         if conv is None or conv.unit != "t":
+            common["data_quality"] = "needs_review"
+        common["notes"] = _note_notes(p)
+        if p.note_reason == NoteReason.other:
             common["data_quality"] = "needs_review"
         out.append(PrecursorInput(
             **common,
@@ -267,7 +381,12 @@ def _precursor(inv: PrecursorInvoice, ctx: _Ctx) -> list[AnyRecord]:
             grade=line.grade.value,
             hsn_code=line.hsn_code.value,
             period=period,
-            quantity_t=round(conv.value, 6) if conv and conv.unit == "t" else q.value,
+            quantity_t=sign * (round(conv.value, 6) if conv and conv.unit == "t" else q.value),
+            document_kind=p.document_kind.value,
+            reference_invoice_number=p.reference_invoice_number.value,
+            ship_to_address=p.ship_to_address.value,
+            vehicle_number=p.vehicle_number.value,
+            invoice_date=p.invoice_date.value,
             supplier_name=p.supplier_name.value,
             supplier_gstin=p.supplier_gstin.value,
             supplier_installation_address=p.supplier_address.value,
@@ -301,6 +420,8 @@ def _production(log: ProductionLog, ctx: _Ctx) -> list[AnyRecord]:
             tonnes=round(conv.value, 6) if conv and conv.unit == "t" else q.value,
             input_material_t=round(inp_conv.value, 6) if inp_conv and inp_conv.unit == "t" else None,
             furnace_hours=e.furnace_hours.value,
+            plant_name=log.plant_name.value,
+            cbam_good=is_cbam_steel(e.hsn_code.value),
         ))
     return out
 
@@ -329,8 +450,29 @@ def _sales(reg: SalesRegister, ctx: _Ctx) -> list[AnyRecord]:
             product_description=e.product_description.value,
             tonnes=round(conv.value, 6) if conv and conv.unit == "t" else q.value,
             value_inr=e.value_inr.value,
+            cbam_good=is_cbam_steel(e.hsn_code.value),
         ))
     return out
+
+
+def _weighment(slip: WeighbridgeSlip, ctx: _Ctx) -> list[AnyRecord]:
+    f = slip.net_weight
+    if f.value is None:
+        return []
+    conv = normalise(f.value, f.unit, default="kg")
+    common = ctx.common(f"{ctx.document_id}:weighment", ["net_weight", "slip_date", "vehicle_number"])
+    if conv is None or conv.unit != "t":
+        common["data_quality"] = "needs_review"
+    return [WeighmentRecord(
+        **common,
+        date=slip.slip_date.value,
+        period=_month(parse_date(slip.slip_date)),
+        slip_number=slip.slip_number.value,
+        vehicle_number=slip.vehicle_number.value,
+        party_name=slip.party_name.value,
+        material=slip.material.value,
+        net_t=round(conv.value, 6) if conv and conv.unit == "t" else f.value,
+    )]
 
 
 _BUILDERS = {
@@ -339,6 +481,7 @@ _BUILDERS = {
     DocType.precursor_invoice: _precursor,
     DocType.production_log: _production,
     DocType.sales_register: _sales,
+    DocType.weighbridge_slip: _weighment,
 }
 
 

@@ -29,7 +29,17 @@ SAMPLE_TYPES = {
     "scrap_invoice_SM-0931.pdf": DocType.precursor_invoice,
     "production_register_2026-10.xlsx": DocType.production_log,
     "tally_sales_register_2026-10.csv": DocType.sales_register,
+    # Messy samples (generate_messy_samples.py)
+    "electricity_bill_bimonthly_2meters_pa.pdf": DocType.electricity_bill,
+    "production_book_kachha_2026-11.jpg": DocType.production_log,
+    "billet_invoice_MGI-T-5521_stamped_photo.jpg": DocType.precursor_invoice,
+    "coke_invoice_KC-2207_unit2.pdf": DocType.fuel_invoice,
+    "coke_credit_note_KC-CN-0041.pdf": DocType.fuel_invoice,
+    "weighbridge_slip_7781_PB10JK5521.jpg": DocType.weighbridge_slip,
+    "tally_sales_register_messy_2026-11.xlsx": DocType.sales_register,
+    "electricity_bill_2026-10_photo_part1.jpg": DocType.electricity_bill,
 }
+CLEAN_SAMPLES = list(SAMPLE_TYPES)[:8]
 
 
 def recorded_output(stem: str) -> dict:
@@ -49,7 +59,7 @@ class ReplayBackend:
         self.calls.append("classify")
         c = self.classification or Classification(
             doc_type=SAMPLE_TYPES.get(doc.path.name, DocType.unknown), confidence=0.97, language="en",
-            reason="replayed")
+            reason="replayed", printed_page_total=0)
         return c, CallInfo("classify", "replay", "replay", "end_turn")
 
     def extract(self, doc: LoadedDocument, doc_type: DocType):

@@ -1,0 +1,158 @@
+{
+  "weighbridge_name": {
+    "found": true,
+    "value": "Shri Guru Kirpa Dharam Kanta",
+    "evidence": {
+      "page": 1,
+      "source_text": "SHRI GURU KIRPA DHARAM KANTA",
+      "box": {
+        "x0": 60.8,
+        "y0": 68.9,
+        "x1": 732.8,
+        "y1": 92.9
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.95
+  },
+  "slip_number": {
+    "found": true,
+    "value": "7781",
+    "evidence": {
+      "page": 1,
+      "source_text": "Slip No    : 7781",
+      "box": {
+        "x0": 60.2,
+        "y0": 226.3,
+        "x1": 502.1,
+        "y1": 254.8
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.95
+  },
+  "slip_date": {
+    "found": true,
+    "value": "2026-11-06",
+    "evidence": {
+      "page": 1,
+      "source_text": "Date       : 06/11/2026",
+      "box": {
+        "x0": 59.4,
+        "y0": 298.9,
+        "x1": 623.4,
+        "y1": 326.9
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.95
+  },
+  "vehicle_number": {
+    "found": true,
+    "value": "PB10JK5521",
+    "evidence": {
+      "page": 1,
+      "source_text": "Vehicle No : PB10JK5521",
+      "box": {
+        "x0": 59.0,
+        "y0": 376.2,
+        "x1": 624.4,
+        "y1": 397.8
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.95
+  },
+  "party_name": {
+    "found": true,
+    "value": "Kartar Coke",
+    "evidence": {
+      "page": 1,
+      "source_text": "Party      : Kartar Coke",
+      "box": {
+        "x0": 60.0,
+        "y0": 441.3,
+        "x1": 619.2,
+        "y1": 480.5
+      },
+      "cell": ""
+    },
+    "legibility": "handwritten",
+    "confidence": 0.85
+  },
+  "material": {
+    "found": true,
+    "value": "COKE",
+    "evidence": {
+      "page": 1,
+      "source_text": "Material   : COKE",
+      "box": {
+        "x0": 60.6,
+        "y0": 527.2,
+        "x1": 502.3,
+        "y1": 548.2
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.95
+  },
+  "gross_weight": {
+    "found": true,
+    "value": 39820,
+    "unit": "Kg",
+    "evidence": {
+      "page": 1,
+      "source_text": "Gross Wt   : 39820 Kg",
+      "box": {
+        "x0": 60.9,
+        "y0": 601.7,
+        "x1": 584.5,
+        "y1": 629.7
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.95
+  },
+  "tare_weight": {
+    "found": true,
+    "value": 15600,
+    "unit": "Kg",
+    "evidence": {
+      "page": 1,
+      "source_text": "Tare Wt    : 15600 Kg",
+      "box": {
+        "x0": 60.1,
+        "y0": 676.2,
+        "x1": 583.6,
+        "y1": 704.2
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.95
+  },
+  "net_weight": {
+    "found": true,
+    "value": 24220,
+    "unit": "Kg",
+    "evidence": {
+      "page": 1,
+      "source_text": "Net Wt     : 24220 Kg",
+      "box": {
+        "x0": 59.9,
+        "y0": 751.9,
+        "x1": 584.2,
+        "y1": 779.9
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.95
+  }
+}

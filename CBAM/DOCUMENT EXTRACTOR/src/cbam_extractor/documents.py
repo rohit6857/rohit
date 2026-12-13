@@ -26,6 +26,7 @@ class DocType(str, Enum):
     precursor_invoice = "precursor_invoice"
     production_log = "production_log"
     sales_register = "sales_register"
+    weighbridge_slip = "weighbridge_slip"
     unknown = "unknown"
 
 
@@ -34,16 +35,34 @@ class Classification(_Closed):
         description=(
             "electricity_bill: DISCOM power bill. fuel_invoice: purchase of coal, coke, furnace oil, LPG, PNG, "
             "diesel or other fuel. precursor_invoice: purchase of billets, blooms, ingots, scrap, pig iron, DRI, "
-            "HR coil or wire rod. production_log: production register or furnace log. sales_register: ERP "
-            "export (Tally, Busy, SAP) or list of sales/export invoices. unknown: anything else."
+            "HR coil or wire rod, including credit and debit notes for them. production_log: production register, "
+            "furnace log or handwritten (kachha) production book. sales_register: ERP export (Tally, Busy, SAP) "
+            "or list of sales/export invoices. weighbridge_slip: weighbridge / dharam kanta weight slip with "
+            "gross and tare weights. unknown: anything else."
         )
     )
     confidence: float = Field(description="0 to 1.")
     language: Literal["en", "hi", "pa", "mixed"] = Field(description="Main language of the document.")
     reason: str = Field(description="One short sentence on what gave the type away.")
+    printed_page_total: int = Field(description=(
+        "The total page count printed on the document, e.g. 3 for 'Page 1 of 3'. 0 if no total is printed."))
 
 
 # --------------------------------------------------------------------------- electricity
+
+
+class BillingBasis(str, Enum):
+    kwh = "kwh"
+    kvah = "kvah"
+    not_stated = "not_stated"
+
+
+class MeterReading(_Closed):
+    meter_number: TextField
+    multiplying_factor: NumberField
+    previous_reading_kwh: NumberField
+    current_reading_kwh: NumberField
+    units_kwh: NumberField = Field(description="kWh for this meter after MF, as printed.")
 
 
 class ElectricityBill(_Closed):
@@ -63,6 +82,12 @@ class ElectricityBill(_Closed):
     current_reading_kwh: NumberField
     units_consumed_kwh: NumberField = Field(description="Billed active energy in kWh after MF, from grid supply.")
     units_consumed_kvah: NumberField
+    billing_basis: BillingBasis = Field(description=(
+        "kvah if energy charges are billed on kVAh (common for Punjab large-supply bills), kwh if on kWh."))
+    average_power_factor: NumberField = Field(description="Average / billed power factor, if printed.")
+    additional_meters: list[MeterReading] = Field(description=(
+        "Every meter other than the one in meter_number, previous_reading_kwh and current_reading_kwh, "
+        "e.g. a second feeder or a check meter. Empty for single-meter bills."))
     open_access_units_kwh: NumberField = Field(description="Energy wheeled under open access, if shown.")
     captive_or_solar_units_kwh: NumberField = Field(description="Captive / rooftop solar / net-metered units, if shown.")
     total_amount_inr: NumberField
@@ -96,12 +121,43 @@ class PrecursorType(str, Enum):
     other = "other"
 
 
+class DocumentKind(str, Enum):
+    tax_invoice = "tax_invoice"
+    credit_note = "credit_note"
+    debit_note = "debit_note"
+    proforma_invoice = "proforma_invoice"
+    delivery_challan = "delivery_challan"
+    bill_of_supply = "bill_of_supply"
+    other = "other"
+
+
+class NoteReason(str, Enum):
+    quantity_return_or_shortage = "quantity_return_or_shortage"
+    rate_difference = "rate_difference"
+    other = "other"
+    not_a_note = "not_a_note"
+
+
+class LineKind(str, Enum):
+    goods = "goods"
+    freight = "freight"
+    loading_unloading = "loading_unloading"
+    other_charge = "other_charge"
+
+
 class InvoiceParties(_Closed):
+    document_kind: DocumentKind = Field(description="What the document calls itself: tax invoice, credit note ...")
+    note_reason: NoteReason = Field(description=(
+        "For credit / debit notes: whether they return or correct a quantity, or only change the rate. "
+        "not_a_note for invoices."))
+    reference_invoice_number: TextField = Field(description="For credit / debit notes: the original invoice number.")
     supplier_name: TextField
     supplier_gstin: TextField
     supplier_address: TextField = Field(description="Dispatch-from / works address if printed, else the registered address.")
     buyer_name: TextField
     buyer_gstin: TextField
+    ship_to_name: TextField = Field(description="Consignee / ship-to name if printed separately from bill-to.")
+    ship_to_address: TextField = Field(description="Consignee / ship-to / delivery address if printed.")
     invoice_number: TextField
     invoice_date: DateField
     irn: TextField = Field(description="64-character e-invoice IRN, if printed.")
@@ -110,6 +166,7 @@ class InvoiceParties(_Closed):
 
 
 class FuelLine(_Closed):
+    line_kind: LineKind = Field(description="goods for the fuel itself; freight, loading or other charges otherwise.")
     description: TextField
     fuel_type: FuelType
     hsn_code: TextField
@@ -128,6 +185,7 @@ class FuelInvoice(_Closed):
 
 
 class PrecursorLine(_Closed):
+    line_kind: LineKind = Field(description="goods for the material itself; freight, loading or other charges otherwise.")
     description: TextField
     precursor_type: PrecursorType
     hsn_code: TextField
@@ -182,12 +240,28 @@ class SalesRegister(_Closed):
     entries: list[SalesEntry] = Field(description="One per sale row. Skip total and subtotal rows.")
 
 
+# --------------------------------------------------------------------------- weighbridge
+
+
+class WeighbridgeSlip(_Closed):
+    weighbridge_name: TextField
+    slip_number: TextField
+    slip_date: DateField
+    vehicle_number: TextField
+    party_name: TextField = Field(description="Supplier or customer written on the slip.")
+    material: TextField
+    gross_weight: NumberField
+    tare_weight: NumberField
+    net_weight: NumberField
+
+
 SCHEMA_BY_TYPE: dict[DocType, type[BaseModel]] = {
     DocType.electricity_bill: ElectricityBill,
     DocType.fuel_invoice: FuelInvoice,
     DocType.precursor_invoice: PrecursorInvoice,
     DocType.production_log: ProductionLog,
     DocType.sales_register: SalesRegister,
+    DocType.weighbridge_slip: WeighbridgeSlip,
 }
 
 # Fields a verifier cannot do without. Missing ones force human review.
@@ -202,4 +276,11 @@ REQUIRED_FIELDS: dict[DocType, list[str]] = {
     DocType.precursor_invoice: ["parties.supplier_name", "parties.invoice_number", "parties.invoice_date"],
     DocType.production_log: ["plant_name"],
     DocType.sales_register: [],
+    DocType.weighbridge_slip: ["slip_date", "vehicle_number", "net_weight"],
+}
+
+# Register-like documents whose entries can be extracted in chunks and concatenated.
+CHUNKABLE: dict[DocType, str] = {
+    DocType.production_log: "entries",
+    DocType.sales_register: "entries",
 }

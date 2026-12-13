@@ -13,6 +13,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "consumer_number": {
@@ -29,6 +30,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "consumer_name": {
@@ -45,6 +47,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "premises_address": {
@@ -61,6 +64,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "bill_number": {
@@ -77,6 +81,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "bill_date": {
@@ -93,6 +98,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "billing_period_start": {
@@ -109,6 +115,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "billing_period_end": {
@@ -125,6 +132,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "tariff_category": {
@@ -141,6 +149,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "contract_demand_kva": {
@@ -158,6 +167,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "meter_number": {
@@ -174,6 +184,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "multiplying_factor": {
@@ -191,6 +202,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "previous_reading_kwh": {
@@ -208,6 +220,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "current_reading_kwh": {
@@ -225,6 +238,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "units_consumed_kwh": {
@@ -242,6 +256,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "units_consumed_kvah": {
@@ -259,8 +274,29 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
+  "billing_basis": "kwh",
+  "average_power_factor": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "additional_meters": [],
   "open_access_units_kwh": {
     "found": false,
     "value": 0,
@@ -276,6 +312,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.0
   },
   "captive_or_solar_units_kwh": {
@@ -293,6 +330,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   },
   "total_amount_inr": {
@@ -310,6 +348,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   }
 }

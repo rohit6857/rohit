@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from cbam_extractor import DocType, Extractor
@@ -16,13 +18,15 @@ def by_type(result, record_type):
     return [r for r in result.records if r.record_type == record_type]
 
 
-@pytest.mark.parametrize("name", [n for n in SAMPLE_TYPES if not n.endswith("_scan.jpg")])
+@pytest.mark.parametrize("name", [n for n in SAMPLE_TYPES if not n.endswith(".jpg")])
 def test_every_value_traces_to_a_page(name):
     r = run(name)
     for f in r.fields:
         if f.value is None:
             continue
-        assert f.grounding in ("exact_quote", "cell"), (f.path, f.grounding, f.grounding_note)
+        short = len(re.sub(r"\W", "", f.source_text or "")) < 3  # e.g. an MF of '10' in a table
+        allowed = ("exact_quote", "cell", "value_only") if short else ("exact_quote", "cell")
+        assert f.grounding in allowed, (f.path, f.grounding, f.grounding_note)
         assert f.box is not None or f.cell is not None
         assert f.page is not None
     for rec in r.records:
@@ -146,7 +150,7 @@ def test_user_supplied_type_skips_classification():
 
 def test_low_confidence_classification_needs_review():
     backend = ReplayBackend(classification=Classification(
-        doc_type=DocType.precursor_invoice, confidence=0.5, language="en", reason="unclear"))
+        doc_type=DocType.precursor_invoice, confidence=0.5, language="en", reason="unclear", printed_page_total=0))
     r = run("billet_invoice_MGI-T-5521.pdf", backend)
     assert r.status == "needs_review"
     assert any("guessed with confidence" in x for x in r.review_reasons)
@@ -154,7 +158,7 @@ def test_low_confidence_classification_needs_review():
 
 def test_unknown_document():
     backend = ReplayBackend(classification=Classification(
-        doc_type=DocType.unknown, confidence=0.9, language="en", reason="a brochure"))
+        doc_type=DocType.unknown, confidence=0.9, language="en", reason="a brochure", printed_page_total=0))
     r = run("billet_invoice_MGI-T-5521.pdf", backend)
     assert r.status == "unsupported" and not r.records
     assert backend.calls == ["classify"]

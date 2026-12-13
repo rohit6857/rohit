@@ -1,0 +1,590 @@
+{
+  "plant_name": {
+    "found": true,
+    "value": "Gobind Steel (Unit-II)",
+    "evidence": {
+      "page": 1,
+      "source_text": "Gobind Steel (Unit-II)",
+      "box": {
+        "x0": 982.5,
+        "y0": 54.8,
+        "x1": 1302.5,
+        "y1": 87.8
+      },
+      "cell": ""
+    },
+    "legibility": "handwritten",
+    "confidence": 0.88
+  },
+  "period_start": {
+    "found": false,
+    "value": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "period_end": {
+    "found": false,
+    "value": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "entries": [
+    {
+      "date": {
+        "found": true,
+        "value": "2026-11-01",
+        "evidence": {
+          "page": 1,
+          "source_text": "01/11/26",
+          "box": {
+            "x0": 141.2,
+            "y0": 213.3,
+            "x1": 279.2,
+            "y1": 240.3
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT 12mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT 12mm",
+          "box": {
+            "x0": 422.9,
+            "y0": 218.8,
+            "x1": 598.9,
+            "y1": 245.8
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "hsn_code": {
+        "found": false,
+        "value": "",
+        "evidence": {
+          "page": 0,
+          "source_text": "",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": ""
+        },
+        "legibility": "printed",
+        "confidence": 0.0
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 88.25,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "88.25",
+          "box": {
+            "x0": 1047.9,
+            "y0": 214.1,
+            "x1": 1133.9,
+            "y1": 240.1
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 92.4,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "92.40",
+          "box": {
+            "x0": 800.9,
+            "y0": 217.7,
+            "x1": 886.9,
+            "y1": 243.7
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 21.5,
+        "unit": "Hrs",
+        "evidence": {
+          "page": 1,
+          "source_text": "21.5",
+          "box": {
+            "x0": 1330.2,
+            "y0": 213.4,
+            "x1": 1397.2,
+            "y1": 240.4
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      }
+    },
+    {
+      "date": {
+        "found": true,
+        "value": "2026-11-02",
+        "evidence": {
+          "page": 1,
+          "source_text": "02/11/26",
+          "box": {
+            "x0": 138.1,
+            "y0": 276.5,
+            "x1": 276.1,
+            "y1": 303.5
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT 12mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "do",
+          "box": {
+            "x0": 417.2,
+            "y0": 278.8,
+            "x1": 454.2,
+            "y1": 304.8
+          },
+          "cell": ""
+        },
+        "legibility": "ditto",
+        "confidence": 0.8
+      },
+      "hsn_code": {
+        "found": false,
+        "value": "",
+        "evidence": {
+          "page": 0,
+          "source_text": "",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": ""
+        },
+        "legibility": "printed",
+        "confidence": 0.0
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 86.05,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "86.05",
+          "box": {
+            "x0": 1050.1,
+            "y0": 279.8,
+            "x1": 1136.1,
+            "y1": 305.8
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 90.1,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "90.10",
+          "box": {
+            "x0": 799.6,
+            "y0": 280.1,
+            "x1": 885.6,
+            "y1": 307.1
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 21.0,
+        "unit": "Hrs",
+        "evidence": {
+          "page": 1,
+          "source_text": "21.0",
+          "box": {
+            "x0": 1330.0,
+            "y0": 279.0,
+            "x1": 1397.0,
+            "y1": 306.0
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      }
+    },
+    {
+      "date": {
+        "found": true,
+        "value": "2026-11-03",
+        "evidence": {
+          "page": 1,
+          "source_text": "03/11/26",
+          "box": {
+            "x0": 139.7,
+            "y0": 338.7,
+            "x1": 277.7,
+            "y1": 365.7
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT 16mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT 16mm",
+          "box": {
+            "x0": 423.0,
+            "y0": 343.0,
+            "x1": 599.0,
+            "y1": 370.0
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "hsn_code": {
+        "found": false,
+        "value": "",
+        "evidence": {
+          "page": 0,
+          "source_text": "",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": ""
+        },
+        "legibility": "printed",
+        "confidence": 0.0
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 91.02,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "84.50 91.02",
+          "box": {
+            "x0": 1048.9,
+            "y0": 331.4,
+            "x1": 1237.6,
+            "y1": 365.4
+          },
+          "cell": ""
+        },
+        "legibility": "corrected",
+        "confidence": 0.8
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 95.3,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "95.30",
+          "box": {
+            "x0": 802.0,
+            "y0": 342.2,
+            "x1": 888.0,
+            "y1": 368.2
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 22.5,
+        "unit": "Hrs",
+        "evidence": {
+          "page": 1,
+          "source_text": "22.5",
+          "box": {
+            "x0": 1331.6,
+            "y0": 340.4,
+            "x1": 1398.6,
+            "y1": 366.4
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      }
+    },
+    {
+      "date": {
+        "found": true,
+        "value": "2026-11-04",
+        "evidence": {
+          "page": 1,
+          "source_text": "04/11/26",
+          "box": {
+            "x0": 142.1,
+            "y0": 401.3,
+            "x1": 280.1,
+            "y1": 428.3
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "product_description": {
+        "found": true,
+        "value": "TMT 16mm",
+        "evidence": {
+          "page": 1,
+          "source_text": "TMT 16mm",
+          "box": {
+            "x0": 422.7,
+            "y0": 404.1,
+            "x1": 598.7,
+            "y1": 431.1
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "hsn_code": {
+        "found": false,
+        "value": "",
+        "evidence": {
+          "page": 0,
+          "source_text": "",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": ""
+        },
+        "legibility": "printed",
+        "confidence": 0.0
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 84.1,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "84.10",
+          "box": {
+            "x0": 1052.5,
+            "y0": 401.8,
+            "x1": 1138.5,
+            "y1": 428.8
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 88.0,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "88.00",
+          "box": {
+            "x0": 797.0,
+            "y0": 401.3,
+            "x1": 883.0,
+            "y1": 427.3
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 20.0,
+        "unit": "Hrs",
+        "evidence": {
+          "page": 1,
+          "source_text": "20.0",
+          "box": {
+            "x0": 1332.9,
+            "y0": 402.4,
+            "x1": 1399.9,
+            "y1": 428.4
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      }
+    },
+    {
+      "date": {
+        "found": true,
+        "value": "2026-11-05",
+        "evidence": {
+          "page": 1,
+          "source_text": "05/11/26",
+          "box": {
+            "x0": 137.4,
+            "y0": 464.8,
+            "x1": 275.4,
+            "y1": 491.8
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "product_description": {
+        "found": true,
+        "value": "Angle 50x5",
+        "evidence": {
+          "page": 1,
+          "source_text": "Angle 50x5",
+          "box": {
+            "x0": 421.7,
+            "y0": 463.6,
+            "x1": 589.7,
+            "y1": 497.6
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "hsn_code": {
+        "found": false,
+        "value": "",
+        "evidence": {
+          "page": 0,
+          "source_text": "",
+          "box": {
+            "x0": 0,
+            "y0": 0,
+            "x1": 0,
+            "y1": 0
+          },
+          "cell": ""
+        },
+        "legibility": "printed",
+        "confidence": 0.0
+      },
+      "quantity_produced": {
+        "found": true,
+        "value": 57.3,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "57.30",
+          "box": {
+            "x0": 1052.8,
+            "y0": 466.5,
+            "x1": 1138.8,
+            "y1": 492.5
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "input_material_consumed": {
+        "found": true,
+        "value": 60.0,
+        "unit": "MT",
+        "evidence": {
+          "page": 1,
+          "source_text": "60.00",
+          "box": {
+            "x0": 797.5,
+            "y0": 464.0,
+            "x1": 883.5,
+            "y1": 490.0
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      },
+      "furnace_hours": {
+        "found": true,
+        "value": 15.5,
+        "unit": "Hrs",
+        "evidence": {
+          "page": 1,
+          "source_text": "15.5",
+          "box": {
+            "x0": 1327.7,
+            "y0": 462.5,
+            "x1": 1394.7,
+            "y1": 489.5
+          },
+          "cell": ""
+        },
+        "legibility": "handwritten",
+        "confidence": 0.9
+      }
+    }
+  ]
+}

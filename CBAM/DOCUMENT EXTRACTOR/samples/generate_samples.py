@@ -30,6 +30,7 @@ from reportlab.pdfgen import canvas
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src"))
+sys.path.insert(0, str(HERE))
 from cbam_extractor.loaders import resized_size  # noqa: E402
 
 DOCS = HERE / "docs"
@@ -46,8 +47,9 @@ class Page:
         self.c = c
         self.spans: dict[str, tuple[str, tuple[float, float, float, float]]] = {}
 
-    def text(self, x: float, y: float, s: str, size: float = 9, bold: bool = False, key: str | None = None) -> str:
-        font = "Helvetica-Bold" if bold else "Helvetica"
+    def text(self, x: float, y: float, s: str, size: float = 9, bold: bool = False, key: str | None = None,
+             font: str | None = None) -> str:
+        font = font or ("Helvetica-Bold" if bold else "Helvetica")
         self.c.setFont(font, size)
         self.c.drawString(x, y, s)
         w = stringWidth(s, font, size)
@@ -83,20 +85,20 @@ ZERO_BOX = {"x0": 0, "y0": 0, "x1": 0, "y1": 0}
 NO_EVIDENCE = {"page": 0, "source_text": "", "box": ZERO_BOX, "cell": ""}
 
 
-def num(value, unit, ev, conf=0.96):
-    return {"found": True, "value": value, "unit": unit or "", "evidence": ev, "confidence": conf}
+def num(value, unit, ev, conf=0.96, leg="printed"):
+    return {"found": True, "value": value, "unit": unit or "", "evidence": ev, "legibility": leg, "confidence": conf}
 
 
-def txt(value, ev, conf=0.96):
-    return {"found": True, "value": value, "evidence": ev, "confidence": conf}
+def txt(value, ev, conf=0.96, leg="printed"):
+    return {"found": True, "value": value, "evidence": ev, "legibility": leg, "confidence": conf}
 
 
-def dt(value, ev, conf=0.96):
-    return {"found": True, "value": value, "evidence": ev, "confidence": conf}
+def dt(value, ev, conf=0.96, leg="printed"):
+    return {"found": True, "value": value, "evidence": ev, "legibility": leg, "confidence": conf}
 
 
-NULL_NUM = {"found": False, "value": 0, "unit": "", "evidence": NO_EVIDENCE, "confidence": 0.0}
-NULL_TXT = {"found": False, "value": "", "evidence": NO_EVIDENCE, "confidence": 0.0}
+NULL_NUM = {"found": False, "value": 0, "unit": "", "evidence": NO_EVIDENCE, "legibility": "printed", "confidence": 0.0}
+NULL_TXT = {"found": False, "value": "", "evidence": NO_EVIDENCE, "legibility": "printed", "confidence": 0.0}
 
 
 def inr(x: float) -> str:
@@ -194,6 +196,9 @@ def electricity_bill() -> dict:
         "current_reading_kwh": num(513510, None, p.ev("l_cur", "cur")),
         "units_consumed_kwh": num(1245600, "kWh", p.ev("l_units", "units")),
         "units_consumed_kvah": num(1311158, "kVAh", p.ev("l_kvah", "kvah")),
+        "billing_basis": "kwh",
+        "average_power_factor": NULL_NUM,
+        "additional_meters": [],
         "open_access_units_kwh": NULL_NUM,
         "captive_or_solar_units_kwh": num(18400, "kWh", p.ev("l_solar", "solar")),
         "total_amount_inr": num(total, "Rs.", p.ev("l_total", "total")),
@@ -206,17 +211,22 @@ def electricity_bill() -> dict:
 
 
 def _invoice(path: Path, supplier: dict, buyer: dict, inv_no: str, inv_date: str, irn: str | None,
-             eway: str, vehicle: str, lines: list[dict], extra: list[str] = ()) -> tuple[Page, dict]:
+             eway: str | None, vehicle: str | None, lines: list[dict], extra: list[str] = (),
+             title: str = "TAX INVOICE", ship_to: dict | None = None, ref: str | None = None) -> tuple[Page, dict]:
     c = canvas.Canvas(str(path), pagesize=A4, invariant=1)
     p = Page(c)
-    p.text(230, 810, "TAX INVOICE", 13, bold=True)
+    p.text(230, 810, title, 13, bold=True, key="title")
     p.text(36, 790, supplier["name"], 11, bold=True, key="sup_name")
     p.text(36, 777, supplier["address"], 8, key="sup_addr")
     p.text(36, 765, "GSTIN:", 8, key="l_sup_gstin"); p.text(70, 765, supplier["gstin"], 8, key="sup_gstin")
     p.text(360, 790, "Invoice No:", key="l_inv"); p.text(420, 790, inv_no, key="inv")
     p.text(360, 776, "Invoice Date:", key="l_date"); p.text(420, 776, inv_date, key="date")
-    p.text(360, 762, "E-Way Bill:", key="l_eway"); p.text(420, 762, eway, key="eway")
-    p.text(360, 748, "Vehicle No:", key="l_veh"); p.text(420, 748, vehicle, key="veh")
+    if eway:
+        p.text(360, 762, "E-Way Bill:", key="l_eway"); p.text(420, 762, eway, key="eway")
+    if vehicle:
+        p.text(360, 748, "Vehicle No:", key="l_veh"); p.text(420, 748, vehicle, key="veh")
+    if ref:
+        p.text(360, 748, "Against Inv:", key="l_ref"); p.text(420, 748, ref, key="ref")
     if irn:
         p.text(36, 735, "IRN:", 7, key="l_irn"); p.text(56, 735, irn, 7, key="irn")
     p.line(726)
@@ -224,6 +234,10 @@ def _invoice(path: Path, supplier: dict, buyer: dict, inv_no: str, inv_date: str
     p.text(36, 699, buyer["name"], key="buy_name")
     p.text(36, 686, buyer["address"], 8)
     p.text(36, 674, "GSTIN:", 8, key="l_buy_gstin"); p.text(70, 674, buyer["gstin"], 8, key="buy_gstin")
+    if ship_to:
+        p.text(300, 712, "Ship To / Consignee:", bold=True)
+        p.text(300, 699, ship_to["name"], key="ship_name")
+        p.text(300, 686, ship_to["address"], 8, key="ship_addr")
     p.line(664)
     cols = [36, 60, 250, 300, 360, 400, 470]
     y = 650
@@ -260,17 +274,23 @@ def _invoice(path: Path, supplier: dict, buyer: dict, inv_no: str, inv_date: str
     p.text(36, 60, "This is a fictional sample document generated for software testing.", 7)
     c.showPage(); c.save()
 
+    kind = {"TAX INVOICE": "tax_invoice", "CREDIT NOTE": "credit_note"}[title]
     parties = {
+        "document_kind": kind,
+        "note_reason": "quantity_return_or_shortage" if kind == "credit_note" else "not_a_note",
+        "reference_invoice_number": txt(ref, p.ev("l_ref", "ref")) if ref else NULL_TXT,
         "supplier_name": txt(supplier["name"], p.ev("sup_name")),
         "supplier_gstin": txt(supplier["gstin"], p.ev("l_sup_gstin", "sup_gstin")),
         "supplier_address": txt(supplier["address"], p.ev("sup_addr")),
         "buyer_name": txt(buyer["name"], p.ev("buy_name")),
         "buyer_gstin": txt(buyer["gstin"], p.ev("l_buy_gstin", "buy_gstin")),
+        "ship_to_name": txt(ship_to["name"], p.ev("ship_name")) if ship_to else NULL_TXT,
+        "ship_to_address": txt(ship_to["address"], p.ev("ship_addr")) if ship_to else NULL_TXT,
         "invoice_number": txt(inv_no, p.ev("l_inv", "inv")),
         "invoice_date": dt("-".join(reversed(inv_date.split("/"))), p.ev("l_date", "date")),
         "irn": txt(irn, p.ev("l_irn", "irn")) if irn else NULL_TXT,
-        "eway_bill_number": txt(eway, p.ev("l_eway", "eway")),
-        "vehicle_number": txt(vehicle, p.ev("l_veh", "veh")),
+        "eway_bill_number": txt(eway, p.ev("l_eway", "eway")) if eway else NULL_TXT,
+        "vehicle_number": txt(vehicle, p.ev("l_veh", "veh")) if vehicle else NULL_TXT,
     }
     return p, {"parties": parties, "grand": grand}
 
@@ -281,6 +301,7 @@ BUYER = {"name": "Gobind Steel Re-Rolling Mills (Sample)", "address": "Plot 41, 
 
 def _line_fields(p: Page, i: int, ln: dict) -> dict:
     return {
+        "line_kind": ln.get("kind", "goods"),
         "description": txt(ln["description"], p.ev(f"d{i}")),
         "hsn_code": txt(ln["hsn"], p.ev(f"h{i}")),
         "grade": txt(ln["grade"], p.ev(f"s{i}") if ln.get("sub") else p.ev(f"d{i}"), 0.9),
@@ -532,11 +553,14 @@ def main() -> None:
     bill = electricity_bill()
     coal_invoice()
     fuel_oil_invoice()
-    billet_invoice()
+    billet = billet_invoice()
     scrap_invoice()
     production_log()
     sales_register()
     scanned_bill(bill)
+    import generate_messy_samples
+
+    generate_messy_samples.main(billet)
     print(f"Wrote {len(list(DOCS.iterdir()))} documents to {DOCS} and model outputs to {OUT}")
 
 

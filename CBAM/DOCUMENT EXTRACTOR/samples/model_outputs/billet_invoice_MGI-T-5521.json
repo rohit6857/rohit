@@ -1,5 +1,24 @@
 {
   "parties": {
+    "document_kind": "tax_invoice",
+    "note_reason": "not_a_note",
+    "reference_invoice_number": {
+      "found": false,
+      "value": "",
+      "evidence": {
+        "page": 0,
+        "source_text": "",
+        "box": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 0,
+          "y1": 0
+        },
+        "cell": ""
+      },
+      "legibility": "printed",
+      "confidence": 0.0
+    },
     "supplier_name": {
       "found": true,
       "value": "Gobindgarh Ispat Pvt Ltd (Sample)",
@@ -14,6 +33,7 @@
         },
         "cell": ""
       },
+      "legibility": "printed",
       "confidence": 0.96
     },
     "supplier_gstin": {
@@ -30,6 +50,7 @@
         },
         "cell": ""
       },
+      "legibility": "printed",
       "confidence": 0.96
     },
     "supplier_address": {
@@ -46,6 +67,7 @@
         },
         "cell": ""
       },
+      "legibility": "printed",
       "confidence": 0.96
     },
     "buyer_name": {
@@ -62,6 +84,7 @@
         },
         "cell": ""
       },
+      "legibility": "printed",
       "confidence": 0.96
     },
     "buyer_gstin": {
@@ -78,7 +101,42 @@
         },
         "cell": ""
       },
+      "legibility": "printed",
       "confidence": 0.96
+    },
+    "ship_to_name": {
+      "found": false,
+      "value": "",
+      "evidence": {
+        "page": 0,
+        "source_text": "",
+        "box": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 0,
+          "y1": 0
+        },
+        "cell": ""
+      },
+      "legibility": "printed",
+      "confidence": 0.0
+    },
+    "ship_to_address": {
+      "found": false,
+      "value": "",
+      "evidence": {
+        "page": 0,
+        "source_text": "",
+        "box": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 0,
+          "y1": 0
+        },
+        "cell": ""
+      },
+      "legibility": "printed",
+      "confidence": 0.0
     },
     "invoice_number": {
       "found": true,
@@ -94,6 +152,7 @@
         },
         "cell": ""
       },
+      "legibility": "printed",
       "confidence": 0.96
     },
     "invoice_date": {
@@ -110,6 +169,7 @@
         },
         "cell": ""
       },
+      "legibility": "printed",
       "confidence": 0.96
     },
     "irn": {
@@ -126,6 +186,7 @@
         },
         "cell": ""
       },
+      "legibility": "printed",
       "confidence": 0.96
     },
     "eway_bill_number": {
@@ -142,6 +203,7 @@
         },
         "cell": ""
       },
+      "legibility": "printed",
       "confidence": 0.96
     },
     "vehicle_number": {
@@ -158,11 +220,13 @@
         },
         "cell": ""
       },
+      "legibility": "printed",
       "confidence": 0.96
     }
   },
   "lines": [
     {
+      "line_kind": "goods",
       "description": {
         "found": true,
         "value": "MS Billets 100x100 mm, Fe 500D",
@@ -177,6 +241,7 @@
           },
           "cell": ""
         },
+        "legibility": "printed",
         "confidence": 0.96
       },
       "hsn_code": {
@@ -193,6 +258,7 @@
           },
           "cell": ""
         },
+        "legibility": "printed",
         "confidence": 0.96
       },
       "grade": {
@@ -209,6 +275,7 @@
           },
           "cell": ""
         },
+        "legibility": "printed",
         "confidence": 0.92
       },
       "quantity": {
@@ -226,6 +293,7 @@
           },
           "cell": ""
         },
+        "legibility": "printed",
         "confidence": 0.96
       },
       "rate_inr": {
@@ -243,6 +311,7 @@
           },
           "cell": ""
         },
+        "legibility": "printed",
         "confidence": 0.96
       },
       "taxable_value_inr": {
@@ -260,6 +329,7 @@
           },
           "cell": ""
         },
+        "legibility": "printed",
         "confidence": 0.96
       },
       "precursor_type": "billet",
@@ -289,6 +359,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.96
   }
 }
