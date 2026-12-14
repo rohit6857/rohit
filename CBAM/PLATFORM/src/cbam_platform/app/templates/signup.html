@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<div class="auth card"><h1>Create an account</h1>
+<form method="post" action="/signup"><input type="hidden" name="csrf" value="{{csrf}}">
+<p><label>Your name<br><input name="name" style="width:100%"></label></p>
+<p><label>Email<br><input name="email" type="email" required style="width:100%"></label></p>
+<p><label>Password (8+ characters)<br><input name="password" type="password" minlength="8" required style="width:100%"></label></p>
+<button>Sign up</button></form><p class="muted">Have an account? <a href="/login">Log in</a></p></div>{% endblock %}

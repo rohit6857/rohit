@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block body %}<h1>Review: {{ doc.file_name }} <span class="pill {{doc.status}}">{{ doc.status.replace('_',' ') }}</span></h1>
+{% if doc.error %}<div class="flash err">{{ doc.error }}</div>{% endif %}
+{% for r in doc.review_reasons %}<div class="flash err" style="background:#fef3c7;color:#92400e">{{ r }}</div>{% endfor %}
+<div class="grid g2"><div>
+{% if doc.mime_type.startswith('image') or doc.file_name.lower().endswith(('.jpg','.jpeg','.png')) %}<img src="/f/{{factory.id}}/documents/{{doc.id}}/file" style="width:100%;border:1px solid #e5e7eb;border-radius:6px">
+{% elif doc.file_name.lower().endswith('.pdf') %}<iframe class="preview" src="/f/{{factory.id}}/documents/{{doc.id}}/file"></iframe>
+{% else %}<p><a href="/f/{{factory.id}}/documents/{{doc.id}}/file">Open the file</a></p>{% endif %}
+<p class="small muted">SHA-256 {{ doc.sha256 }}</p></div>
+<div><h2>Values used in the calculation</h2>
+{% for dp in dps %}<form method="post" action="/f/{{factory.id}}/data/{{dp.id}}" class="card"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="next_url" value="/f/{{factory.id}}/documents/{{doc.id}}">
+<div><b>{{ dp.category }} · {{ dp.label }}</b> {% if dp.needs_review %}<span class="pill warning">check</span>{% endif %} {% if dp.basis=='reviewed' %}<span class="pill info">corrected</span>{% endif %}
+<span class="muted small">confidence {{ (dp.confidence or 0)|num(2) }}{% if dp.page %} · page {{dp.page}}{% endif %}{% if dp.cell %} · cell {{dp.cell}}{% endif %}</span></div>
+{% if dp.quote %}<div class="small">Read from: <span class="quote">{{ dp.quote }}</span></div>{% endif %}
+{% if dp.original_value is not none %}<div class="small muted">Originally read as {{ dp.original_value }}</div>{% endif %}
+<div class="row" style="margin-top:6px"><label>Value<input type="number" step="any" name="value" value="{{ dp.value }}"></label>
+<label>Unit<input name="unit" value="{{ dp.unit }}" size="6"></label><label>Month<input name="period" value="{{ dp.period or '' }}" size="8"></label>
+<label>Name<input name="name" value="{{ dp.name }}" size="10"></label>
+<label>Leave out<select name="excluded"><option value="">no</option><option value="1" {{ 'selected' if dp.excluded }}>yes</option></select></label>
+<label>Why changed<input name="reason" placeholder="needed if you change it" size="22"></label><button class="small">Save</button></div></form>
+{% else %}<p class="muted">No values from this document.</p>{% endfor %}
+{% if role != 'viewer' %}<form method="post" action="/f/{{factory.id}}/documents/{{doc.id}}/confirm"><input type="hidden" name="csrf" value="{{csrf}}"><button>I checked these values against the document</button></form>
+<form method="post" action="/f/{{factory.id}}/documents/{{doc.id}}/extract" style="margin-top:8px"><input type="hidden" name="csrf" value="{{csrf}}"><button class="ghost small">Read the document again</button></form>{% endif %}
+<details style="margin-top:16px"><summary>All fields read ({{ fields|length }}) and checks ({{ issues|length }})</summary>
+{% for i in issues %}<div class="small"><span class="pill {{ i.severity if i.severity in ('error','warning') else 'info' }}">{{ i.severity }}</span> {{ i.message }}</div>{% endfor %}
+<table class="small"><tr><th>Field</th><th>Value</th><th>Quote</th><th>Conf.</th></tr>{% for f in fields %}<tr><td>{{ f.path }}</td><td>{{ f.value }} {{ f.unit or '' }}</td><td><span class="quote">{{ f.source_text or '' }}</span></td><td class="n">{{ f.confidence|num(2) }}{% if f.needs_review %} ⚑{% endif %}</td></tr>{% endfor %}</table></details>
+</div></div>{% endblock %}

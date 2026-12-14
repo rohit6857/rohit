@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block body %}<h1>Data {{ year }}</h1>
+<p class="muted">Every number the calculation uses. Values read from documents link to them; values typed here need a source note (a verifier will ask for the document).</p>
+{% if role != 'viewer' %}<div class="card"><h2>Add a value</h2>
+<form method="post" action="/f/{{factory.id}}/data" class="row"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="year" value="{{year}}">
+<label>What<select name="category">{% for c in categories %}<option>{{c}}</option>{% endfor %}</select></label>
+<label>Kind<select name="kind">{% for c, ks in categories.items() %}{% for k in ks %}<option value="{{k}}">{{c}}: {{k}}</option>{% endfor %}{% endfor %}</select></label>
+<label>Name (fuel, precursor key, CN code)<input name="name" list="names" required size="14"></label>
+<datalist id="names">{% for f in fuels %}<option>{{f}}</option>{% endfor %}{% for p in factory.precursors %}<option>{{p.name}}</option>{% endfor %}{% for g in factory.goods %}<option>{{g.cn_code}}</option>{% endfor %}<option>grid</option></datalist>
+<label>Month<input name="period" placeholder="{{year}}-01" size="8"></label>
+<label>Value<input type="number" step="any" name="value" required></label>
+<label>Unit<select name="unit">{% for u in UNITS %}<option>{{u}}</option>{% endfor %}</select></label>
+<label>Source (document, register page)<input name="source_note" size="22" placeholder="Stock register p.14"></label>
+<label>EU sale?<select name="extra_is_eu"><option value="">-</option><option value="1">yes</option></select></label>
+<label>Buyer<input name="extra_buyer" size="12"></label><button>Add</button></form>
+<p class="small muted">Stocks: fuel/precursor + opening or closing (no month). Lab NCV: fuel + ncv in kcal/kg. Carburiser: carbon + purchase, and carbon + carbon_fraction (e.g. 0.98).</p></div>{% endif %}
+<table><tr><th>What</th><th>Name</th><th>Kind</th><th>Month</th><th class="n">Value</th><th>Unit</th><th>Source</th><th>Basis</th><th></th></tr>
+{% for dp in dps %}<tr style="{{ 'opacity:.5' if dp.excluded }}"><td>{{ dp.category }}</td><td>{{ dp.name }}</td><td>{{ dp.kind }}</td><td>{{ dp.period or '' }}</td><td class="n">{{ dp.value|num(3) }}</td><td>{{ dp.unit }}</td>
+<td class="small">{% if dp.document_id %}<a href="/f/{{factory.id}}/documents/{{dp.document_id}}">{{ dp.document_title }}</a>{% if dp.page %} p.{{dp.page}}{% endif %}{% else %}{{ dp.source_note or '—' }}{% endif %}</td>
+<td>{% if dp.needs_review %}<span class="pill warning">check</span>{% else %}<span class="pill">{{ dp.basis }}</span>{% endif %}</td>
+<td>{% if role != 'viewer' %}<details><summary class="small">edit</summary><form method="post" action="/f/{{factory.id}}/data/{{dp.id}}" class="row"><input type="hidden" name="csrf" value="{{csrf}}">
+<input type="number" step="any" name="value" value="{{dp.value}}"><input name="unit" value="{{dp.unit}}" size="5"><input name="period" value="{{dp.period or ''}}" size="7"><input name="name" value="{{dp.name}}" size="8">
+<select name="excluded"><option value="">use</option><option value="1" {{ 'selected' if dp.excluded }}>leave out</option></select><input name="reason" placeholder="why" size="12"><button class="small">Save</button></form></details>{% endif %}</td></tr>
+{% else %}<tr><td colspan="9" class="muted">No data yet.</td></tr>{% endfor %}</table>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}<h1>Reports {{ year }}</h1>
+<div class="card"><p>Generates three files: the <b>communication workbook</b> for the EU buyer (Excel, with the calculation as live formulas), the <b>summary PDF</b>, and the <b>evidence pack</b> for the verifier (zip with every source document, the trace and the checks). Reports with blocking errors are marked DRAFT.</p>
+{% if role != 'viewer' %}<form method="post" action="/f/{{factory.id}}/reports"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="year" value="{{year}}"><button>Generate reports</button></form>{% endif %}</div>
+<table><tr><th>Made</th><th>Status</th><th>Checks</th><th>Cost per t (defaults → actual)</th><th>Files</th></tr>
+{% for r in reports %}<tr><td class="small">{{ r.created_at.strftime('%d %b %Y %H:%M') }}</td><td><span class="pill {{ 'pass' if r.status.startswith('ready') else 'warning' }}">{{ r.status }}</span></td>
+<td class="small">{{ r.checks.error }} errors, {{ r.checks.warning }} warnings</td>
+<td class="small">{% for cn, h in r.headline.items() %}{{ cn }}: €{{ h.defaults.eur_t|num }} → €{{ h.actual.eur_t|num }}<br>{% endfor %}</td>
+<td><a href="/f/{{factory.id}}/reports/{{r.id}}/xlsx">Excel</a> · <a href="/f/{{factory.id}}/reports/{{r.id}}/pdf">PDF</a> · <a href="/f/{{factory.id}}/reports/{{r.id}}/zip">Evidence pack</a></td></tr>
+{% else %}<tr><td colspan="5" class="muted">None yet.</td></tr>{% endfor %}</table>
+<h2>Audit log</h2><table class="small"><tr><th>When</th><th>Who</th><th>What</th><th>Why</th></tr>{% for a in log %}<tr><td>{{ a.at.strftime('%d %b %H:%M') }}</td><td>{{ a.user_label }}</td><td>{{ a.action }} {{ a.entity }} {{ a.entity_id or '' }}</td><td>{{ a.reason }}</td></tr>{% endfor %}</table>{% endblock %}
