@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block body %}<h1>Settings</h1>
+{% if request.query_params.get('saved') %}<div class="flash ok">Saved.</div>{% endif %}
+<form method="post" action="/f/{{factory.id}}/settings"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="year" value="{{year}}">
+<div class="card"><h2>Installation</h2><div class="row">
+{% for k, label in [('name','Name'),('operator','Operator (company)'),('address','Street'),('city','City'),('country','Country'),('unlocode','UN/LOCODE'),('registry_id','CBAM Registry ID'),('contact','Contact email'),('latitude','Latitude of main stack'),('longitude','Longitude')] %}
+<label>{{label}}<input name="{{k}}" value="{{ factory[k] if factory[k] is not none else '' }}"></label>{% endfor %}</div></div>
+<div class="card"><h2>Production process</h2><div class="row">
+<label>Name<input name="process_name" value="{{factory.process_name}}" size="30"></label><label>Route<input name="route_description" value="{{factory.route_description}}" size="40"></label></div>
+<p><label class="small muted">What is inside and outside the boundary<textarea name="boundary_note" rows="2">{{factory.boundary_note}}</textarea></label></p>
+<p><label class="small muted">Alloy content (Mn, Cr, Ni above 1%?)<input name="alloy_note" value="{{factory.alloy_note}}" size="60"></label></p>
+<h3>Goods you make (8-digit CN code)</h3>{% for g in factory.goods + [{'cn_code':'','description':''}] %}<div class="row"><input name="good_cn" value="{{g.cn_code}}" placeholder="72142000"><input name="good_desc" value="{{g.description}}" placeholder="TMT rebar" size="30"></div>{% endfor %}
+<h3>Precursors you buy</h3><p class="small muted">Key = the word used in invoices (billet, bloom, ingot, wire_rod, hr_coil). CN code decides the default value.</p>
+{% for p in factory.precursors + [{'name':'','label':'','cn_code':'','country':'India'}] %}<div class="row"><input name="prec_name" value="{{p.name}}" placeholder="billet" size="10"><input name="prec_label" value="{{p.label}}" placeholder="Billets" size="14"><input name="prec_cn" value="{{p.cn_code}}" placeholder="72071114" size="10"><input name="prec_country" value="{{p.country}}" size="10"></div>{% endfor %}</div>
+<div class="card"><h2>Year {{ year }}</h2><div class="row">
+<label>CBAM certificate price (EUR, blank = latest official)<input type="number" step="any" name="certificate_price" value="{{ ys.certificate_price or '' }}"></label>
+<label>Price source<input name="certificate_price_note" value="{{ys.certificate_price_note}}" size="24"></label>
+<label>EUR to INR<input type="number" step="any" name="eur_inr" value="{{ys.eur_inr}}"></label><label>Rate source<input name="eur_inr_note" value="{{ys.eur_inr_note}}" placeholder="RBI reference rate, date"></label>
+<label>Carbon price paid in India (EUR/t)<input type="number" step="any" name="carbon_price_paid" value="{{ys.carbon_price_paid}}"></label>
+<label>Mark-up on default precursor values<select name="markup_on_precursor_defaults"><option value="1" {{ 'selected' if ys.markup_on_precursor_defaults }}>apply (conservative)</option><option value="0" {{ 'selected' if not ys.markup_on_precursor_defaults }}>do not apply</option></select></label></div></div>
+{% if role != 'viewer' %}<button>Save settings</button>{% endif %}</form>
+<div class="card"><h2>People</h2><table>{% for m in members %}<tr><td>{{ m.user.email }}</td><td>{{ m.role }}</td></tr>{% endfor %}</table>
+{% if role == 'owner' %}<form method="post" action="/f/{{factory.id}}/members" class="row" style="margin-top:8px"><input type="hidden" name="csrf" value="{{csrf}}"><label>Email (must have signed up)<input name="email" type="email" required></label>
+<label>Role<select name="role"><option>editor</option><option>viewer</option><option>owner</option></select></label><button>Add</button></form>{% endif %}</div>{% endblock %}

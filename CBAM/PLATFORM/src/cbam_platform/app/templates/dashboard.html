@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% block body %}
+<div class="row" style="justify-content:space-between"><h1>{{ factory.name }}: CBAM {{ year }}</h1>
+<form method="get" class="row"><label>Year<select name="year" onchange="this.form.submit()">{% for y in [2026,2027,2028] %}<option {{ 'selected' if y==year }}>{{y}}</option>{% endfor %}</select></label></form></div>
+{% for n in notes %}<div class="flash err">{{ n }}</div>{% endfor %}
+{% if error %}<div class="card"><h2>Not enough data to calculate yet</h2><p>{{ error }}</p>
+<p class="muted">Upload bills on <a href="/f/{{factory.id}}/documents?year={{year}}">Documents</a> or type values on <a href="/f/{{factory.id}}/data?year={{year}}">Data</a>. Check the goods and precursors in <a href="/f/{{factory.id}}/settings">Settings</a>.</p></div>
+{% else %}
+{% for p in result.processes %}{% for cn, sc in p.scenarios.items() %}
+<h2>CN {{ cn }}: what your data is worth</h2>
+<div class="grid g3">{% for s in SCENARIOS %}<div class="card kpi"><div class="label">{{ SCENARIO_LABELS[s] }}</div>
+<div class="big">€{{ sc[s].cost_eur_per_t.value|num }}<span class="muted small"> /t</span></div>
+<div class="muted small">₹{{ sc[s].cost_inr_per_t.value|num(0) }}/t · SEE {{ sc[s].see.value|num(4) }} tCO₂e/t · free allocation −{{ sc[s].sefa.value|num(4) }}</div>
+{% if sc[s].requires_verification %}<div class="small" style="color:#b45309">Needs verification: {{ sc[s].requires_verification|join('; ') }}</div>{% endif %}
+{% if sc[s].uses_defaults_for and s!='defaults' %}<div class="small muted">Default used for: {{ sc[s].uses_defaults_for|join(', ') }}</div>{% endif %}
+</div>{% endfor %}</div>
+{% set d = sc['defaults'].cost_eur_per_t.value %}{% set a = sc['actual'].cost_eur_per_t.value %}{% set mx = [sc['defaults'].cost_eur_per_t.value, sc['own_default'].cost_eur_per_t.value, sc['actual'].cost_eur_per_t.value, 1]|max %}
+<div class="card"><svg width="100%" height="110" viewBox="0 0 700 110" role="img" aria-label="Cost per tonne by scenario">
+{% for s in SCENARIOS %}{% set w = 460 * sc[s].cost_eur_per_t.value / mx %}
+<text x="0" y="{{ 22 + loop.index0*34 }}" font-size="12">{{ SCENARIO_LABELS[s] }}</text>
+<rect x="210" y="{{ 8 + loop.index0*34 }}" width="{{ [w,1]|max }}" height="22" rx="3" fill="{{ ['#9ca3af','#d97706','#047857'][loop.index0] }}"></rect>
+<text x="{{ 216 + w }}" y="{{ 24 + loop.index0*34 }}" font-size="12">€{{ sc[s].cost_eur_per_t.value|num }}/t</text>{% endfor %}</svg>
+<p><b>Saving with your supplier's data: €{{ (d - a)|num }} per tonne</b>{% if shipped.get(cn) %}, €{{ ((d - a) * shipped[cn])|num(0) }} on the {{ shipped[cn]|num(0) }} t shipped to the EU this year{% endif %}.
+{% if sc['own_default'].cost_eur_per_t.value > d %}<br><span class="muted">Your own data with default billets costs more than plain defaults: the saving comes only with the billet maker's verified data.</span>{% endif %}</p>
+<details><summary>Cost per tonne in later years (price and emissions held at today's level)</summary>
+<table><tr><th>Year</th>{% for s in SCENARIOS %}<th class="n">{{ SCENARIO_LABELS[s] }}</th>{% endfor %}</tr>
+{% for y, vals in p.projection[cn].items() %}<tr><td>{{ y }}</td>{% for s in SCENARIOS %}<td class="n">€{{ vals[s]|num }}</td>{% endfor %}</tr>{% endfor %}</table></details>
+<p class="small"><a href="/f/{{factory.id}}/trace?year={{year}}">See how every number was worked out →</a></p></div>
+{% endfor %}
+<div class="grid g3">
+<div class="card kpi"><div class="label">Own direct emissions</div><div class="big">{{ p.own_specific.value|num(4) }}</div><div class="muted small">tCO₂ per t ({{ p.attributed_emissions.value|num(1) }} t over {{ p.activity_level.value|num(0) }} t produced)</div></div>
+{% for pr in p.precursors %}<div class="card kpi"><div class="label">{{ pr.name }} per t of product</div><div class="big">{{ pr.specific_mass.value|num(4) }}</div><div class="muted small">{{ pr.consumed_t.value|num(0) }} t used · {% if pr.actual_see %}supplier SEE {{ pr.actual_see.value|num(4) }} ({{ 'verified' if pr.actual_verified else 'NOT verified' }}){% else %}default SEE {{ pr.default_see.value }}{% endif %}</div></div>{% endfor %}
+<div class="card kpi"><div class="label">Electricity (information)</div><div class="big">{{ p.electricity_kwh_per_t.value|num(0) }}</div><div class="muted small">kWh per t</div></div>
+</div>{% endfor %}
+<h2>Accuracy checks <span class="pill error">{{ check_summary.error }} errors</span> <span class="pill warning">{{ check_summary.warning }} warnings</span> <span class="pill pass">{{ check_summary.pass }} passed</span></h2>
+<table><tr><th></th><th>Check</th><th>What was found / what to do</th></tr>
+{% for c in checks %}<tr><td><span class="pill {{c.severity}}">{{ c.severity }}</span></td><td>{{ c.title }}</td><td class="small">{{ c.detail }}</td></tr>{% endfor %}</table>
+{% endif %}
+<h2>Data coverage {{ year }}</h2><div class="card" style="overflow-x:auto"><table class="cov"><tr><th>Data</th>{% for m in MONTHS %}<th>{{ m }}</th>{% endfor %}</tr>
+{% for key, months in coverage.items() %}<tr><td style="text-align:left">{{ key }}</td>{% for m in MONTHS %}<td class="{{ 'have' if months.get(m) else 'miss' }}">{{ months.get(m, '') }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="13" class="muted">No data yet.</td></tr>{% endfor %}</table>
+<p class="muted small">Document reading: {{ extractor }}.</p></div>
+{% endblock %}

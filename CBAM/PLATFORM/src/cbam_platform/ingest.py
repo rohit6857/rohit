@@ -109,7 +109,8 @@ def as_value_kwargs(dp: Any) -> dict:
     g = (lambda k: dp.get(k)) if isinstance(dp, dict) else (lambda k: getattr(dp, k, None))
     evidence = []
     if g("document_title") or g("document_id"):
-        evidence.append(dict(kind="document", title=g("document_title") or "document", document_id=g("document_id"),
+        evidence.append(dict(kind="document", title=g("document_title") or "document",
+                             document_id=str(g("document_id")) if g("document_id") is not None else None,
                              sha256=g("sha256"), field=g("field"), page=g("page"), cell=g("cell"), quote=g("quote"),
                              note=g("note")))
     elif g("source_note"):

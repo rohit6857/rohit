@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block body %}<div class="card"><h1>Thank you</h1><p>{{ customer.name }} has received your figure of <b>{{ d.see_direct }} tCO₂e per tonne</b>{% if not d.verified %} (not yet verified){% endif %}. They will check it before using it. You can open this link again to correct it until they accept it.</p></div>{% endblock %}
