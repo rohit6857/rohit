@@ -1,0 +1,18 @@
+{
+  "retrieved": "2026-12-14",
+  "default_values": {
+    "file": "dv.xlsx",
+    "sha256": "900583811c7e1194799eb9bdbad2d6d7e1100f5a7d80a664c1584a8fce6f9f35",
+    "rows": 6677,
+    "legal_basis": "Impl. Reg. (EU) 2025/2621 Annex I as corrected by Impl. Reg. (EU) 2026/1740 (applies from 1 Jan 2026)",
+    "workbook_version": "v2, 6 Aug 2026 (information only)"
+  },
+  "benchmarks": {
+    "file": "bm.xlsx",
+    "sha256": "b79108b025e697822f0f59de477fa68066c1c05c228fae2270cd230af84e8a7b",
+    "rows": 1804,
+    "legal_basis": "Impl. Reg. (EU) 2025/2620 Annex (benchmarks for the free allocation adjustment)",
+    "workbook_version": "v1 (information only)"
+  },
+  "page": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en"
+}
