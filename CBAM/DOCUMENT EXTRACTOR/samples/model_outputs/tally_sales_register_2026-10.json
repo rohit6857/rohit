@@ -13,6 +13,7 @@
       },
       "cell": ""
     },
+    "legibility": "printed",
     "confidence": 0.0
   },
   "period_start": {
@@ -29,6 +30,7 @@
       },
       "cell": "tally_sales_register_2026-10!A2"
     },
+    "legibility": "printed",
     "confidence": 0.8
   },
   "period_end": {
@@ -45,6 +47,7 @@
       },
       "cell": "tally_sales_register_2026-10!A6"
     },
+    "legibility": "printed",
     "confidence": 0.8
   },
   "entries": [
@@ -63,6 +66,7 @@
           },
           "cell": "tally_sales_register_2026-10!A2"
         },
+        "legibility": "printed",
         "confidence": 0.97
       },
       "voucher_number": {
@@ -79,6 +83,7 @@
           },
           "cell": "tally_sales_register_2026-10!B2"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "buyer_name": {
@@ -95,6 +100,7 @@
           },
           "cell": "tally_sales_register_2026-10!C2"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "destination_country": {
@@ -111,6 +117,7 @@
           },
           "cell": "tally_sales_register_2026-10!D2"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "product_description": {
@@ -127,6 +134,7 @@
           },
           "cell": "tally_sales_register_2026-10!E2"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "hsn_code": {
@@ -143,6 +151,7 @@
           },
           "cell": "tally_sales_register_2026-10!F2"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "quantity": {
@@ -160,6 +169,7 @@
           },
           "cell": "tally_sales_register_2026-10!G2"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "value_inr": {
@@ -177,6 +187,7 @@
           },
           "cell": "tally_sales_register_2026-10!I2"
         },
+        "legibility": "printed",
         "confidence": 0.98
       }
     },
@@ -195,6 +206,7 @@
           },
           "cell": "tally_sales_register_2026-10!A3"
         },
+        "legibility": "printed",
         "confidence": 0.97
       },
       "voucher_number": {
@@ -211,6 +223,7 @@
           },
           "cell": "tally_sales_register_2026-10!B3"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "buyer_name": {
@@ -227,6 +240,7 @@
           },
           "cell": "tally_sales_register_2026-10!C3"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "destination_country": {
@@ -243,6 +257,7 @@
           },
           "cell": "tally_sales_register_2026-10!D3"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "product_description": {
@@ -259,6 +274,7 @@
           },
           "cell": "tally_sales_register_2026-10!E3"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "hsn_code": {
@@ -275,6 +291,7 @@
           },
           "cell": "tally_sales_register_2026-10!F3"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "quantity": {
@@ -292,6 +309,7 @@
           },
           "cell": "tally_sales_register_2026-10!G3"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "value_inr": {
@@ -309,6 +327,7 @@
           },
           "cell": "tally_sales_register_2026-10!I3"
         },
+        "legibility": "printed",
         "confidence": 0.98
       }
     },
@@ -327,6 +346,7 @@
           },
           "cell": "tally_sales_register_2026-10!A4"
         },
+        "legibility": "printed",
         "confidence": 0.97
       },
       "voucher_number": {
@@ -343,6 +363,7 @@
           },
           "cell": "tally_sales_register_2026-10!B4"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "buyer_name": {
@@ -359,6 +380,7 @@
           },
           "cell": "tally_sales_register_2026-10!C4"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "destination_country": {
@@ -375,6 +397,7 @@
           },
           "cell": "tally_sales_register_2026-10!D4"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "product_description": {
@@ -391,6 +414,7 @@
           },
           "cell": "tally_sales_register_2026-10!E4"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "hsn_code": {
@@ -407,6 +431,7 @@
           },
           "cell": "tally_sales_register_2026-10!F4"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "quantity": {
@@ -424,6 +449,7 @@
           },
           "cell": "tally_sales_register_2026-10!G4"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "value_inr": {
@@ -441,6 +467,7 @@
           },
           "cell": "tally_sales_register_2026-10!I4"
         },
+        "legibility": "printed",
         "confidence": 0.98
       }
     },
@@ -459,6 +486,7 @@
           },
           "cell": "tally_sales_register_2026-10!A5"
         },
+        "legibility": "printed",
         "confidence": 0.97
       },
       "voucher_number": {
@@ -475,6 +503,7 @@
           },
           "cell": "tally_sales_register_2026-10!B5"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "buyer_name": {
@@ -491,6 +520,7 @@
           },
           "cell": "tally_sales_register_2026-10!C5"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "destination_country": {
@@ -507,6 +537,7 @@
           },
           "cell": "tally_sales_register_2026-10!D5"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "product_description": {
@@ -523,6 +554,7 @@
           },
           "cell": "tally_sales_register_2026-10!E5"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "hsn_code": {
@@ -539,6 +571,7 @@
           },
           "cell": "tally_sales_register_2026-10!F5"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "quantity": {
@@ -556,6 +589,7 @@
           },
           "cell": "tally_sales_register_2026-10!G5"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "value_inr": {
@@ -573,6 +607,7 @@
           },
           "cell": "tally_sales_register_2026-10!I5"
         },
+        "legibility": "printed",
         "confidence": 0.98
       }
     },
@@ -591,6 +626,7 @@
           },
           "cell": "tally_sales_register_2026-10!A6"
         },
+        "legibility": "printed",
         "confidence": 0.97
       },
       "voucher_number": {
@@ -607,6 +643,7 @@
           },
           "cell": "tally_sales_register_2026-10!B6"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "buyer_name": {
@@ -623,6 +660,7 @@
           },
           "cell": "tally_sales_register_2026-10!C6"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "destination_country": {
@@ -639,6 +677,7 @@
           },
           "cell": "tally_sales_register_2026-10!D6"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "product_description": {
@@ -655,6 +694,7 @@
           },
           "cell": "tally_sales_register_2026-10!E6"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "hsn_code": {
@@ -671,6 +711,7 @@
           },
           "cell": "tally_sales_register_2026-10!F6"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "quantity": {
@@ -688,6 +729,7 @@
           },
           "cell": "tally_sales_register_2026-10!G6"
         },
+        "legibility": "printed",
         "confidence": 0.98
       },
       "value_inr": {
@@ -705,6 +747,7 @@
           },
           "cell": "tally_sales_register_2026-10!I6"
         },
+        "legibility": "printed",
         "confidence": 0.98
       }
     }

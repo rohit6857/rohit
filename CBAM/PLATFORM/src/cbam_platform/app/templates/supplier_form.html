@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}<h1>Emissions data for {{ customer.name }}</h1>
+<p>{{ customer.name }} buys <b>{{ precursor.label or req.precursor }}</b> (CN {{ precursor.cn_code }}) from <b>{{ req.supplier_name }}</b> and exports steel to the EU. Under the EU CBAM they need the <b>specific embedded emissions</b> of your {{ precursor.label or req.precursor }} for {{ req.year }}. With your data instead of the EU default ({{ '%.2f'|format(4.27) }} tCO₂e/t for India), their EU buyer pays far less, which keeps you competitive.</p>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{csrf}}">
+<div class="card"><h2>Your installation</h2><div class="row">
+<label>Installation name<input name="installation_name" value="{{d.installation_name}}" required></label><label>Address<input name="address" value="{{d.address}}" size="30"></label><label>Country<input name="country" value="{{d.country or 'India'}}"></label>
+<label>Production route<select name="production_route">{% for k, l in [('E','Scrap melting (induction / electric arc furnace)'),('D','DRI + electric furnace'),('C','Blast furnace + converter'),('','Not sure')] %}<option value="{{k}}" {{ 'selected' if d.production_route==k }}>{{l}}</option>{% endfor %}</select></label></div></div>
+<div class="grid g2"><div class="card"><h2>A. I know my number</h2><div class="row"><label>Specific direct embedded emissions (tCO₂e per t)<input type="number" step="any" name="see_direct" value="{{d.see_direct}}"></label></div>
+<p class="small muted">From your verified emissions report for {{ req.year }}.</p></div>
+<div class="card"><h2>B. Work it out for me</h2><p class="small muted">Annual totals for {{ req.year }}. Leave blank what you do not use.</p><div class="row">
+{% for k, l in [('billets_t','Billets produced (t)'),('scrap_t','Scrap charged (t)'),('dri_t','Sponge iron / DRI used (t)'),('dri_see','DRI embedded emissions (tCO₂e/t)'),('pig_iron_t','Pig iron used (t)'),('pig_iron_see','Pig iron emissions (tCO₂e/t)'),('lpg_t','LPG (t)'),('coal_t','Coal (t)'),('coal_ncv_kcal','Coal NCV (kcal/kg)'),('furnace_oil_kl','Furnace oil (kL)'),('carburiser_t','Carburiser (t)'),('carburiser_c','Carburiser carbon (0-1)'),('electrodes_t','Electrodes (t)'),('electrodes_c','Electrode carbon (0-1)'),('electricity_kwh','Electricity (kWh, information)')] %}
+<label>{{l}}<input type="number" step="any" name="{{k}}" value="{{ d[k] or '' }}"></label>{% endfor %}</div>
+<button name="mode" value="calculate" class="ghost" formnovalidate>Work it out</button>
+{% if computed %}<pre class="card">{{ computed.explain }}</pre>{% endif %}</div></div>
+<div class="card"><h2>Steel facts and verification</h2><div class="row">
+<label>Scrap per t of crude steel<input type="number" step="any" name="scrap_t_per_t" value="{{d.scrap_t_per_t}}"></label><label>Share of pre-consumer scrap (0-1)<input type="number" step="any" name="pre_consumer_share" value="{{d.pre_consumer_share}}"></label>
+<label>Where the crude steel was made<input name="crude_steel_installation" value="{{d.crude_steel_installation}}"></label>
+<label>Verified by an accredited verifier?<select name="verified"><option value="">not yet</option><option value="1" {{ 'selected' if d.verified }}>yes</option></select></label>
+<label>Verifier<input name="verifier_name" value="{{d.verifier_name}}"></label><label>Statement no.<input name="statement_ref" value="{{d.statement_ref}}"></label><label>Date<input name="verification_date" value="{{d.verification_date}}" placeholder="2027-03-15"></label>
+<label>Verification statement (PDF)<input type="file" name="statement" accept=".pdf,image/*"></label></div>
+<p class="small muted">Unverified numbers can be sent but your customer's EU buyer can only use them once verified.</p></div>
+<button name="mode" value="send">Send to {{ customer.name }}</button></form>{% endblock %}

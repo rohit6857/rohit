@@ -1,0 +1,53 @@
+{
+  "_about": "Rule values the calculation uses besides the default-value and benchmark tables. Every value carries its legal or published source. Checked on 14 Dec 2026; re-check before each reporting season.",
+  "checked_on": "2026-12-14",
+  "rule_set": "Definitive period. Reg. (EU) 2023/956 as amended by Reg. (EU) 2025/2083; methods Impl. Reg. (EU) 2025/2547; free allocation adjustment Impl. Reg. (EU) 2025/2620; default values Impl. Reg. (EU) 2025/2621 as corrected by Impl. Reg. (EU) 2026/1740; Commission Guidance No. 3, 4 and 5d.",
+  "cbam_factor": {
+    "source": "Directive 2003/87/EC Art. 10a(1a) (CBAM factor = share of free allocation still given)",
+    "values": {"2026": 0.975, "2027": 0.95, "2028": 0.90, "2029": 0.775, "2030": 0.515, "2031": 0.39, "2032": 0.265, "2033": 0.14, "2034": 0.0}
+  },
+  "cscf": {
+    "source": "Cross-sectoral correction factor, 1.0 for 2026-2030 (preliminary) per Commission Guidance No. 4",
+    "values": {"2026": 1.0, "2027": 1.0, "2028": 1.0, "2029": 1.0, "2030": 1.0, "2031": 1.0, "2032": 1.0, "2033": 1.0, "2034": 1.0}
+  },
+  "default_markup": {
+    "source": "Impl. Reg. (EU) 2025/2621: mark-up on default values for the year of import (iron and steel)",
+    "values": {"2026": 0.10, "2027": 0.20, "2028": 0.30}
+  },
+  "certificate_price_eur": {
+    "source": "Commission, price of CBAM certificates (quarterly average of EU ETS auction prices for 2026 imports): https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en",
+    "values": {"2026-Q1": 75.36, "2026-Q2": 75.28, "2026-Q3": 82.32},
+    "pending": {"2026-Q4": "published around 4 Jan 2027; running average ~86 EUR on 25 Nov 2026 (cbamguide.com)"}
+  },
+  "de_minimis_t_per_year": {
+    "source": "Reg. (EU) 2023/956 Art. 2a, inserted by Reg. (EU) 2025/2083",
+    "value": 50
+  },
+  "fuels": {
+    "_source": "IPCC 2006 Guidelines Vol. 2 Ch. 1, Table 1.2 (NCV) and Table 1.4 (CO2 emission factor), the standard factors carried into the CBAM monitoring rules. Plausible NCV ranges are the IPCC lower/upper bounds widened slightly for Indian fuels (BEE re-roller survey 2022).",
+    "coal":         {"name": "Other bituminous coal",       "ncv_gj_per_t": 25.8, "ef_t_per_tj": 94.6,  "ncv_range": [14.0, 30.0], "ef_range": [89.5, 99.7], "unit": "t"},
+    "sub_bituminous_coal": {"name": "Sub-bituminous coal",   "ncv_gj_per_t": 18.9, "ef_t_per_tj": 96.1,  "ncv_range": [11.5, 26.0], "ef_range": [92.8, 100.0], "unit": "t"},
+    "lignite":      {"name": "Lignite",                     "ncv_gj_per_t": 11.9, "ef_t_per_tj": 101.0, "ncv_range": [5.5, 21.6],  "ef_range": [90.9, 115.0], "unit": "t"},
+    "coke":         {"name": "Coke oven coke",              "ncv_gj_per_t": 28.2, "ef_t_per_tj": 107.0, "ncv_range": [25.1, 30.2], "ef_range": [95.7, 119.0], "unit": "t"},
+    "petcoke":      {"name": "Petroleum coke",              "ncv_gj_per_t": 32.5, "ef_t_per_tj": 97.5,  "ncv_range": [29.7, 41.9], "ef_range": [82.9, 115.0], "unit": "t"},
+    "furnace_oil":  {"name": "Residual fuel oil (furnace oil)", "ncv_gj_per_t": 40.4, "ef_t_per_tj": 77.4, "ncv_range": [39.8, 41.7], "ef_range": [75.5, 78.8], "unit": "t", "density_t_per_kl": 0.95},
+    "lshs":         {"name": "Residual fuel oil (LSHS)",    "ncv_gj_per_t": 40.4, "ef_t_per_tj": 77.4,  "ncv_range": [39.8, 41.7], "ef_range": [75.5, 78.8], "unit": "t", "density_t_per_kl": 0.95},
+    "diesel":       {"name": "Gas/diesel oil",              "ncv_gj_per_t": 43.0, "ef_t_per_tj": 74.1,  "ncv_range": [41.4, 43.3], "ef_range": [72.6, 74.8], "unit": "t", "density_t_per_kl": 0.84},
+    "lpg":          {"name": "Liquefied petroleum gas",     "ncv_gj_per_t": 47.3, "ef_t_per_tj": 63.1,  "ncv_range": [44.8, 52.2], "ef_range": [61.6, 65.6], "unit": "t"},
+    "natural_gas":  {"name": "Natural gas",                 "ncv_gj_per_t": 48.0, "ef_t_per_tj": 56.1,  "ncv_range": [46.5, 50.4], "ef_range": [54.3, 58.3], "unit": "t", "density_t_per_sm3": 0.000717},
+    "png":          {"name": "Natural gas (piped)",         "ncv_gj_per_t": 48.0, "ef_t_per_tj": 56.1,  "ncv_range": [46.5, 50.4], "ef_range": [54.3, 58.3], "unit": "t", "density_t_per_sm3": 0.000717}
+  },
+  "kcal_to_gj_per_t": {"value": 0.0041868, "source": "1 kcal = 4.1868 kJ, so kcal/kg x 0.0041868 = GJ/t"},
+  "co2_per_c": {"value": 3.6666666666666665, "source": "Molecular mass ratio CO2/C = 44/12"},
+  "steel_ranges": {
+    "_source": "Plausibility ranges, not legal limits. BEE (2022) Energy and Resource Mapping of MSMEs: Steel Re-Rolling (Mandi Gobindgarh & Ludhiana); Guidance No. 5d.",
+    "reroll_yield": [0.90, 0.99],
+    "reroll_coal_kg_per_t": [62, 200],
+    "reroll_kwh_per_t": [70, 170],
+    "reroll_own_direct_t_per_t": [0.03, 0.45],
+    "if_billet_kwh_per_t": [550, 800],
+    "scrap_if_billet_see": [0.0, 0.6],
+    "bf_bof_billet_see": [1.6, 2.6],
+    "coal_ncv_kcal_per_kg": [3500, 7000]
+  }
+}

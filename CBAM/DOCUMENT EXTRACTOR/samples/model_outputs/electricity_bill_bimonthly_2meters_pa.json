@@ -1,0 +1,446 @@
+{
+  "discom_name": {
+    "found": true,
+    "value": "Sample Power Corporation Ltd",
+    "evidence": {
+      "page": 1,
+      "source_text": "SAMPLE POWER CORPORATION LTD",
+      "box": {
+        "x0": 98.2,
+        "y0": 138.2,
+        "x1": 539.9,
+        "y1": 164.0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "consumer_number": {
+    "found": true,
+    "value": "3002-LS-118845",
+    "evidence": {
+      "page": 1,
+      "source_text": "ਖਾਤਾ ਨੰ. / Account No: 3002-LS-118845",
+      "box": {
+        "x0": 98.2,
+        "y0": 214.6,
+        "x1": 646.3,
+        "y1": 240.4
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "consumer_name": {
+    "found": true,
+    "value": "Gobind Steel Re-Rolling Mills (Unit-II)",
+    "evidence": {
+      "page": 1,
+      "source_text": "ਨਾਮ / Name: ਗੋਬਿੰਦ ਸਟੀਲ ਰੀ-ਰੋਲਿੰਗ ਮਿਲਜ਼ (ਯੂਨਿਟ-II)",
+      "box": {
+        "x0": 98.2,
+        "y0": 258.2,
+        "x1": 821.7,
+        "y1": 284.0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.9
+  },
+  "premises_address": {
+    "found": true,
+    "value": "Plot 7, Industrial Area, Mandi Gobindgarh 147301",
+    "evidence": {
+      "page": 1,
+      "source_text": "ਪਤਾ / Address: Plot 7, Industrial Area, Mandi Gobindgarh 147301",
+      "box": {
+        "x0": 98.2,
+        "y0": 301.9,
+        "x1": 1002.3,
+        "y1": 327.6
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "bill_number": {
+    "found": true,
+    "value": "MGG/LS/26/10/40552",
+    "evidence": {
+      "page": 1,
+      "source_text": "Bill No: MGG/LS/26/10/40552",
+      "box": {
+        "x0": 98.2,
+        "y0": 345.5,
+        "x1": 702.2,
+        "y1": 371.3
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "bill_date": {
+    "found": true,
+    "value": "2026-11-02",
+    "evidence": {
+      "page": 1,
+      "source_text": "ਬਿੱਲ ਮਿਤੀ / Bill Date: ੦੨/੧੧/੨੦੨੬",
+      "box": {
+        "x0": 899.7,
+        "y0": 214.6,
+        "x1": 1326.4,
+        "y1": 240.4
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.93
+  },
+  "billing_period_start": {
+    "found": true,
+    "value": "2026-08-28",
+    "evidence": {
+      "page": 1,
+      "source_text": "ਬਿੱਲ ਦੀ ਮਿਆਦ / Billing Period: 28/08/2026 - 28/10/2026 (61 days)",
+      "box": {
+        "x0": 98.2,
+        "y0": 389.1,
+        "x1": 921.8,
+        "y1": 414.9
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "billing_period_end": {
+    "found": true,
+    "value": "2026-10-28",
+    "evidence": {
+      "page": 1,
+      "source_text": "ਬਿੱਲ ਦੀ ਮਿਆਦ / Billing Period: 28/08/2026 - 28/10/2026 (61 days)",
+      "box": {
+        "x0": 98.2,
+        "y0": 389.1,
+        "x1": 921.8,
+        "y1": 414.9
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "tariff_category": {
+    "found": true,
+    "value": "LS Industrial (kVAh billing)",
+    "evidence": {
+      "page": 1,
+      "source_text": "Category: LS Industrial (kVAh billing)",
+      "box": {
+        "x0": 899.7,
+        "y0": 345.5,
+        "x1": 1351.1,
+        "y1": 371.3
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "contract_demand_kva": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "meter_number": {
+    "found": true,
+    "value": "PSM-90011873",
+    "evidence": {
+      "page": 1,
+      "source_text": "PSM-90011873",
+      "box": {
+        "x0": 98.2,
+        "y0": 501.0,
+        "x1": 268.6,
+        "y1": 526.7
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "multiplying_factor": {
+    "found": true,
+    "value": 10,
+    "unit": "",
+    "evidence": {
+      "page": 1,
+      "source_text": "10",
+      "box": {
+        "x0": 409.0,
+        "y0": 501.0,
+        "x1": 436.3,
+        "y1": 526.7
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "previous_reading_kwh": {
+    "found": true,
+    "value": 210400,
+    "unit": "",
+    "evidence": {
+      "page": 1,
+      "source_text": "2,10,400",
+      "box": {
+        "x0": 545.3,
+        "y0": 501.0,
+        "x1": 640.8,
+        "y1": 526.7
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "current_reading_kwh": {
+    "found": true,
+    "value": 262900,
+    "unit": "",
+    "evidence": {
+      "page": 1,
+      "source_text": "2,62,900",
+      "box": {
+        "x0": 790.7,
+        "y0": 501.0,
+        "x1": 886.2,
+        "y1": 526.7
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "units_consumed_kwh": {
+    "found": true,
+    "value": 560200,
+    "unit": "kWh",
+    "evidence": {
+      "page": 1,
+      "source_text": "ਕੁੱਲ ਯੂਨਿਟ / Total Units (kWh): 5,60,200",
+      "box": {
+        "x0": 98.2,
+        "y0": 607.3,
+        "x1": 1417.8,
+        "y1": 633.1
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "units_consumed_kvah": {
+    "found": true,
+    "value": 589684,
+    "unit": "kVAh",
+    "evidence": {
+      "page": 1,
+      "source_text": "Total kVAh: 5,89,684",
+      "box": {
+        "x0": 98.2,
+        "y0": 648.2,
+        "x1": 1417.8,
+        "y1": 674.0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "billing_basis": "kvah",
+  "average_power_factor": {
+    "found": true,
+    "value": 0.95,
+    "unit": "",
+    "evidence": {
+      "page": 1,
+      "source_text": "Average Power Factor: 0.950",
+      "box": {
+        "x0": 98.2,
+        "y0": 689.1,
+        "x1": 1417.8,
+        "y1": 714.9
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "additional_meters": [
+    {
+      "meter_number": {
+        "found": true,
+        "value": "PSM-90011874",
+        "evidence": {
+          "page": 1,
+          "source_text": "PSM-90011874",
+          "box": {
+            "x0": 98.2,
+            "y0": 541.9,
+            "x1": 268.6,
+            "y1": 567.6
+          },
+          "cell": ""
+        },
+        "legibility": "printed",
+        "confidence": 0.96
+      },
+      "multiplying_factor": {
+        "found": true,
+        "value": 1,
+        "unit": "",
+        "evidence": {
+          "page": 1,
+          "source_text": "1",
+          "box": {
+            "x0": 409.0,
+            "y0": 541.9,
+            "x1": 422.6,
+            "y1": 567.6
+          },
+          "cell": ""
+        },
+        "legibility": "printed",
+        "confidence": 0.96
+      },
+      "previous_reading_kwh": {
+        "found": true,
+        "value": 88120,
+        "unit": "",
+        "evidence": {
+          "page": 1,
+          "source_text": "88,120",
+          "box": {
+            "x0": 545.3,
+            "y0": 541.9,
+            "x1": 620.3,
+            "y1": 567.6
+          },
+          "cell": ""
+        },
+        "legibility": "printed",
+        "confidence": 0.96
+      },
+      "current_reading_kwh": {
+        "found": true,
+        "value": 123320,
+        "unit": "",
+        "evidence": {
+          "page": 1,
+          "source_text": "1,23,320",
+          "box": {
+            "x0": 790.7,
+            "y0": 541.9,
+            "x1": 886.2,
+            "y1": 567.6
+          },
+          "cell": ""
+        },
+        "legibility": "printed",
+        "confidence": 0.96
+      },
+      "units_kwh": {
+        "found": true,
+        "value": 35200,
+        "unit": "kWh",
+        "evidence": {
+          "page": 1,
+          "source_text": "35,200",
+          "box": {
+            "x0": 1342.7,
+            "y0": 541.9,
+            "x1": 1417.8,
+            "y1": 567.6
+          },
+          "cell": ""
+        },
+        "legibility": "printed",
+        "confidence": 0.96
+      }
+    }
+  ],
+  "open_access_units_kwh": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "captive_or_solar_units_kwh": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "total_amount_inr": {
+    "found": true,
+    "value": 4327407.0,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "ਕੁੱਲ ਰਕਮ / Total Payable (Rs.): 43,27,407.00",
+      "box": {
+        "x0": 98.2,
+        "y0": 790.0,
+        "x1": 1417.8,
+        "y1": 815.8
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  }
+}

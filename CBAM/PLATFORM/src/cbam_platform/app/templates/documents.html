@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1>Documents {{ year }}</h1>
+<div class="card"><form method="post" action="/f/{{factory.id}}/documents" enctype="multipart/form-data" class="row"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="year" value="{{year}}">
+<label>Bills, invoices, registers, Tally exports (PDF, photo, Excel, CSV)<input type="file" name="files" multiple required></label><button>Upload</button></form>
+<p class="muted small">Electricity bills, coal/fuel invoices, billet invoices, production register, sales register, lab reports. Phone photos are fine. Reading: {{ extractor }}{% if extractor == 'off' %} (type values on the Data page){% endif %}.</p></div>
+<table><tr><th>File</th><th>Type</th><th>Status</th><th>Uploaded</th><th>Notes</th></tr>
+{% for d in docs %}<tr><td><a href="/f/{{factory.id}}/documents/{{d.id}}">{{ d.file_name }}</a></td><td>{{ d.doc_type }}</td><td><span class="pill {{d.status}}">{{ d.status.replace('_',' ') }}</span></td>
+<td class="small">{{ d.uploaded_at.strftime('%d %b %Y %H:%M') }}</td><td class="small">{{ d.error }}{% for r in d.review_reasons[:3] %}<div>{{ r }}</div>{% endfor %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Nothing uploaded for {{ year }} yet.</td></tr>{% endfor %}</table>{% endblock %}

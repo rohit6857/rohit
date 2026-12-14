@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}CBAM reporting{% endblock %}</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><a class="brand" href="/">CBAM reporting</a>
+{% if factory %}
+<span>{{ factory.name }} · {{ year }}</span>
+<a href="/f/{{factory.id}}?year={{year}}" class="{{ 'on' if active=='dashboard' }}">Dashboard</a>
+<a href="/f/{{factory.id}}/documents?year={{year}}" class="{{ 'on' if active=='documents' }}">Documents</a>
+<a href="/f/{{factory.id}}/data?year={{year}}" class="{{ 'on' if active=='data' }}">Data</a>
+<a href="/f/{{factory.id}}/suppliers?year={{year}}" class="{{ 'on' if active=='suppliers' }}">Suppliers</a>
+<a href="/f/{{factory.id}}/reports?year={{year}}" class="{{ 'on' if active=='reports' }}">Reports</a>
+<a href="/f/{{factory.id}}/settings?year={{year}}" class="{{ 'on' if active=='settings' }}">Settings</a>
+{% endif %}
+<span class="sp"></span>
+{% if user %}<span class="muted small">{{ user.email }}</span>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{csrf}}"><button class="ghost small">Log out</button></form>{% endif %}
+</header>
+<main>{% if error %}<div class="flash err">{{ error }}</div>{% endif %}{% block body %}{% endblock %}</main></body></html>

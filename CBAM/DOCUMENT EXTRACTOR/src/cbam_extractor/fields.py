@@ -14,6 +14,7 @@ the Python side those become ``None`` again, so the rest of the code can test
 
 from __future__ import annotations
 
+from enum import Enum
 from typing import Annotated, Any, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, WithJsonSchema, model_validator
@@ -71,10 +72,25 @@ class Evidence(_Closed):
         return self
 
 
+class Legibility(str, Enum):
+    """How the value appears on the page. Feeds the confidence score and the review queue."""
+
+    printed = "printed"  # clean machine print or a spreadsheet cell
+    faint_or_blurred = "faint_or_blurred"  # readable but blurred, faded, skewed or low resolution
+    handwritten = "handwritten"  # written by hand (kachha slips, registers, meter cards)
+    stamped_over = "stamped_over"  # a stamp, signature or tape covers part of it
+    corrected = "corrected"  # struck through, overwritten or cut and rewritten
+    ditto = "ditto"  # a ditto mark or "do" repeating the value above
+
+
 class _Valued(_Closed):
     found: bool = Field(description="True if the value is printed in the document. When false, fill the "
                                     "other fields with 0 or empty strings.")
     evidence: Evidence
+    legibility: Legibility = Field(description=(
+        "How the value appears: printed, faint_or_blurred, handwritten, stamped_over (a stamp or signature "
+        "covers part of it), corrected (struck through or overwritten: report the final value), ditto (a ditto "
+        "mark or 'do' repeats the value above: report that value). 'printed' when not found."))
 
     @model_validator(mode="before")
     @classmethod
@@ -87,6 +103,8 @@ class _Valued(_Closed):
             if data.get("evidence") is None:
                 data["evidence"] = {"page": 0, "source_text": "", "box": None, "cell": None}
             data.setdefault("value", None)
+            data.setdefault("legibility", "printed")
+            data.setdefault("confidence", 0.0)
             if "unit" in cls.model_fields:
                 data.setdefault("unit", None)
         return data

@@ -1,0 +1,112 @@
+# CBAM reporting platform
+
+The complete CBAM tool for Indian steel exporters, built on the document extractor in `../DOCUMENT EXTRACTOR`. A factory uploads its bills, checks what was read, gets its billet supplier's data through a link, and downloads three things: the communication for its EU buyer (Excel), a summary PDF, and an evidence pack for the verifier.
+
+```
+upload bills ─► extractor ─► review screen ─► data points ─┐
+supplier link (billet maker fills in or works out its SEE) ─┼─► engine ─► checks ─► Excel + PDF + evidence pack
+settings (goods, precursors, stocks, price, rate) ──────────┘                    └► savings dashboard
+```
+
+## What "accurate" means here
+
+Under CBAM only an **accredited verifier** can verify emissions. The tool does not replace that. It makes sure that what reaches the verifier is right and easy to check:
+
+1. **Same answer as the hand calculation.** The engine reproduces the hand-built worked example (`examples/CBAM_worked_example_TMT_7214.xlsx`, TMT rebar from a Ludhiana re-roller) to 12 significant figures: every cell of sheets 4, 5 and 6, including the cost path to 2034 (`tests/test_worked_example.py`).
+2. **Same answer three ways.** Every calculation is also redone in plain arithmetic, without the engine (check `X01`, run on every report and on 60 randomly generated plants in the tests). The Excel output rebuilds the whole method as live formulas; the tests recalculate it in LibreOffice and compare every result with the engine (`tests/test_reports.py`).
+3. **Official values, not copied numbers.** Default values and benchmarks are loaded from the Commission's own workbooks by `tools/refresh_reference.py` (default values per Impl. Reg. 2025/2621 as corrected by 2026/1740; benchmarks per Impl. Reg. 2025/2620). A CN code that is too short to pick one value (e.g. "7207") is refused, not guessed.
+4. **Checks a verifier would run** (`engine/checks.py`), each in plain words with what to do:
+   - *trace*: every input has a document, a supplier communication or a published table behind it; assumptions are listed; documents not yet reviewed block the report
+   - *balance*: opening + received − closing stock; rolling yield (more steel out than billets in is an error)
+   - *range*: NCV and emission factor inside IPCC ranges; coal kg/t and kWh/t inside the BEE (2022) survey of Punjab re-rollers; own emissions per tonne; supplier SEE plausible for its route
+   - *rules*: unverified supplier data cannot be declared; shipments cannot exceed production; de minimis; quarter without an official price
+5. **Every number traced.** Each value is a traced quantity that keeps its formula and links to its inputs, down to the file (SHA-256), page, cell and quoted text. The dashboard's "how every number was worked out" page and the evidence pack's `calculation.json` / `trace.csv` let anyone walk it.
+
+## The method (definitive period, iron and steel)
+
+```
+fuel emissions  = AD [t] × NCV [GJ/t] / 1000 × EF [tCO2/TJ] × OxF
+AttrEm          = max(0, DirEm + imported heat − exported heat − on-site power)
+ae              = AttrEm / AL                       m_i = M_i / AL
+SEE             = ae + Σ m_i × SEE_i                (Guidance No. 3 eq. 59-63)
+SEFA, defaults  = CF × CSCF × BM_B(good, route of the default value)
+SEFA, actual    = CF × CSCF × (BM_A(good) + Σ m_i × BM_i)
+certificates/t  = max(0, SEE − SEFA − carbon price paid deduction)
+```
+
+Three scenarios are always shown: (1) EU default values, (2) own data with default billets, (3) own data with the supplier's data. Indirect emissions do not count for steel; electricity is recorded for information.
+
+### What changed against the hand-built workbook
+
+The workbook left two benchmark values as placeholders. With the official benchmarks workbook loaded, the tool uses:
+
+| Benchmark | Workbook | Official (2025/2620) |
+|---|---|---|
+| Column A, 7214 20 00 (own rolling step) | 0 (placeholder) | **0.038** |
+| Billet 7207 11 16, scrap route E, with supplier data | 0.066 (Column B) | **0.065** (Column A) |
+
+So the fully-actual cost for the example falls from **€9.83/t to €6.86/t**, and own data with default billets from €303.07/t to €300.02/t. The default-values scenario (€277.18/t) does not change. `cbam-report example --workbook-benchmarks` reproduces the workbook exactly.
+
+### Points to confirm with a verifier
+
+- Mark-up on default **precursor** values: applied by default (conservative); a switch in settings turns it off.
+- Supplier SEFA: when the supplier gives its production route, Column A for that route is used; a supplier that itself buys DRI or pig iron should give its own benchmark figure (field on the supplier form).
+- Template: the Excel follows the field list of the Commission's communication template v2.1.1 (13 Dec 2024, the latest on the Commission page on 14 Dec 2026). Sheet `7_Template_map` says where each value goes in that template; automatic filling of the official template is not done yet.
+- Q4 2026 certificate price is published around 4 Jan 2027; until then shipments in Q4 use the latest published price and a warning says so.
+
+## Run it
+
+```bash
+cd "CBAM/PLATFORM"
+pip install -e ".[dev]"
+pip install -e "../DOCUMENT EXTRACTOR"      # optional: automatic reading of documents
+
+cbam-report example out/                    # reports for the worked example
+cbam-report seed-demo                       # demo@example.in / demo-password, filled from the worked example
+cbam-report serve                           # http://127.0.0.1:8000
+```
+
+Settings (environment variables):
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `CBAM_STORAGE` | `./data` | uploaded files, reports and the SQLite database |
+| `DATABASE_URL` | SQLite in `CBAM_STORAGE` | e.g. `postgresql+psycopg://user:pass@host/cbam` |
+| `CBAM_SECRET` | random per start | session signing key; set it in production |
+| `CBAM_HTTPS_ONLY` | off | `1` to send the session cookie over HTTPS only |
+| `CBAM_EXTRACTOR` | `claude` if `ANTHROPIC_API_KEY` is set, else `off` | `replay:<folder>` replays recorded extractions (demo) |
+
+## The app
+
+| Page | What it does |
+|---|---|
+| Sign up / log in | Email and password (scrypt hashes), signed session cookie, CSRF token on every form |
+| Factories | One workspace per installation; owner, editor and viewer roles; nobody sees a factory they are not a member of |
+| Documents | Upload PDFs, phone photos, Excel and Tally exports; re-uploads caught by hash; the extractor runs in the background |
+| Review | The document beside the values read from it, with the quoted text, page and confidence; changing a value read from a document needs a reason, keeps the original and goes in the audit log |
+| Data | Every number used, with its source; add stocks, lab NCVs, carburiser, manual entries |
+| Suppliers | A link for the billet maker: enter its SEE, or its annual totals and the tool works it out with the same engine; upload the verification statement; you accept it before it is used |
+| Dashboard | Cost per tonne in the three scenarios, the saving on what was shipped, the cost path to 2034, the checks, and month-by-month data coverage |
+| Reports | Excel + PDF + evidence pack, marked DRAFT while any check is an error; audit log |
+
+## Layout
+
+```
+src/cbam_platform/
+  engine/       trace.py (traced numbers), model.py (inputs), reference.py (published values),
+                calculate.py (the method), checks.py (accuracy checks)
+  reference/    default_values.csv, benchmarks.csv (from the Commission's workbooks), rules.json, sources.json
+  reports/      workbook.py (Excel), pdf.py (summary), evidence.py (zip for the verifier)
+  ingest.py     extractor records -> data points
+  app/          FastAPI app, database, templates
+  demo.py       worked example workbook -> inputs
+tools/refresh_reference.py   rebuild reference tables from new Commission workbooks
+tests/          136 tests
+```
+
+## Not done yet
+
+- Filling the Commission's official template workbook cell by cell (the map is there; the template's own formulas would then be a fourth cross-check).
+- More than one production process per factory in the app (the engine supports it).
+- Email sending of supplier links and password reset; file storage on S3.
+- Real-document trials: the extractor is tested on generated samples only.

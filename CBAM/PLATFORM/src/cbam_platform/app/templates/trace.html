@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% macro node(q, depth) %}<details {{ 'open' if depth < 2 }}><summary><b>{{ q.label }}</b> = {{ q.value|num(6) }} {{ q.unit }}
+{% if q.formula %}<span class="muted">[{{ q.formula }}]</span>{% endif %}
+{% for s in q.sources %}<span class="muted"> ← {{ s.title }}{% if s.page %} p.{{s.page}}{% endif %}{% if s.cell %} {{s.cell}}{% endif %}{% if s.reference %} · {{ s.reference }}{% endif %}{% if s.quote %} <span class="quote">{{ s.quote }}</span>{% endif %}</span>{% endfor %}
+{% if q.basis in ('assumption',) %}<span class="pill warning">assumption</span>{% endif %}{% if q.note %}<span class="muted small"> ({{ q.note }})</span>{% endif %}</summary>
+{% for k, c in q.inputs.items() %}{{ node(c, depth+1) }}{% endfor %}</details>{% endmacro %}
+{% block body %}<h1>How every number was worked out</h1><p class="muted">Click a line to open what it was worked out from, down to the bill, page and quoted text.</p>
+{% if error %}<p>{{ error }}</p>{% else %}{% for p in result.processes %}{% for cn, sc in p.scenarios.items() %}
+<h2>CN {{ cn }}</h2>{% for s in SCENARIOS %}<div class="card tree"><h3>{{ SCENARIO_LABELS[s] }}</h3>{{ node(sc[s].cost_eur_per_t, 0) }}</div>{% endfor %}
+{% endfor %}{% endfor %}{% endif %}{% endblock %}

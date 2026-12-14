@@ -58,7 +58,7 @@ def test_extract_request(bill):
 
 
 def test_classify_uses_small_model_without_fallbacks(bill):
-    parsed = Classification(doc_type=DocType.electricity_bill, confidence=0.99, language="en", reason="DISCOM bill")
+    parsed = Classification(doc_type=DocType.electricity_bill, confidence=0.99, language="en", reason="DISCOM bill", printed_page_total=0)
     client = FakeClient(parsed, model="claude-haiku-5-5")
     c, info = ClaudeBackend(client).classify(bill)
     assert c.doc_type == DocType.electricity_bill
@@ -89,3 +89,22 @@ def test_spreadsheet_sent_as_text():
     content = client.beta.messages.kwargs["messages"][0]["content"]
     assert not [b for b in content if b["type"] == "image"]
     assert "Oct-2026!" not in content[0]["text"] and "E4=" in content[0]["text"]
+
+
+def test_chunk_note_and_unreliable_text_layer_reach_the_prompt():
+    from cbam_extractor.llm import page_blocks
+    from cbam_extractor.loaders import split_for_extraction
+
+    doc = load_document(DOCS / "electricity_bill_2026-10.pdf")
+    doc.pages[0].text_layer_ok = False
+    assert not any("<text_layer" in b.get("text", "") for b in page_blocks(doc.pages[0], 1))
+
+    client = FakeClient(parsed=None)
+    chunk = split_for_extraction(load_document(DOCS / "tally_sales_register_2026-10.csv"), max_rows=3)[1]
+    assert "rows 4 to 6" in chunk.chunk_note
+    try:
+        ClaudeBackend(client=client).extract(chunk, DocType.sales_register)
+    except Exception:
+        pass
+    prompt = client.beta.messages.kwargs["messages"][0]["content"][-1]["text"]
+    assert "rows 4 to 6" in prompt

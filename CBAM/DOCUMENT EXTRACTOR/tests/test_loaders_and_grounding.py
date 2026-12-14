@@ -108,3 +108,56 @@ def test_cells_are_checked():
     assert ok.method == "cell" and ok.cell == "Oct-2026!E4"
     wrong = ground(doc, entry["value"] + 5, Evidence.model_validate(entry["evidence"]))
     assert wrong.method == "ungrounded"
+
+
+# --------------------------------------------------------------------------- messy input helpers
+
+
+def test_indic_digits_and_month_names():
+    from cbam_extractor.grounding import _cell_matches, _dates_match, _value_in_text, has_indic_script
+
+    assert _value_in_text(124560.0, "यूनिट १,२४,५६०") and _value_in_text(124560.0, "ਯੂਨਿਟ ੧,੨੪,੫੬੦")
+    assert _dates_match("2026-10-03", "दिनांक ०३ अक्टूबर २०२६")
+    assert _dates_match("2026-05-03", "3 मई 2026") and _dates_match("2026-11-02", "੦੨/੧੧/੨੦੨੬")
+    assert _dates_match("2026-10-03", "03-Oct-26") and not _dates_match("2026-10-03", "03-Nov-26")
+    assert _cell_matches("120.450 MT", 120.45) and _cell_matches("Rs. 4,500/-", 4500)
+    assert _cell_matches(46298, "2026-10-03")  # Excel serial date stored as a number
+    assert has_indic_script("ਗੋਬਿੰਦ") and not has_indic_script("१२३ Gobind")
+
+
+def test_short_quotes_do_not_count_as_proof():
+    from cbam_extractor.grounding import _find_quote
+
+    doc = load_document(DOCS / "electricity_bill_2026-10.pdf")
+    assert _find_quote(doc.pages[0], "20") is None
+    assert _find_quote(doc.pages[0], "Multiplying Factor: 20") is not None
+
+
+def test_garbled_text_layers_are_detected():
+    from cbam_extractor.loaders import text_layer_is_garbled
+
+    assert text_layer_is_garbled("(cid:12)(cid:45)(cid:77) 1,24,560")
+    assert text_layer_is_garbled(" kWh")
+    assert not text_layer_is_garbled("Units Consumed (kWh) 12,45,600 ਕੁੱਲ ਯੂਨਿਟ")
+
+
+def test_gstin_lookalike_suggestions():
+    from cbam_extractor.validation import gstin_suggestions
+
+    assert "03AAHFG4321P1ZE" in gstin_suggestions("O3AAHFG4321P1ZE")
+    assert "03AAHFG4321P1ZE" in gstin_suggestions("03AAHFG432IP1ZE")
+    assert gstin_suggestions("03AAHFG4321P1ZE") == []  # already valid
+
+
+def test_photo_quality_metrics():
+    from PIL import Image, ImageFilter
+
+    from cbam_extractor.loaders import assess_image
+
+    scan = Image.open(DOCS / "electricity_bill_2026-10_scan.jpg")
+    q, warnings = assess_image(scan)
+    assert not warnings and q["sharpness"] > 0.5
+    _, warnings = assess_image(scan.filter(ImageFilter.GaussianBlur(2.5)))
+    assert any("blurred" in w for w in warnings)
+    _, warnings = assess_image(scan.resize((400, 566)))
+    assert any("low resolution" in w for w in warnings)
