@@ -1,0 +1,189 @@
+# =============================================================================
+# GA4 Customer Journey Agent: configuration
+# -----------------------------------------------------------------------------
+# Everything in ALL CAPS between angle brackets is a placeholder. Replace it
+# with your real values. Nothing else in the code needs to change.
+# =============================================================================
+
+bigquery:
+  # Project that runs (and is billed for) the queries.
+  billing_project: "<BILLING_PROJECT_ID>"
+  # Location of your datasets, e.g. "US", "EU", "asia-south1".
+  location: "<BQ_LOCATION>"
+  # GA4 export: project.dataset that holds events_YYYYMMDD / events_intraday_*.
+  source_project: "<GA4_PROJECT_ID>"
+  source_dataset: "<GA4_EXPORT_DATASET>"          # usually analytics_<property_id>
+  source_table_prefix: "events_"                  # events_* daily tables
+  include_intraday: false                         # also read events_intraday_*
+  # Dataset where the agent writes its modelled tables (sessions, page views...).
+  # The service account needs BigQuery Data Editor on this dataset only.
+  model_project: "<MODEL_PROJECT_ID>"
+  model_dataset: "<MODEL_DATASET>"                # e.g. ga4_journey_models
+  # Cost guards. Every query is dry-run first and refused above this size.
+  max_bytes_billed: 50_000_000_000                # 50 GB
+  query_timeout_seconds: 600
+
+# Default analysis window (agent and CLI can override per question).
+defaults:
+  lookback_days: 90
+  timezone: "UTC"           # GA4 event_date is already in the property's time zone
+  min_sessions_for_rates: 100   # rates on smaller bases are flagged as low-volume
+
+# -----------------------------------------------------------------------------
+# Conversions. Conversion events are site specific, so they are listed here.
+# Each one becomes a column (conv_<key>) in the session model.
+# value_param: optional event_param holding a monetary/lead value.
+# -----------------------------------------------------------------------------
+conversions:
+  primary: "form_submit"      # the key used for "conversion rate" by default
+  events:
+    - key: form_submit
+      event_name: "<FORM_SUBMIT_EVENT>"           # e.g. generate_lead / form_submit
+      value_param: null
+    - key: purchase
+      event_name: "purchase"
+      value_param: "value"
+    # - key: quote_request
+    #   event_name: "request_quote"
+    #   value_param: null
+
+# -----------------------------------------------------------------------------
+# Form KPIs (your core business metrics). See docs/kpi_definitions.md.
+#   traffic            = users (or sessions) on the site
+#   form users         = users who started a form
+#   web to form %      = form users / traffic
+#   form submit rate   = form submitters / form users
+#   submit rate        = form submitters / traffic
+# A "form start" can be an event, a page view of a form page, or both.
+# -----------------------------------------------------------------------------
+forms:
+  start_events: ["form_start"]                    # GA4 enhanced measurement name
+  start_page_regex: "<FORM_PAGE_REGEX>"           # e.g. "/(contact|get-a-quote|order)" or null
+  submit_events: ["<FORM_SUBMIT_EVENT>"]          # e.g. ["form_submit", "generate_lead"]
+  form_id_param: "form_id"                        # event_param naming the form, if sent
+  traffic_unit: "users"                           # "users" or "sessions"
+
+# -----------------------------------------------------------------------------
+# Channel grouping. Rules are checked top to bottom; first match wins.
+# Fields available: source, medium, campaign, gclid_present (bool), referrer_host.
+# Regexes are RE2 (BigQuery) and are matched case-insensitively.
+# -----------------------------------------------------------------------------
+channel_grouping:
+  source_strategy: "derived"    # "derived" (collected_traffic_source + params) or
+                                # "last_click_field" (session_traffic_source_last_click)
+  rules:
+    - channel: "Direct"
+      when: { source: "^\\(direct\\)$", medium: "^(\\(none\\)|\\(not set\\))$" }
+    - channel: "Paid Search"
+      when_any:
+        - { gclid_present: true }
+        - { source: "google|bing|yahoo|baidu|duckduckgo|yandex|ecosia|naver",
+            medium: "^(cpc|ppc|paid|paidsearch|paid_search|sem)$" }
+    - channel: "Paid Social"
+      when: { source: "facebook|fb|instagram|^ig$|linkedin|lnkd|twitter|(^|\\.)t\\.co$|(^|\\.)x\\.com$|tiktok|pinterest|reddit|snapchat|quora|youtube",
+              medium: "^(cpc|ppc|paid|paid_social|paidsocial|social_paid|sponsored)$" }
+    - channel: "Display"
+      when: { medium: "^(display|banner|cpm|expandable|interstitial)$" }
+    - channel: "Paid Other"
+      when: { medium: "^(.*cp.*|ppc|retargeting|paid.*)$" }
+    - channel: "Organic Search"
+      when_any:
+        - { medium: "^organic$" }
+        - { source: "google|bing|yahoo|baidu|duckduckgo|yandex|ecosia|naver|search" , medium: "^(referral|\\(none\\)|\\(not set\\))$" }
+    - channel: "AI Assistants"
+      when: { source: "chatgpt|openai|perplexity|claude\\.ai|anthropic|gemini|bard|copilot" }
+    - channel: "Organic Social"
+      when_any:
+        - { medium: "^(social|social-network|social-media|sm|social network|social media)$" }
+        - { source: "facebook|fb|instagram|linkedin|lnkd|twitter|(^|\\.)t\\.co$|(^|\\.)x\\.com$|tiktok|pinterest|reddit|youtube|quora|whatsapp|wechat" }
+    - channel: "Email"
+      when_any:
+        - { medium: "e-?mail|newsletter" }
+        - { source: "e-?mail|newsletter|mailchimp|hubspot|sendgrid|klaviyo" }
+    - channel: "Affiliates"
+      when: { medium: "^affiliate" }
+    - channel: "Referral"
+      when: { medium: "^referral$" }
+  default: "Unassigned"
+
+# -----------------------------------------------------------------------------
+# Page grouping on the URL path (host and query string removed, lower-cased).
+# First match wins. Add your own service pages here.
+# -----------------------------------------------------------------------------
+page_grouping:
+  strip_query_string: true
+  rules:
+    - group: "Home"
+      path_regex: "^/?$|^/(en|in|uk|us)/?$|^/home/?$"
+    - group: "Service"
+      path_regex: "<SERVICE_PAGE_REGEX>"          # e.g. "^/services/|^/(editing|translation)/"
+    - group: "Pricing"
+      path_regex: "/pricing|/plans|/cost"
+    - group: "Form"
+      path_regex: "<FORM_PAGE_REGEX>"
+    - group: "Thank You"
+      path_regex: "thank-?you|/confirmation|/success"
+    - group: "Blog"
+      path_regex: "^/blog|^/resources|^/articles|^/insights"
+    - group: "About"
+      path_regex: "^/about|^/team|^/careers"
+    - group: "Contact"
+      path_regex: "^/contact"
+    - group: "Search"
+      path_regex: "^/search|[?&](q|s|search)="
+  default: "Other"
+  not_found_title_regex: "page not found|404|not found"   # detects 404 pages by title
+
+# -----------------------------------------------------------------------------
+# Funnels. Steps match on an event name, a page group, or a page regex
+# (combine with AND inside one step). Steps are strictly ordered in time.
+# scope: "session" (all steps in one session) or "user" (across sessions).
+# -----------------------------------------------------------------------------
+funnels:
+  - name: "lead_funnel"
+    scope: "session"
+    steps:
+      - { name: "Landed", event_name: "session_start" }
+      - { name: "Viewed service page", page_group: "Service" }
+      - { name: "Viewed form page", page_group: "Form" }
+      - { name: "Started form", event_name: "form_start" }
+      - { name: "Submitted form", event_name: "<FORM_SUBMIT_EVENT>" }
+  - name: "home_to_lead"
+    scope: "user"
+    steps:
+      - { name: "Home page", page_group: "Home" }
+      - { name: "Service page", page_group: "Service" }
+      - { name: "Form submit", event_name: "<FORM_SUBMIT_EVENT>" }
+
+# -----------------------------------------------------------------------------
+# Friction signals. Custom events your site already sends (rage clicks, JS
+# errors, validation errors). Leave empty if none.
+# -----------------------------------------------------------------------------
+friction:
+  custom_events: []              # e.g. ["rage_click", "js_error", "form_error"]
+  quick_exit_seconds: 10         # engaged time under this on an exit page = quick exit
+  site_search_event: "view_search_results"
+  search_term_param: "search_term"
+
+# -----------------------------------------------------------------------------
+# Predictive models (all trained in Python, nothing in BigQuery ML).
+# -----------------------------------------------------------------------------
+ml:
+  feature_window_days: 60        # behaviour observed before the cutoff date
+  label_window_days: 30          # outcome measured in the days after the cutoff
+  min_training_rows: 500
+  random_state: 42
+  write_scores_to_bigquery: false   # true writes <model_dataset>.user_scores_*
+  output_dir: "reports/models"
+
+# -----------------------------------------------------------------------------
+# LLM agent (Claude, via the Anthropic SDK). Credentials: `ant auth login`
+# or the ANTHROPIC_API_KEY environment variable.
+# -----------------------------------------------------------------------------
+agent:
+  model: "claude-opus-5-5"
+  effort: "high"                 # low | medium | high | xhigh | max
+  max_tool_rounds: 25
+  max_rows_to_model: 60          # rows of each result table shown to Claude
+  allow_custom_sql: true         # read-only SELECT on the model dataset, dry-run checked
+  reports_dir: "reports"
