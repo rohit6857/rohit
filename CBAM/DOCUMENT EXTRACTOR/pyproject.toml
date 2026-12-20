@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cbam-extractor"
-version = "0.2.0"
+version = "0.3.0"
 description = "Extract auditable CBAM activity data from Indian steel exporters' documents with Claude"
 requires-python = ">=3.10"
 dependencies = [

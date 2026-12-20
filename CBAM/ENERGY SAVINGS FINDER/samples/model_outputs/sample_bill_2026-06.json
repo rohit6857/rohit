@@ -1,0 +1,734 @@
+{
+  "discom_name": {
+    "found": true,
+    "value": "Sample State Power Corporation Ltd",
+    "evidence": {
+      "page": 1,
+      "source_text": "SAMPLE STATE POWER CORPORATION LTD",
+      "box": {
+        "x0": 98.2,
+        "y0": 85.9,
+        "x1": 870.1,
+        "y1": 123.1
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "consumer_number": {
+    "found": true,
+    "value": "LS-SAMPLE-2207",
+    "evidence": {
+      "page": 1,
+      "source_text": "Account No: LS-SAMPLE-2207",
+      "box": {
+        "x0": 98.2,
+        "y0": 203.7,
+        "x1": 527.7,
+        "y1": 229.5
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "consumer_name": {
+    "found": true,
+    "value": "Sample Forgings (Fictional)",
+    "evidence": {
+      "page": 1,
+      "source_text": "Name: Sample Forgings (Fictional)",
+      "box": {
+        "x0": 98.2,
+        "y0": 244.6,
+        "x1": 627.2,
+        "y1": 270.4
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "premises_address": {
+    "found": true,
+    "value": "Plot 12, Focal Point Phase V, Ludhiana",
+    "evidence": {
+      "page": 1,
+      "source_text": "Address: Plot 12, Focal Point Phase V, Ludhiana",
+      "box": {
+        "x0": 98.2,
+        "y0": 285.5,
+        "x1": 754.1,
+        "y1": 311.3
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "bill_number": {
+    "found": true,
+    "value": "FP/LS/2606/4471",
+    "evidence": {
+      "page": 1,
+      "source_text": "Bill No: FP/LS/2606/4471",
+      "box": {
+        "x0": 899.7,
+        "y0": 203.7,
+        "x1": 1254.3,
+        "y1": 229.5
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "bill_date": {
+    "found": true,
+    "value": "2026-07-04",
+    "evidence": {
+      "page": 1,
+      "source_text": "Bill Date: 04/07/2026",
+      "box": {
+        "x0": 899.7,
+        "y0": 244.6,
+        "x1": 1186.1,
+        "y1": 270.4
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "billing_period_start": {
+    "found": true,
+    "value": "2026-06-01",
+    "evidence": {
+      "page": 1,
+      "source_text": "Previous Reading (01/06/2026):",
+      "box": {
+        "x0": 98.2,
+        "y0": 528.2,
+        "x1": 444.6,
+        "y1": 554.0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "billing_period_end": {
+    "found": true,
+    "value": "2026-07-01",
+    "evidence": {
+      "page": 1,
+      "source_text": "Current Reading (01/07/2026):",
+      "box": {
+        "x0": 98.2,
+        "y0": 569.1,
+        "x1": 430.9,
+        "y1": 594.9
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "tariff_category": {
+    "found": true,
+    "value": "LS General Industry",
+    "evidence": {
+      "page": 1,
+      "source_text": "Category: LS General Industry",
+      "box": {
+        "x0": 98.2,
+        "y0": 326.4,
+        "x1": 545.4,
+        "y1": 352.2
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "contract_demand_kva": {
+    "found": true,
+    "value": 400,
+    "unit": "kVA",
+    "evidence": {
+      "page": 1,
+      "source_text": "Contract Demand: 400 kVA",
+      "box": {
+        "x0": 899.7,
+        "y0": 326.4,
+        "x1": 1237.9,
+        "y1": 352.2
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "meter_number": {
+    "found": true,
+    "value": "SM-0042871",
+    "evidence": {
+      "page": 1,
+      "source_text": "Meter No: SM-0042871",
+      "box": {
+        "x0": 98.2,
+        "y0": 487.3,
+        "x1": 467.7,
+        "y1": 513.1
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "multiplying_factor": {
+    "found": true,
+    "value": 10,
+    "unit": "",
+    "evidence": {
+      "page": 1,
+      "source_text": "MF: 10",
+      "box": {
+        "x0": 899.7,
+        "y0": 487.3,
+        "x1": 1008.8,
+        "y1": 513.1
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "previous_reading_kwh": {
+    "found": true,
+    "value": 1248560,
+    "unit": "",
+    "evidence": {
+      "page": 1,
+      "source_text": "Previous Reading (01/06/2026): 12,48,560",
+      "box": {
+        "x0": 98.2,
+        "y0": 528.2,
+        "x1": 899.7,
+        "y1": 554.0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "current_reading_kwh": {
+    "found": true,
+    "value": 1256870,
+    "unit": "",
+    "evidence": {
+      "page": 1,
+      "source_text": "Current Reading (01/07/2026): 12,56,870",
+      "box": {
+        "x0": 98.2,
+        "y0": 569.1,
+        "x1": 899.7,
+        "y1": 594.9
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "units_consumed_kwh": {
+    "found": true,
+    "value": 83100,
+    "unit": "kWh",
+    "evidence": {
+      "page": 1,
+      "source_text": "kWh Consumed: 83,100",
+      "box": {
+        "x0": 98.2,
+        "y0": 610.0,
+        "x1": 899.7,
+        "y1": 635.8
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "units_consumed_kvah": {
+    "found": true,
+    "value": 93057,
+    "unit": "kVAh",
+    "evidence": {
+      "page": 1,
+      "source_text": "kVAh Consumed: 93,057",
+      "box": {
+        "x0": 98.2,
+        "y0": 651.0,
+        "x1": 899.7,
+        "y1": 676.7
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "billing_basis": "kvah",
+  "average_power_factor": {
+    "found": true,
+    "value": 0.893,
+    "unit": "",
+    "evidence": {
+      "page": 1,
+      "source_text": "Average PF: 0.893",
+      "box": {
+        "x0": 98.2,
+        "y0": 691.9,
+        "x1": 899.7,
+        "y1": 717.6
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "additional_meters": [],
+  "open_access_units_kwh": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "captive_or_solar_units_kwh": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "total_amount_inr": {
+    "found": true,
+    "value": 753951.73,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "Net Amount Payable: 7,53,951.73",
+      "box": {
+        "x0": 98.2,
+        "y0": 1267.3,
+        "x1": 899.7,
+        "y1": 1293.1
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "sanctioned_load_kw": {
+    "found": true,
+    "value": 455,
+    "unit": "kW",
+    "evidence": {
+      "page": 1,
+      "source_text": "Sanctioned Load: 455.000 kW",
+      "box": {
+        "x0": 98.2,
+        "y0": 367.3,
+        "x1": 458.1,
+        "y1": 393.1
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "maximum_demand_kva": {
+    "found": true,
+    "value": 300,
+    "unit": "kVA",
+    "evidence": {
+      "page": 1,
+      "source_text": "MDI (kVA): 300.00",
+      "box": {
+        "x0": 98.2,
+        "y0": 732.8,
+        "x1": 899.7,
+        "y1": 758.5
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "supply_voltage_kv": {
+    "found": true,
+    "value": 11,
+    "unit": "KV",
+    "evidence": {
+      "page": 1,
+      "source_text": "Supply Voltage: 11 KV",
+      "box": {
+        "x0": 899.7,
+        "y0": 367.3,
+        "x1": 1212.0,
+        "y1": 393.1
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "reading_status": "actual",
+  "tariff_option": "normal",
+  "kvah_night": {
+    "found": true,
+    "value": 7445,
+    "unit": "kVAh",
+    "evidence": {
+      "page": 1,
+      "source_text": "kVAh Night (22-06): 7,445",
+      "box": {
+        "x0": 98.2,
+        "y0": 773.7,
+        "x1": 899.7,
+        "y1": 799.5
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "kvah_peak": {
+    "found": true,
+    "value": 13028,
+    "unit": "kVAh",
+    "evidence": {
+      "page": 1,
+      "source_text": "kVAh Peak (18-22): 13,028",
+      "box": {
+        "x0": 98.2,
+        "y0": 814.6,
+        "x1": 899.7,
+        "y1": 840.4
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "kvah_normal": {
+    "found": true,
+    "value": 72584,
+    "unit": "kVAh",
+    "evidence": {
+      "page": 1,
+      "source_text": "kVAh Normal: 72,584",
+      "box": {
+        "x0": 98.2,
+        "y0": 855.5,
+        "x1": 899.7,
+        "y1": 881.3
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "fixed_charges_inr": {
+    "found": true,
+    "value": 67200.0,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "Fixed Charges: 67,200.00",
+      "box": {
+        "x0": 98.2,
+        "y0": 972.8,
+        "x1": 899.7,
+        "y1": 998.5
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "energy_charges_inr": {
+    "found": true,
+    "value": 549036.3,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "Energy Charges: 5,49,036.30",
+      "box": {
+        "x0": 98.2,
+        "y0": 1013.7,
+        "x1": 899.7,
+        "y1": 1039.4
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "tod_surcharge_inr": {
+    "found": true,
+    "value": 13028.0,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "ToD Surcharge: 13,028.00",
+      "box": {
+        "x0": 98.2,
+        "y0": 1054.6,
+        "x1": 899.7,
+        "y1": 1080.4
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "tod_rebate_inr": {
+    "found": true,
+    "value": 1489.0,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "ToD Rebate: 1,489.00",
+      "box": {
+        "x0": 98.2,
+        "y0": 1095.5,
+        "x1": 899.7,
+        "y1": 1121.3
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "fppas_inr": {
+    "found": true,
+    "value": 11166.84,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "FPPAS: 11,166.84",
+      "box": {
+        "x0": 98.2,
+        "y0": 1136.4,
+        "x1": 899.7,
+        "y1": 1162.2
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "voltage_surcharge_inr": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "voltage_rebate_inr": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "demand_surcharge_inr": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "electricity_duty_inr": {
+    "found": true,
+    "value": 83062.48,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "Electricity Duty: 83,062.48",
+      "box": {
+        "x0": 98.2,
+        "y0": 1177.3,
+        "x1": 899.7,
+        "y1": 1203.1
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "idf_inr": {
+    "found": true,
+    "value": 31947.11,
+    "unit": "Rs.",
+    "evidence": {
+      "page": 1,
+      "source_text": "IDF: 31,947.11",
+      "box": {
+        "x0": 98.2,
+        "y0": 1218.2,
+        "x1": 899.7,
+        "y1": 1244.0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  },
+  "municipal_tax_inr": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "late_payment_surcharge_inr": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "arrears_inr": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "current_charges_inr": {
+    "found": false,
+    "value": 0,
+    "unit": "",
+    "evidence": {
+      "page": 0,
+      "source_text": "",
+      "box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0,
+        "y1": 0
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.0
+  },
+  "other_charges": [],
+  "due_date": {
+    "found": true,
+    "value": "2026-07-14",
+    "evidence": {
+      "page": 1,
+      "source_text": "Due Date: 14/07/2026",
+      "box": {
+        "x0": 899.7,
+        "y0": 285.5,
+        "x1": 1186.1,
+        "y1": 311.3
+      },
+      "cell": ""
+    },
+    "legibility": "printed",
+    "confidence": 0.96
+  }
+}

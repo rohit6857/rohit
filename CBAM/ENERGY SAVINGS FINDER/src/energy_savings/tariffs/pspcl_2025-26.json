@@ -1,0 +1,126 @@
+{
+  "discom": "PSPCL",
+  "year": "2025-26",
+  "valid_from": "2025-04-01",
+  "valid_to": "2026-03-31",
+  "sources": {
+    "rates": "PSPCL, Annexure A, 'Existing' column for FY 2025-26 (same file as FY 2026-27), https://docs.pspcl.in/docs/cecommercial2620260409130617682.pdf",
+    "tod_and_night": "PSPCL Commercial Circular, 29.03.2025, ToD tariff for FY 2025-26 (condition 15), https://docs.pspcl.in/docs/cecommercial2520250329183246514.pdf; PSPCL Commercial Circular 09/2025 night tariff, https://docs.pspcl.in/docs/cecommercial2520250329184814933.pdf",
+    "carried_over": "Demand surcharge and late payment values come from the FY 2023-24 General Conditions (circular 16.05.2023) and are marked verified=false."
+  },
+  "categories": [
+    {
+      "code": "MS",
+      "name": "Medium Supply industry, above 20 kVA up to 100 kVA",
+      "industry": "general",
+      "above_kva": 20,
+      "up_to_kva": 100,
+      "fixed_inr_per_kva_month": 145,
+      "energy_inr_per_kvah": 6.25
+    },
+    {
+      "code": "LS-G1",
+      "name": "Large Supply general industry, above 100 kVA up to 1000 kVA",
+      "industry": "general",
+      "above_kva": 100,
+      "up_to_kva": 1000,
+      "fixed_inr_per_kva_month": 210,
+      "energy_inr_per_kvah": 6.6
+    },
+    {
+      "code": "LS-G2",
+      "name": "Large Supply general industry, above 1000 kVA",
+      "industry": "general",
+      "above_kva": 1000,
+      "up_to_kva": null,
+      "fixed_inr_per_kva_month": 280,
+      "energy_inr_per_kvah": 6.7
+    },
+    {
+      "code": "MS-PIU",
+      "name": "Medium Supply (PIU)",
+      "industry": "piu",
+      "above_kva": 20,
+      "up_to_kva": 100,
+      "fixed_inr_per_kva_month": 145,
+      "energy_inr_per_kvah": 6.25
+    },
+    {
+      "code": "LS-PIU1",
+      "name": "Large Supply PIU industry, above 100 kVA up to 1000 kVA",
+      "industry": "piu",
+      "above_kva": 100,
+      "up_to_kva": 1000,
+      "fixed_inr_per_kva_month": 225,
+      "energy_inr_per_kvah": 6.64
+    },
+    {
+      "code": "LS-PIU2",
+      "name": "Large Supply PIU industry, above 1000 kVA up to 2500 kVA",
+      "industry": "piu",
+      "above_kva": 1000,
+      "up_to_kva": 2500,
+      "fixed_inr_per_kva_month": 310,
+      "energy_inr_per_kvah": 6.95
+    },
+    {
+      "code": "LS-PIU3",
+      "name": "Large Supply PIU industry, above 2500 kVA",
+      "industry": "piu",
+      "above_kva": 2500,
+      "up_to_kva": null,
+      "fixed_inr_per_kva_month": 350,
+      "energy_inr_per_kvah": 7.04
+    }
+  ],
+  "fixed_charge_rule": {
+    "share_of_contract_demand": 0.8,
+    "text": "Fixed charges are levied on 80% of contract demand, or the actual demand recorded if higher, restricted to the sanctioned contract demand.",
+    "verified": true
+  },
+  "night_tariff": {
+    "energy_inr_per_kvah": 5.5,
+    "fixed_share": 0.5,
+    "night_hours": "22:00-06:00",
+    "day_use_limit_share_of_night": 0.1,
+    "day_use_window": "10:00-22:00",
+    "text": "For exclusive night use: 10 PM to 6 AM at Rs 5.50/kVAh with 50% fixed charges; 6 AM to 10 AM at normal tariff. At most 10% of the night units may be used between 10 AM and 10 PM, or the whole month is billed at normal tariff. No ToD rebate. One month's written notice to switch.",
+    "verified": true,
+    "day_limit_verified": true
+  },
+  "tod": {
+    "peak_hours": "18:00-22:00",
+    "peak_season": {
+      "from": "06-16",
+      "to": "10-15",
+      "surcharge_inr_per_kvah": 2.0,
+      "verified": true
+    },
+    "night_rebates": [
+      {
+        "from": "04-01",
+        "to": "06-15",
+        "rebate_inr_per_kvah": 0.5,
+        "verified": true
+      },
+      {
+        "from": "10-16",
+        "to": "03-31",
+        "rebate_inr_per_kvah": 1.0,
+        "verified": true
+      }
+    ],
+    "night_rebate_floor_inr_per_kvah": 5.5,
+    "floor_text": "The cumulative effect of the ToD rebate on energy charges is limited to an energy charge of Rs 5.50/kVAh (read here as: the night rate after rebate never goes below Rs 5.50/kVAh).",
+    "floor_verified": true
+  },
+  "demand_surcharge": {
+    "inr_per_kva_month": 750,
+    "verified": false,
+    "text": "Demand surcharge on demand above the sanctioned contract demand (FY 2023-24 General Conditions 23.1.2). The tool uses the amount printed on the bill when there is one."
+  },
+  "late_payment": {
+    "interest_per_month": 0.015,
+    "verified": false
+  }
+}
