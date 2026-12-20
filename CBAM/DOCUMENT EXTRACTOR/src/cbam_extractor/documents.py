@@ -11,7 +11,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .fields import DateField, NumberField, TextField
 
@@ -65,6 +65,34 @@ class MeterReading(_Closed):
     units_kwh: NumberField = Field(description="kWh for this meter after MF, as printed.")
 
 
+class ReadingStatus(str, Enum):
+    actual = "actual"
+    estimated = "estimated"  # also printed as provisional, average, assessed, "N" / "D" code, meter defective
+    not_stated = "not_stated"
+
+
+class TariffOption(str, Enum):
+    normal = "normal"
+    night = "night"  # PSPCL special night tariff (exclusive night use, 10 PM to 6 AM)
+    not_stated = "not_stated"
+
+
+class ChargeLine(_Closed):
+    label: TextField = Field(description="The charge's label as printed, e.g. 'Meter Rent', 'Cow Cess'.")
+    amount_inr: NumberField = Field(description="Amount as printed. Negative only if printed with a minus sign "
+                                                "or as a credit (Cr).")
+
+
+# Fields used by the energy savings finder. All optional: a CBAM extraction does not need them, and bills
+# recorded before they existed still validate (see ElectricityBill._fill_new_fields).
+_SAVINGS_FIELDS = (
+    "sanctioned_load_kw", "maximum_demand_kva", "supply_voltage_kv", "kvah_night", "kvah_peak", "kvah_normal",
+    "fixed_charges_inr", "energy_charges_inr", "tod_surcharge_inr", "tod_rebate_inr", "fppas_inr",
+    "voltage_surcharge_inr", "voltage_rebate_inr", "demand_surcharge_inr", "electricity_duty_inr",
+    "idf_inr", "municipal_tax_inr", "late_payment_surcharge_inr", "arrears_inr", "current_charges_inr",
+)
+
+
 class ElectricityBill(_Closed):
     discom_name: TextField
     consumer_number: TextField = Field(description="Account / consumer / connection number.")
@@ -91,6 +119,53 @@ class ElectricityBill(_Closed):
     open_access_units_kwh: NumberField = Field(description="Energy wheeled under open access, if shown.")
     captive_or_solar_units_kwh: NumberField = Field(description="Captive / rooftop solar / net-metered units, if shown.")
     total_amount_inr: NumberField
+    # ---- tariff and charge details (energy savings finder) ----
+    sanctioned_load_kw: NumberField = Field(description="Sanctioned / connected load in kW (or kVA if so printed).")
+    maximum_demand_kva: NumberField = Field(description=(
+        "Maximum demand recorded in this billing period (MDI, 'Max Demand', 'Recorded Demand'), in kVA."))
+    supply_voltage_kv: NumberField = Field(description="Supply voltage, e.g. 11 for '11 KV'. Not the meter voltage.")
+    reading_status: ReadingStatus = Field(description=(
+        "estimated if the bill says the reading is estimated, provisional, average, assessed, 'meter defective', "
+        "'door locked' or carries such a status code; actual if it says actual / OK; not_stated otherwise."))
+    tariff_option: TariffOption = Field(description=(
+        "night if the bill is on the special night tariff (night category, 'Night Tariff'); normal if a normal "
+        "category is printed; not_stated otherwise."))
+    kvah_night: NumberField = Field(description="kVAh in the night time-of-day slot (10 PM to 6 AM), if printed.")
+    kvah_peak: NumberField = Field(description="kVAh in the peak / evening time-of-day slot (6 PM to 10 PM), if printed.")
+    kvah_normal: NumberField = Field(description="kVAh in the normal / day time-of-day slot, if printed.")
+    fixed_charges_inr: NumberField = Field(description="Fixed (demand) charges for this period.")
+    energy_charges_inr: NumberField = Field(description="Energy charges for this period, before ToD and FPPAS.")
+    tod_surcharge_inr: NumberField = Field(description="Time-of-day / peak surcharge, as a positive number.")
+    tod_rebate_inr: NumberField = Field(description="Time-of-day / night rebate, as a positive number.")
+    fppas_inr: NumberField = Field(description="Fuel and power purchase adjustment surcharge (FPPAS / FCA / PPCA).")
+    voltage_surcharge_inr: NumberField = Field(description="Voltage surcharge, as a positive number.")
+    voltage_rebate_inr: NumberField = Field(description="Voltage rebate, as a positive number.")
+    demand_surcharge_inr: NumberField = Field(description=(
+        "Surcharge or penalty for exceeding the contract demand / sanctioned load."))
+    electricity_duty_inr: NumberField = Field(description="Electricity duty (ED).")
+    idf_inr: NumberField = Field(description="Infrastructure development fund (IDF) / cess.")
+    municipal_tax_inr: NumberField = Field(description="Municipal tax / octroi on electricity.")
+    late_payment_surcharge_inr: NumberField = Field(description="Late payment surcharge or interest charged on this bill.")
+    arrears_inr: NumberField = Field(description="Arrears / previous balance brought forward.")
+    current_charges_inr: NumberField = Field(description=(
+        "Total of this period's charges before arrears and late payment surcharge, if printed as its own line."))
+    other_charges: list[ChargeLine] = Field(description=(
+        "Every other charge or credit line not covered above (meter rent, cow cess, adjustments, sundry). "
+        "Empty if none."))
+    due_date: DateField
+
+    @model_validator(mode="before")
+    @classmethod
+    def _fill_new_fields(cls, data):
+        # Bills recorded before the savings fields existed: treat the new fields as not found.
+        if isinstance(data, dict):
+            data = dict(data)
+            for name in (*_SAVINGS_FIELDS, "due_date"):
+                data.setdefault(name, {})
+            data.setdefault("reading_status", "not_stated")
+            data.setdefault("tariff_option", "not_stated")
+            data.setdefault("other_charges", [])
+        return data
 
 
 # --------------------------------------------------------------------------- invoices

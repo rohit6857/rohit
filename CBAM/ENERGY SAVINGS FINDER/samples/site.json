@@ -1,0 +1,75 @@
+{
+  "name": "Sample Forgings (Fictional), Ludhiana",
+  "industry": "general",
+  "sector": "forging",
+  "production": [
+    {
+      "month": "2025-12",
+      "tonnes": 182
+    },
+    {
+      "month": "2026-01",
+      "tonnes": 180
+    },
+    {
+      "month": "2026-02",
+      "tonnes": 141
+    },
+    {
+      "month": "2026-03",
+      "tonnes": 190
+    },
+    {
+      "month": "2026-04",
+      "tonnes": 196
+    },
+    {
+      "month": "2026-05",
+      "tonnes": 208
+    },
+    {
+      "month": "2026-06",
+      "tonnes": 214
+    },
+    {
+      "month": "2026-07",
+      "tonnes": 212
+    },
+    {
+      "month": "2026-08",
+      "tonnes": 206
+    },
+    {
+      "month": "2026-09",
+      "tonnes": 201
+    },
+    {
+      "month": "2026-10",
+      "tonnes": 194
+    },
+    {
+      "month": "2026-11",
+      "tonnes": 186
+    }
+  ],
+  "dg": [
+    {
+      "month": "2026-05",
+      "diesel_litres": 1150,
+      "kwh_generated": 2990,
+      "diesel_inr": 102350
+    },
+    {
+      "month": "2026-06",
+      "diesel_litres": 1420,
+      "kwh_generated": 3690,
+      "diesel_inr": 126380
+    },
+    {
+      "month": "2026-07",
+      "diesel_litres": 980,
+      "kwh_generated": 2550,
+      "diesel_inr": 87220
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "energy-savings"
+version = "0.1.0"
+description = "Find tariff savings, billing errors and energy waste in Indian factories' electricity bills"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.7",
+  "reportlab>=4",
+]
+
+[project.optional-dependencies]
+extractor = ["cbam-extractor"]
+dev = ["pytest>=8", "pdfplumber>=0.11"]
+
+[project.scripts]
+energy-scan = "energy_savings.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+energy_savings = ["tariffs/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -227,6 +227,34 @@ def check_electricity(b: ElectricityBill) -> list[Issue]:
                                     + ("" if pf else ", but no power factor is printed: ask the DISCOM for the kWh"),
                             fields=["units_consumed_kvah", "average_power_factor"]))
 
+    # Time-of-day slots must add up to the billed kVAh, and a printed power factor must match kWh / kVAh.
+    slots = [b.kvah_night.value, b.kvah_peak.value, b.kvah_normal.value]
+    if kvah and all(v is not None for v in slots) and not _close(sum(slots), kvah, rel=0.002, abs_tol=2.0):
+        issues.append(Issue(code="tod_slots_do_not_add_up", severity="error",
+                            message=f"ToD slots add up to {sum(slots):,.0f} kVAh but the bill charges {kvah:,.0f}",
+                            fields=["kvah_night", "kvah_peak", "kvah_normal", "units_consumed_kvah"]))
+    if units and kvah and pf and abs(units / kvah - pf) > 0.015:
+        issues.append(Issue(code="pf_mismatch", severity="warning",
+                            message=f"kWh / kVAh = {units / kvah:.3f} but the bill prints power factor {pf}",
+                            fields=["units_consumed_kwh", "units_consumed_kvah", "average_power_factor"]))
+    md, cd = b.maximum_demand_kva.value, b.contract_demand_kva.value
+    if md is not None and md < 0:
+        issues.append(Issue(code="non_positive", severity="error", message="Maximum demand is negative",
+                            fields=["maximum_demand_kva"]))
+    if md and cd and md > 3 * cd:
+        issues.append(Issue(code="demand_implausible", severity="warning",
+                            message=f"Maximum demand {md:,.0f} kVA is over three times the contract demand {cd:,.0f} kVA; "
+                                    "check the units (kW / kVA) and the meter multiplying factor",
+                            fields=["maximum_demand_kva", "contract_demand_kva"]))
+    for name in ("fixed_charges_inr", "energy_charges_inr", "tod_surcharge_inr", "tod_rebate_inr",
+                 "voltage_surcharge_inr", "voltage_rebate_inr", "demand_surcharge_inr", "electricity_duty_inr",
+                 "late_payment_surcharge_inr"):
+        v = getattr(b, name).value
+        if v is not None and v < 0:
+            issues.append(Issue(code="negative_charge", severity="warning",
+                                message=f"{name} is negative; rebates and surcharges are recorded as positive amounts",
+                                fields=[name]))
+
     # Multi-meter bills: check each meter, then that the meters add up to the billed units.
     meter_sum, all_known = 0.0, True
     main = (cur - prev) * mf if None not in (prev, cur) else None

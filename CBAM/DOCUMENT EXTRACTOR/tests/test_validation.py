@@ -54,3 +54,42 @@ def test_invoice_checks():
     bad["parties"]["supplier_gstin"]["value"] = "03AAACP9012R1Z9"
     codes = _codes(DocType.fuel_invoice, FuelInvoice.model_validate(bad))
     assert {"qty_rate_mismatch", "unit_unknown", "hsn_mismatch", "gstin_invalid"} <= codes
+
+
+# --------------------------------------------------------------------------- savings fields (v0.3)
+
+
+def _bill_with(**values):
+    data = copy.deepcopy(recorded_output("electricity_bill_2026-10"))
+    ev = {"page": 1, "source_text": "x", "box": None, "cell": None}
+    for k, v in values.items():
+        data[k] = {"found": True, "value": v, "unit": "", "evidence": ev, "legibility": "printed", "confidence": 0.95}
+    return ElectricityBill.model_validate(data)
+
+
+def test_old_recorded_bill_has_savings_fields_absent():
+    b = ElectricityBill.model_validate(recorded_output("electricity_bill_2026-10"))
+    assert b.maximum_demand_kva.value is None and b.other_charges == []
+    assert b.reading_status.value == "not_stated" and b.tariff_option.value == "not_stated"
+
+
+def test_tod_slots_must_add_up():
+    ok = _bill_with(kvah_night=100_000, kvah_peak=200_000, kvah_normal=1_011_158)
+    assert not [i for i in validate(DocType.electricity_bill, ok) if i.code == "tod_slots_do_not_add_up"]
+    bad = _bill_with(kvah_night=100_000, kvah_peak=200_000, kvah_normal=1_101_158)
+    assert [i.code for i in validate(DocType.electricity_bill, bad)].count("tod_slots_do_not_add_up") == 1
+
+
+def test_printed_pf_must_match_kwh_over_kvah():
+    # 12,45,600 / 13,11,158 = 0.950
+    assert not [i for i in validate(DocType.electricity_bill, _bill_with(average_power_factor=0.95))
+                if i.code == "pf_mismatch"]
+    assert [i.code for i in validate(DocType.electricity_bill, _bill_with(average_power_factor=0.88))] \
+        .count("pf_mismatch") == 1
+
+
+def test_demand_and_charge_sanity():
+    codes = [i.code for i in validate(DocType.electricity_bill, _bill_with(maximum_demand_kva=6_000))]
+    assert "demand_implausible" in codes   # contract demand is 1,850 kVA
+    codes = [i.code for i in validate(DocType.electricity_bill, _bill_with(tod_rebate_inr=-4_000))]
+    assert "negative_charge" in codes

@@ -1,6 +1,6 @@
 """CBAM document extractor: Indian exporter documents to auditable activity data."""
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 from .documents import DocType  # noqa: E402
 from .pipeline import DuplicateIndex, EvidenceDocument, Extractor  # noqa: E402

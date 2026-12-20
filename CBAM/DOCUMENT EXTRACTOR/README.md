@@ -45,6 +45,7 @@ The paperwork a re-roller hands over is rarely a clean PDF. Version 0.2 handles:
 | Long registers | Over 300 sheet rows or 6 pages, extraction runs in chunks with the headings repeated and entries concatenated. |
 | Weighbridge (dharam kanta) slips | New document type; gross − tare = net is checked, and slips are matched to invoices (and their credit notes) by vehicle and date. |
 | Scrap and non-steel items | Sales and production rows under HSN 7204 or outside chapters 72–73 get `cbam_good: false` and a warning. |
+| Tariff and charge lines (v0.3) | For the energy savings finder (`../ENERGY SAVINGS FINDER`): maximum demand (MDI), sanctioned load, supply voltage, reading status (actual / estimated), night tariff option, ToD slot kVAh, and every charge line (fixed, energy, ToD surcharge and rebate, FPPAS, voltage surcharge and rebate, demand surcharge, duty, IDF, municipal tax, late payment, arrears, others). Copied as printed, never added up by the model. Checks: ToD slots add up to kVAh, printed PF matches kWh ÷ kVAh, demand plausible against contract demand. Bills recorded before v0.3 still validate, with these fields absent. |
 | GSTIN misread | Valid GSTINs one look-alike character away (O/0, I/1, S/5, B/8, Z/2) are suggested in the issue, never applied. |
 
 ### Batch report: finding what is missing
@@ -133,7 +134,7 @@ The Gurmukhi and Devanagari text uses GNU FreeSerif (`fonts-freefont-ttf`). Neit
 It also writes `samples/model_outputs/`, the ideal extraction for each document in exactly the shape the API returns, with boxes computed from where the generator drew each string. The tests replay these through the full pipeline (real loading, grounding, validation and mapping) without calling the API, and then break them on purpose: a transposed meter reading, an invented quantity, a missing consumer number, a wrong GSTIN, a low-confidence classification, a refusal.
 
 ```bash
-pytest -q                     # offline: 120 tests
+pytest -q                     # offline: 124 tests
 pytest -m live -s             # calls Claude on the samples; needs ANTHROPIC_API_KEY
 ```
 

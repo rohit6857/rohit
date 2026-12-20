@@ -58,7 +58,11 @@ two candidate values exist.
 TYPE_HINTS = {
     DocType.electricity_bill: (
         "This is an electricity bill from a state DISCOM. units_consumed_kwh is billed active energy from the "
-        "grid after the multiplying factor. Report open-access and captive/solar units separately if shown."
+        "grid after the multiplying factor. Report open-access and captive/solar units separately if shown. "
+        "Copy every charge line into its own field exactly as printed; never add lines together or work out a "
+        "missing one. A charge that is not printed is not found, even if it would be zero. ToD slot kVAh "
+        "(night 10 PM-6 AM, peak 6-10 PM, normal) only if the bill prints them by slot. Lines that fit no "
+        "named field go in other_charges."
     ),
     DocType.fuel_invoice: (
         "This is a fuel purchase invoice (GST tax invoice or e-invoice). Give one line per fuel item. "
