@@ -64,7 +64,9 @@ def add(client, fid, **kw):
 
 def test_login_required_and_wrong_password(app):
     c = TestClient(app)
-    assert c.get("/", follow_redirects=False).headers["location"] == "/login"
+    assert "Free CBAM cost check" in c.get("/").text          # public landing page
+    assert c.get("/f/1", follow_redirects=False).headers["location"] == "/login"
+    assert c.get("/passports", follow_redirects=False).headers["location"] == "/login"
     signup(c)
     c.cookies.clear()
     t = csrf(c, "/login")
@@ -76,7 +78,7 @@ def test_csrf_is_enforced(app):
     c = TestClient(app)
     signup(c)
     r = c.post("/factories", data={"csrf": "forged", "name": "X"})
-    assert r.status_code == 200 and "Form expired" in r.text
+    assert r.status_code == 400 and "Form expired" in r.text
 
 
 def test_workspaces_are_private(app):

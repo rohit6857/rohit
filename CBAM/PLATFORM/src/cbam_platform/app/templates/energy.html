@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Energy savings{% endblock %}{% block body %}
+<h1>Energy savings</h1>
+<p class="muted">Your electricity bills recalculated at the PSPCL tariff: what you overpay on power factor, contract demand, night tariff and billing, in rupees, with the working shown.</p>
+{% if not available %}<div class="flash err">The energy savings finder is not installed on this server (pip install -e "../ENERGY SAVINGS FINDER").</div>{% else %}
+{% if result %}<div class="card result"><div class="muted small">Latest scan · {{ result.site.name }} · {{ stamp }}</div>
+<div class="big good">₹{{ result.headline_inr|num(0) }} a year</div>
+<div class="small">{% if result.headline_with_taxes_inr %}₹{{ result.headline_with_taxes_inr|num(0) }} with taxes · {% endif %}plus ₹{{ result.flagged_low_inr|num(0) }}–{{ result.flagged_high_inr|num(0) }} to check on site</div>
+<div class="scroll"><table style="margin-top:10px"><tr><th>Finding</th><th>How sure</th><th class="n">₹ a year</th></tr>
+{% for f in result.findings if f.kind != 'info' %}<tr><td><b>{{ f.title }}</b><div class="small muted">{{ f.summary }}</div>{% if f.fix %}<div class="small">Fix: {{ f.fix }}</div>{% endif %}</td><td><span class="pill {{ 'pass' if f.kind=='exact' else 'warning' }}">{{ f.kind }}</span>{% if f.needs_review %} <span class="pill error">check</span>{% endif %}</td><td class="n">{{ f.annual_low_inr|num(0) }}–{{ f.annual_high_inr|num(0) }}</td></tr>{% endfor %}</table></div>
+{% if result.unverified_tariff_values %}<p class="small muted">Before sending: {{ result.unverified_tariff_values|join('; ') }}</p>{% endif %}
+<p><a class="btn green" href="/f/{{factory.id}}/energy/{{stamp}}/pdf">Report (PDF)</a> <a href="/f/{{factory.id}}/energy/{{stamp}}/md">Text for WhatsApp</a></p></div>{% endif %}
+{% if role != 'viewer' %}<div class="grid g2">
+<form class="card stack" method="post" action="/f/{{factory.id}}/energy" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{csrf}}">
+<h3 style="margin-top:0">Scan your bills</h3>
+<label>Bills sheet (CSV: period_start, period_end, contract_demand_kva, maximum_demand_kva, units_consumed_kwh, units_consumed_kvah, charge lines...)<input type="file" name="bills" accept=".csv"></label>
+<div class="grid g2"><label>Industry<select name="industry"><option value="general">General</option><option value="piu">Power intensive (PIU)</option></select></label>
+<label>Sector<select name="sector">{% for s in ['steel_rerolling','forging','induction_furnace','cycle_auto_parts','textile','cold_storage','other'] %}<option>{{s}}</option>{% endfor %}</select></label></div>
+<label>Production by month, one per line (optional)<textarea name="production" rows="4" placeholder="2026-04 196&#10;2026-05 208"></textarea></label>
+<button class="green">Scan</button></form>
+{% if sample %}<form class="card" method="post" action="/f/{{factory.id}}/energy"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="use_sample" value="1">
+<h3 style="margin-top:0">Try it first</h3><p class="small">Runs the scan on 12 months of sample bills of a fictional Ludhiana unit (LS general supply).</p><button class="ghost">Scan the sample bills</button></form>{% endif %}
+</div>{% endif %}{% endif %}{% endblock %}

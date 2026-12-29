@@ -97,6 +97,10 @@ def create_app(store: Optional[Store] = None, secret: Optional[str] = None, extr
         ctx.setdefault("user", None)
         return templates.TemplateResponse(request, name, {"csrf": csrf_token(request), **ctx})
 
+    def optional_user(request: Request, db=Depends(db_dep)) -> Optional[User]:
+        uid = request.session.get("uid")
+        return db.get(User, uid) if uid else None
+
     def current_user(request: Request, db=Depends(db_dep)) -> User:
         uid = request.session.get("uid")
         user = db.get(User, uid) if uid else None
@@ -125,7 +129,9 @@ def create_app(store: Optional[Store] = None, secret: Optional[str] = None, extr
     async def http_exc(request: Request, exc: HTTPException):
         if exc.status_code == 303:
             return RedirectResponse(exc.headers["Location"], status_code=303)
-        return render(request, "error.html", status=exc.status_code, message=exc.detail)
+        resp = render(request, "error.html", status=exc.status_code, message=exc.detail)
+        resp.status_code = exc.status_code
+        return resp
 
     # ------------------------------------------------------------------ auth
 
@@ -171,7 +177,9 @@ def create_app(store: Optional[Store] = None, secret: Optional[str] = None, extr
     # ------------------------------------------------------------------ factories
 
     @app.get("/", response_class=HTMLResponse)
-    def home(request: Request, user: User = Depends(current_user), db=Depends(db_dep)):
+    def home(request: Request, user: Optional[User] = Depends(optional_user), db=Depends(db_dep)):
+        if user is None:
+            return render(request, "landing.html")
         ms = db.scalars(select(Membership).where(Membership.user_id == user.id)).all()
         return render(request, "home.html", user=user, memberships=ms)
 
@@ -623,6 +631,11 @@ def create_app(store: Optional[Store] = None, secret: Optional[str] = None, extr
             raise HTTPException(404, "Unknown file")
         return FileResponse(store.storage / rep.folder / names[kind], filename=names[kind])
 
+    from types import SimpleNamespace
+    from .product import register
+    register(app, SimpleNamespace(render=render, db_dep=db_dep, current_user=current_user, optional_user=optional_user,
+                                  check_csrf=check_csrf, membership=membership, nav=nav, year_of=year_of, store=store,
+                                  back=back))
     return app
 
 

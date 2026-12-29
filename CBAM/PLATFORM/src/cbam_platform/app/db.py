@@ -155,6 +155,45 @@ class SupplierRequest(Base):
     submitted_at: Mapped[Optional[dt.datetime]] = mapped_column(DateTime, nullable=True)
 
 
+class Passport(Base):
+    """A supplier's carbon passport: its emissions per tonne, shared by link and QR code.
+
+    Shows emissions, route and verification status only. "Verified" here means the supplier named a
+    verifier and uploaded the verification statement; the tool does not check the statement itself.
+    """
+
+    __tablename__ = "passports"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    token: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    installation_name: Mapped[str] = mapped_column(String(200), default="")
+    operator: Mapped[str] = mapped_column(String(200), default="")
+    city: Mapped[str] = mapped_column(String(100), default="")
+    country: Mapped[str] = mapped_column(String(100), default="India")
+    product: Mapped[str] = mapped_column(String(200), default="")
+    cn_code: Mapped[str] = mapped_column(String(20), default="")
+    production_route: Mapped[str] = mapped_column(String(10), default="")
+    period: Mapped[str] = mapped_column(String(50), default="")
+    see_direct: Mapped[float] = mapped_column(Float, default=0.0)
+    see_indirect: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    verifier_name: Mapped[str] = mapped_column(String(200), default="")
+    statement_ref: Mapped[str] = mapped_column(String(200), default="")
+    verification_date: Mapped[str] = mapped_column(String(50), default="")
+    statement_path: Mapped[str] = mapped_column(String(500), default="")
+    statement_sha256: Mapped[str] = mapped_column(String(64), default="")
+    contact: Mapped[str] = mapped_column(String(200), default="")
+    show_contact: Mapped[bool] = mapped_column(Boolean, default=False)
+    customers_note: Mapped[str] = mapped_column(Text, default="")
+    views: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=now)
+    updated_at: Mapped[Optional[dt.datetime]] = mapped_column(DateTime, nullable=True)
+
+    @property
+    def verified(self) -> bool:
+        return bool(self.verifier_name.strip() and self.statement_path)
+
+
 class Report(Base):
     __tablename__ = "reports"
     id: Mapped[int] = mapped_column(primary_key=True)
