@@ -9,7 +9,7 @@ WORKDIR /app
 COPY ["DOCUMENT EXTRACTOR", "/app/DOCUMENT EXTRACTOR"]
 COPY ["ENERGY SAVINGS FINDER", "/app/ENERGY SAVINGS FINDER"]
 COPY PLATFORM /app/PLATFORM
-RUN pip install -e "/app/DOCUMENT EXTRACTOR" -e "/app/ENERGY SAVINGS FINDER" -e /app/PLATFORM \
+RUN pip install -e "/app/DOCUMENT EXTRACTOR" -e "/app/ENERGY SAVINGS FINDER" -e "/app/PLATFORM[postgres]" \
  && useradd --create-home --uid 10001 cbam && mkdir -p /data && chown cbam /data
 
 USER cbam

@@ -229,7 +229,12 @@ class Store:
         self.storage = Path(storage or os.environ.get("CBAM_STORAGE", "data")).resolve()
         self.storage.mkdir(parents=True, exist_ok=True)
         url = database_url or os.environ.get("DATABASE_URL") or f"sqlite:///{self.storage / 'cbam.db'}"
-        kw = {"connect_args": {"check_same_thread": False}} if url.startswith("sqlite") else {}
+        # Hosted Postgres (Neon, Render, Supabase) hands out postgres:// or postgresql:// URLs; use psycopg 3.
+        for prefix in ("postgres://", "postgresql://"):
+            if url.startswith(prefix):
+                url = "postgresql+psycopg://" + url[len(prefix):]
+        kw = ({"connect_args": {"check_same_thread": False}} if url.startswith("sqlite")
+              else {"pool_pre_ping": True, "pool_recycle": 300})   # free databases drop idle connections
         self.engine = create_engine(url, **kw)
         Base.metadata.create_all(self.engine)
         self.Session = sessionmaker(self.engine, expire_on_commit=False)
