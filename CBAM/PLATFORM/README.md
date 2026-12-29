@@ -90,6 +90,32 @@ Settings (environment variables):
 | Dashboard | Cost per tonne in the three scenarios, the saving on what was shipped, the cost path to 2034, the checks, and month-by-month data coverage |
 | Reports | Excel + PDF + evidence pack, marked DRAFT while any check is an error; audit log |
 
+## The product pages (customer-facing)
+
+| Page | Who | What it does |
+|---|---|---|
+| `/` | anyone | Landing page; signed-in users see their factories |
+| `/check` | anyone, no login | **Free CBAM cost check** for any CBAM good from any country: buyer's cost with EU defaults and with your own data, every step shown, cost path to 2034, WhatsApp share link (the URL keeps the inputs) |
+| `/rules` | anyone | Every EU rule applied, with its legal source |
+| `/passports` | supplier (login) | **Supplier carbon passport**: enter emissions once, get a link and QR code; `/p/{token}` is public and shows emissions, route and verification status only. "Statement on file" = verifier named + statement uploaded; the tool does not check the statement |
+| `/f/{id}/suppliers` | exporter | "Use a carbon passport": paste a passport link, its data arrives as *submitted* and is used only after you accept it |
+| `/f/{id}/quote` | exporter | **Order quote** from the factory's data: buyer's CBAM bill three ways, net if you absorb it, lowest acceptable price; buyer statement PDF (with contract wording) and internal worksheet PDF |
+| `/f/{id}/energy` | factory | **Energy savings finder** on a CSV of electricity bills (or the sample bills); PDF and WhatsApp text |
+
+### All CBAM sectors (`engine/goods.py`)
+
+The reference tables now hold every sector in the Commission's workbook (cement, fertilisers, aluminium, hydrogen, iron and steel: 11,930 default values incl. Annex IV, 1,804 benchmarks). Rules in `reference/rules.json`:
+
+- indirect emissions count for cement and fertilisers only (Reg. 2023/956 Annex II)
+- mark-up on defaults: 10/20/30 % for 2026/2027/2028+; fertilisers 1 %; electricity none
+- where a country has no value ('-' or not listed), the highest default value (Annex IV) is used
+- benchmark suffix (1) for 2026-27, (2) for 2028-30 (now also in the full factory engine)
+- 50 t de minimis (not hydrogen or electricity); carbon price paid deducted (Art. 9; India: 0)
+- with an actual SEE the quick estimate uses Column B for the stated route; the exact figure (Column A + precursors) comes from the full factory calculation
+
+Not covered: electricity as a CBAM good (Annex III values; not exported from India to the EU).
+Points to confirm: Annex IV as fallback for countries with '-' values; route letter meanings F/G/H/J.
+
 ## Layout
 
 ```
