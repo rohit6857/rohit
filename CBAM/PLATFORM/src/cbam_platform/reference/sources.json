@@ -1,9 +1,9 @@
 {
-  "retrieved": "2026-12-14",
+  "retrieved": "2026-12-29",
   "default_values": {
     "file": "dv.xlsx",
     "sha256": "900583811c7e1194799eb9bdbad2d6d7e1100f5a7d80a664c1584a8fce6f9f35",
-    "rows": 6677,
+    "rows": 11930,
     "legal_basis": "Impl. Reg. (EU) 2025/2621 Annex I as corrected by Impl. Reg. (EU) 2026/1740 (applies from 1 Jan 2026)",
     "workbook_version": "v2, 6 Aug 2026 (information only)"
   },
