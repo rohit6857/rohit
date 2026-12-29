@@ -62,6 +62,7 @@ pip install -e ".[dev]"
 pip install -e "../DOCUMENT EXTRACTOR"      # optional: automatic reading of documents
 
 cbam-report example out/                    # reports for the worked example
+cbam-report quote-example out/              # sample order quote: exporter worksheet + one-page buyer statement
 cbam-report seed-demo                       # demo@example.in / demo-password, filled from the worked example
 cbam-report serve                           # http://127.0.0.1:8000
 ```
@@ -103,6 +104,15 @@ src/cbam_platform/
 tools/refresh_reference.py   rebuild reference tables from new Commission workbooks
 tests/          136 tests
 ```
+
+## Order quote (sample)
+
+`reports/quote.py` turns the same calculation into a quote aid for one order, before the exporter prices it. The sample (`cbam-report quote-example`) is the worked-example mill quoting 500 t of TMT to a German buyer for import in Q1 2027 (2027 CBAM factor 0.95 and default mark-up 20%), with the billet supplier's data marked not yet verified:
+
+- **Exporter worksheet** (internal): the buyer's CBAM bill three ways (EUR 157,569 on defaults, EUR 169,821 with own data but default billets, EUR 3,540 with own and supplier data), the net price if the buyer asks the exporter to absorb CBAM, the lowest CBAM-inclusive price to accept, and the order's CBAM at other certificate prices.
+- **Buyer statement** (one page, sent with the quotation): embedded emissions and CBAM cost with the factory's data versus EU defaults, marked ESTIMATE until verified, and suggested clauses on who pays CBAM, an emissions guarantee with a fallback if verification fails, and carbon price changes.
+
+`tests/test_quote.py` redoes the figures by hand and checks nothing internal reaches the buyer page. Price, floor and buyer are illustrative; there is no input form yet.
 
 ## Not done yet
 
