@@ -62,12 +62,15 @@ def check_password(pw: str, stored: str) -> bool:
 def create_app(store: Optional[Store] = None, secret: Optional[str] = None, extractor=None) -> FastAPI:
     store = store or Store()
     app = FastAPI(title="CBAM reporting", docs_url=None, redoc_url=None)
-    app.add_middleware(SessionMiddleware, secret_key=secret or os.environ.get("CBAM_SECRET") or secrets.token_hex(32),
+    secret = secret or os.environ.get("CBAM_SECRET") or secrets.token_hex(32)
+    app.add_middleware(SessionMiddleware, secret_key=secret,
                        same_site="lax", https_only=os.environ.get("CBAM_HTTPS_ONLY") == "1", max_age=60 * 60 * 12)
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     templates = Jinja2Templates(directory=HERE / "templates")
     templates.env.globals.update(SCENARIO_LABELS=SCENARIO_LABELS, SCENARIOS=SCENARIOS, UNITS=UNITS, MONTHS=MONTHS)
     templates.env.filters["num"] = lambda x, d=2: "" if x is None else f"{x:,.{d}f}"
+    from .account import invite_code, is_private
+    templates.env.globals.update(invite_required=lambda: bool(invite_code()), private_site=is_private)
     app.state.store = store
     app.state.extractor = extractor
 
@@ -141,7 +144,10 @@ def create_app(store: Optional[Store] = None, secret: Optional[str] = None, extr
 
     @app.post("/signup", dependencies=[Depends(check_csrf)])
     def signup(request: Request, email: str = Form(...), name: str = Form(""), password: str = Form(...),
-               db=Depends(db_dep)):
+               invite: str = Form(""), db=Depends(db_dep)):
+        from .account import invite_code
+        if invite_code() and not hmac.compare_digest(invite.strip().encode(), invite_code().encode()):
+            return render(request, "signup.html", error="The invite code is not right. Ask us for one.")
         email = email.strip().lower()
         if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
             return render(request, "signup.html", error="Enter a valid email address.")
@@ -632,7 +638,10 @@ def create_app(store: Optional[Store] = None, secret: Optional[str] = None, extr
         return FileResponse(store.storage / rep.folder / names[kind], filename=names[kind])
 
     from types import SimpleNamespace
+    from . import account
     from .product import register
+    account.register(app, SimpleNamespace(render=render, db_dep=db_dep, store=store, secret=secret,
+                                          hash_password=hash_password, check_csrf=check_csrf, back=back))
     register(app, SimpleNamespace(render=render, db_dep=db_dep, current_user=current_user, optional_user=optional_user,
                                   check_csrf=check_csrf, membership=membership, nav=nav, year_of=year_of, store=store,
                                   back=back))

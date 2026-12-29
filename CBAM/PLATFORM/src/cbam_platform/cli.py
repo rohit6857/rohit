@@ -4,13 +4,16 @@
     cbam-report calc INPUTS.json OUT_DIR    reports from a saved ReportInputs JSON
     cbam-report quote-example OUT_DIR       sample order quote (exporter worksheet + buyer CBAM cost statement)
     cbam-report seed-demo                   create a demo login and factory filled from the worked example
-    cbam-report serve [--port 8000]         run the web app
+    cbam-report serve [--port 8000]         run the web app (PORT / HOST from the environment when set)
+    cbam-report reset-link EMAIL            print a one-hour password-reset link (when email is not set up)
+    cbam-report start                       for hosting: seed the demo if CBAM_DEMO_PASSWORD is set, then serve
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -94,6 +97,24 @@ def seed_demo(store=None) -> tuple[str, str]:
         return "demo@example.in", "demo-password"
 
 
+def seed_demo_once(password: str) -> None:
+    """On the hosted site: create the demo account (demo@example.in) once, with the given password."""
+    from sqlalchemy import select
+
+    from .app.db import Store, User
+    from .app.main import hash_password
+    store = Store()
+    with store.session() as db:
+        if db.scalar(select(User).where(User.email == "demo@example.in")) is not None:
+            return
+    seed_demo(store)
+    with store.session() as db:
+        u = db.scalar(select(User).where(User.email == "demo@example.in"))
+        u.password_hash = hash_password(password)
+        db.commit()
+    print("demo account created: demo@example.in")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="cbam-report", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -107,8 +128,13 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("out", type=Path)
     sub.add_parser("seed-demo")
     s = sub.add_parser("serve")
-    s.add_argument("--port", type=int, default=8000)
-    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
+    s.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
+    st = sub.add_parser("start")
+    st.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
+    st.add_argument("--host", default=os.environ.get("HOST", "0.0.0.0"))
+    rl = sub.add_parser("reset-link")
+    rl.add_argument("email")
     a = ap.parse_args(argv)
     if a.cmd == "example":
         from .demo import reroller_inputs
@@ -128,9 +154,30 @@ def main(argv: list[str] | None = None) -> int:
         email, pw = seed_demo()
         print(f"demo login: {email} / {pw}")
         return 0
-    if a.cmd == "serve":
+    if a.cmd == "reset-link":
+        from sqlalchemy import select
+
+        from .app.account import make_reset_token, public_url
+        from .app.db import Store, User
+        secret = os.environ.get("CBAM_SECRET")
+        if not secret:
+            print("Set CBAM_SECRET to the site's secret first (the link is signed with it).", file=sys.stderr)
+            return 2
+        with Store().session() as db:
+            user = db.scalar(select(User).where(User.email == a.email.strip().lower()))
+            if user is None:
+                print(f"No account for {a.email}.", file=sys.stderr)
+                return 1
+            print(f"{public_url()}/reset/{make_reset_token(secret, user)}")
+        return 0
+    if a.cmd == "start":
+        if os.environ.get("CBAM_DEMO_PASSWORD"):
+            seed_demo_once(os.environ["CBAM_DEMO_PASSWORD"])
+    if a.cmd in ("serve", "start"):
         import uvicorn
-        uvicorn.run("cbam_platform.app.main:create_app", factory=True, host=a.host, port=a.port)
+        # Behind the host's HTTPS proxy: trust its X-Forwarded-* headers so links and QR codes use https.
+        uvicorn.run("cbam_platform.app.main:create_app", factory=True, host=a.host, port=a.port,
+                    proxy_headers=True, forwarded_allow_ips=os.environ.get("FORWARDED_ALLOW_IPS", "*"))
         return 0
     return 2
 
