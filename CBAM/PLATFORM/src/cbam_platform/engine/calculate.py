@@ -352,9 +352,9 @@ def _process(p: ProductionProcess, country: str, year: int, price: Q, fx: Q, cp_
         dv = ref.default_see(country, cn)
         see_def = calc(f"SEE, EU default for CN {ref.clean_cn(cn)} incl. mark-up", "tCO2e/t",
                        "default x (1 + mark-up)", lambda d, m: d * (1 + m), key="see_defaults", d=dv, m=mk)
-        bm_b_good = ref.benchmark(cn, "B", _default_route(country, cn))
+        bm_b_good = ref.benchmark(cn, "B", _default_route(country, cn), year)
         bm_a_good = (p.column_a_override.q("Column A benchmark (override)") if p.column_a_override
-                     else ref.benchmark(cn, "A", p.own_route))
+                     else ref.benchmark(cn, "A", p.own_route, year))
         sefa_def = calc("SEFA, defaults", "tCO2e/t", "CF x CSCF x BM_B(good)", lambda c, s, b: c * s * b,
                         key="sefa", c=cf, s=cscf, b=bm_b_good)
         sefa_own_default = _sefa("SEFA, own data + default precursor", cf, cscf, bm_a_good, precs, use_actual=False)
@@ -381,7 +381,7 @@ def _precursor(pr: Precursor, al: Q, year: int, mk: Q, mk_switch: Q) -> Precurso
     dv_used = calc(f"{pr.name} SEE at default (with mark-up if switched on)", "tCO2e/t",
                    "default x (1 + mark-up x switch)", lambda d, m, s: d * (1 + m * s), d=dv, m=mk, s=mk_switch)
     route = _default_route(pr.country_of_origin, pr.cn_code)
-    bm_def = ref.benchmark(pr.cn_code, "B", route)
+    bm_def = ref.benchmark(pr.cn_code, "B", route, year)
     sup = pr.supplier
     actual = None
     bm_act = bm_def
@@ -395,7 +395,7 @@ def _precursor(pr: Precursor, al: Q, year: int, mk: Q, mk_switch: Q) -> Precurso
         if sup.sefa_benchmark is not None:
             bm_act = sup.sefa_benchmark.q(f"{pr.name} benchmark reported by supplier")
         elif sup.production_route:
-            bm_act = ref.benchmark(pr.cn_code, "A", sup.production_route)
+            bm_act = ref.benchmark(pr.cn_code, "A", sup.production_route, year)
     return PrecursorResult(pr.name, pr.cn_code, mi_t, mi, dv, dv_used, actual, bool(sup and sup.verified),
                            sup.supplier_name if sup else None, bm_def, bm_act)
 

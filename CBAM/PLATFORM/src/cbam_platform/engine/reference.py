@@ -129,25 +129,35 @@ def benchmark_rows(cn: str) -> list[Benchmark]:
     return rows
 
 
-def benchmark(cn: str, column: str, route: Optional[str]) -> Q:
-    """Benchmark value from Column A (process, used with actual data) or B (whole chain, with defaults)."""
+def benchmark(cn: str, column: str, route: Optional[str], year: Optional[int] = None) -> Q:
+    """Benchmark value from Column A (process, used with actual data) or B (whole chain, with defaults).
+
+    Route letters in the table pick the production route; a suffix (1) applies to 2026-27 and (2) to
+    2028-30, chosen from ``year`` (the earlier period when no year is given).
+    """
+    import re
     rows = benchmark_rows(cn)
     col = column.upper()
     pairs = [(getattr(r, f"col_{col.lower()}"), getattr(r, f"col_{col.lower()}_route")) for r in rows]
     pairs = [(v, rt) for v, rt in pairs if v is not None]
     if not pairs:
         raise ReferenceError_(f"No Column {col} benchmark for CN {cn}.")
-    want = f"({route.strip('()')})" if route else None
-    routed = [p for p in pairs if p[1]]
-    if not routed:  # a single value that does not depend on route
-        value, rt = pairs[0]
-    else:
-        match = [p for p in routed if p[1] == want or p[1].startswith(want or "~")]
+    letters = lambda rt: re.findall(r"\(([A-Z])\)", rt or "")
+    period = lambda rt: (re.findall(r"\((\d)\)", rt or "") or [None])[0]
+    want = route.strip("()") if route else None
+    routed = [p for p in pairs if letters(p[1])]
+    if routed:
+        match = [p for p in routed if want and want in letters(p[1])]
         if not match:
             raise ReferenceError_(
                 f"Column {col} benchmark for CN {cn} depends on the production route "
                 f"({', '.join(p[1] for p in routed)}); route {route or 'not given'} does not match.")
-        value, rt = match[0]
+        pairs = match
+    timed = [p for p in pairs if period(p[1])]
+    if timed:
+        want_period = "2" if (year or 2026) >= 2028 else "1"
+        pairs = [p for p in timed if period(p[1]) == want_period] or timed
+    value, rt = pairs[0]
     return Q.published(f"Benchmark Column {col}, CN {clean_cn(cn)[:8]}{', route ' + rt if rt else ''}", value,
                        "tCO2e/t", BM_TITLE, f"CN {clean_cn(cn)[:8]} Column {col} {rt}".strip())
 

@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% block title %}Order quote{% endblock %}{% block body %}
+<h1>Order quote</h1>
+<p class="muted">Before you quote an EU buyer: what CBAM will cost them on this order with EU default values and with your data, the lowest price you can accept if they ask you to absorb it, and a one-page statement to send with your quotation. Uses this factory's emissions data for {{ year }}, with the CBAM rules of the year the goods clear customs.</p>
+<div class="grid g2">
+<form class="card stack" method="post" action="/f/{{factory.id}}/quote"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="data_year" value="{{year}}">
+<div class="grid g2">
+<label>Quote reference<input name="quote_ref" value="{{q.quote_ref}}"></label>
+<label>Buyer<input name="buyer" value="{{q.buyer}}" placeholder="Company, city"></label>
+<label>Product (CN code)<select name="cn_code">{% for g in factory.goods %}<option value="{{g.cn_code}}" {{ 'selected' if g.cn_code==q.cn_code }}>{{g.cn_code}} {{g.description}}</option>{% endfor %}</select></label>
+<label>Product description<input name="product" value="{{q.product}}"></label>
+<label>Tonnes<input name="tonnes" type="number" step="any" min="0" value="{{q.tonnes}}" required></label>
+<label>Your price, EUR per t (excl. CBAM)<input name="price" type="number" step="any" min="0" value="{{q.price}}" required></label>
+<label>Your floor, EUR per t (cost + minimum margin)<input name="floor" type="number" step="any" min="0" value="{{q.floor}}"></label>
+<label>Incoterm<input name="incoterm" value="{{q.incoterm}}"></label>
+<label>Quarter it clears EU customs<select name="import_quarter">{% for x in quarters %}<option {{ 'selected' if x==q.import_quarter }}>{{x}}</option>{% endfor %}</select></label>
+<label>Certificate price, EUR<input name="certificate_price" type="number" step="any" value="{{q.certificate_price}}"></label>
+<label>Highest SEE you will guarantee, tCO₂e/t<input name="see_ceiling" type="number" step="any" value="{{q.see_ceiling}}"></label>
+<label>Verified data delivered by<input name="verification_by" value="{{q.verification_by}}" placeholder="31 March 2027"></label>
+<label>Quote valid for, days<input name="valid_days" type="number" value="{{q.valid_days or 14}}"></label>
+</div>{% if role != 'viewer' %}<p><button class="green">Work out the quote</button></p>{% endif %}
+{% if price_src %}<p class="small muted">Default certificate price: {{ price_src }}.</p>{% endif %}</form>
+<div>
+{% if f %}
+<div class="card result"><h3 style="margin-top:0">{{ f.q.tonnes|num(0) }} t for {{ f.q.buyer or 'the buyer' }}</h3>
+<table><tr><th></th><th class="n">EU defaults</th><th class="n">Your data, default billets</th><th class="n">Your data + supplier</th></tr>
+<tr><td>tCO₂e per t</td>{% for k in ['defaults','own_default','actual'] %}<td class="n">{{ f.see[k]|num(3) }}</td>{% endfor %}</tr>
+<tr><td>CBAM per t</td>{% for k in ['defaults','own_default','actual'] %}<td class="n">€{{ f.cbam_per_t[k]|num(2) }}</td>{% endfor %}</tr>
+<tr><td><b>CBAM on the order</b></td>{% for k in ['defaults','own_default','actual'] %}<td class="n"><b>€{{ f.cbam_order[k]|num(0) }}</b></td>{% endfor %}</tr>
+<tr><td>If you absorb it, you net per t</td>{% for k in ['defaults','own_default','actual'] %}<td class="n {{ 'bad' if f.net_if_absorbed[k] < f.q.floor_eur_per_t else 'good' }}">€{{ f.net_if_absorbed[k]|num(2) }}</td>{% endfor %}</tr>
+<tr><td>Lowest CBAM-inclusive price</td>{% for k in ['defaults','own_default','actual'] %}<td class="n">€{{ f.walk_away_inclusive[k]|num(2) }}</td>{% endfor %}</tr></table>
+<p>Your verified data saves the buyer <b>€{{ f.saving_order|num(0) }}</b> on this order (€{{ f.saving_per_t|num(2) }} per tonne).</p>
+{% if f.unverified %}<div class="flash err small">ESTIMATE until verified: {{ f.unverified|join('; ') }}.</div>{% endif %}
+<p><a class="btn green" href="/f/{{factory.id}}/quote/{{stamp}}/statement">Buyer statement (PDF, to send)</a> <a class="btn ghost" style="background:#fff;color:#111827" href="/f/{{factory.id}}/quote/{{stamp}}/worksheet">Your worksheet (PDF, internal)</a></p>
+<p class="small muted">The buyer statement carries suggested contract wording on who pays CBAM, what happens if verification fails and who carries a change in the carbon price. It never shows your floor or margins.</p></div>
+{% else %}<div class="card"><p>Fill in the order and press "Work out the quote". The three columns show why your billet supplier's verified data matters: without it, your own clean rolling counts for little.</p></div>{% endif %}
+{% if past %}<div class="card"><h3>Earlier quotes</h3>{% for s in past %}<div class="small">{{ s }} · <a href="/f/{{factory.id}}/quote/{{s}}/statement">statement</a> · <a href="/f/{{factory.id}}/quote/{{s}}/worksheet">worksheet</a></div>{% endfor %}</div>{% endif %}
+</div></div>{% endblock %}

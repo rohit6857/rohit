@@ -24,7 +24,8 @@ from pathlib import Path
 import openpyxl
 
 OUT = Path(__file__).resolve().parents[1] / "src" / "cbam_platform" / "reference"
-SECTORS_KEPT = ("Iron and steel",)
+SECTORS_KEPT = ("Cement", "Fertilisers", "Aluminium", "Hydrogen", "Iron and steel")
+HIGHEST = "Highest (Annex IV)"  # used where no value is published for the country
 
 
 def _num(v):
@@ -39,13 +40,13 @@ def defaults(path: Path) -> int:
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     rows = []
     for ws in wb.worksheets:
-        if ws.title in ("Overview", "Version History", "Annex IV"):
+        if ws.title in ("Overview", "Version History"):
             continue
         country = None
         sector = None
         for i, r in enumerate(ws.iter_rows(values_only=True)):
             if i == 0:
-                country = r[0]
+                country = HIGHEST if ws.title == "Annex IV" else r[0]
                 continue
             if r[0] is None or str(r[0]).startswith("Product CN"):
                 continue
@@ -56,6 +57,10 @@ def defaults(path: Path) -> int:
             if sector not in SECTORS_KEPT:
                 continue
             if str(r[2]).strip().lower() == "see below":
+                continue
+            if ws.title == "Annex IV":   # one value column: the highest default value (total)
+                rows.append(dict(country=country, sector=sector, cn_code=code.replace(" ", ""), description=r[1],
+                                 direct="", indirect="", total=_num(r[2]), route=(r[3] or "").strip()))
                 continue
             rows.append(dict(country=country, sector=sector, cn_code=code.replace(" ", ""), description=r[1],
                              direct=_num(r[2]), indirect=_num(r[3]), total=_num(r[4]),

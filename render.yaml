@@ -1,0 +1,30 @@
+# One-click hosting on Render (https://render.com): New > Blueprint > pick this repository.
+# About USD 7.25 a month: the smallest paid instance (USD 7) + a 1 GB disk for the database and uploads.
+services:
+  - type: web
+    name: cbam-desk
+    runtime: docker
+    region: singapore
+    plan: 0.5c-512mb
+    dockerContext: ./CBAM
+    dockerfilePath: ./CBAM/Dockerfile
+    healthCheckPath: /healthz
+    disk:
+      name: cbam-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: CBAM_SECRET            # signs logins and reset links; keep it secret
+        generateValue: true
+      - key: CBAM_STORAGE
+        value: /data
+      - key: CBAM_HTTPS_ONLY
+        value: "1"
+      - key: CBAM_INVITE_CODE       # private test phase: only people you give this code to can sign up
+        sync: false
+      - key: CBAM_DEMO_PASSWORD     # optional: creates demo@example.in with the worked example, for showing exporters
+        sync: false
+      - key: CBAM_PUBLIC_URL        # e.g. https://cbam-desk.onrender.com, or your own domain later
+        sync: false
+      - key: ANTHROPIC_API_KEY      # optional: reads uploaded bills automatically; without it, data is typed in
+        sync: false

@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}Carbon passport · {{ p.installation_name }}{% endblock %}
+{% block head %}<meta property="og:title" content="Carbon passport: {{ p.installation_name }}"><meta property="og:description" content="{{ p.see_direct }} tCO2e per tonne of {{ p.product }}">{% endblock %}
+{% block body %}<div class="passport">
+<div class="card">
+<div class="muted small">SUPPLIER CARBON PASSPORT · CBAM</div>
+<h1 style="margin:4px 0">{{ p.installation_name }}</h1>
+<div class="muted">{{ p.operator }}{% if p.operator and p.city %} · {% endif %}{{ p.city }}{% if p.country %}, {{ p.country }}{% endif %}</div>
+<p style="margin:16px 0 0">Embedded emissions of {{ p.product or 'the product' }}{% if p.cn_code %} (CN {{ p.cn_code }}){% endif %}</p>
+<div class="see">{{ '%.3f'|format(p.see_direct) }} <span style="font-size:16px;font-weight:400">tCO₂e per tonne</span></div>
+{% if p.see_indirect is not none %}<div class="small">Indirect: {{ p.see_indirect }} tCO₂e per tonne</div>{% endif %}
+<p><span class="tag {{ 'ok' if p.verified else 'no' }}">{{ 'Verification statement on file' if p.verified else 'Self-declared: not yet verified' }}</span></p>
+<table>
+<tr><td>Production route</td><td>{{ p.production_route or 'not stated' }}{% if route_label %}: {{ route_label }}{% endif %}</td></tr>
+<tr><td>Period</td><td>{{ p.period or 'not stated' }}</td></tr>
+<tr><td>Verifier</td><td>{{ p.verifier_name or '—' }}{% if p.verification_date %}, {{ p.verification_date }}{% endif %}</td></tr>
+<tr><td>Statement reference</td><td>{{ p.statement_ref or '—' }}</td></tr>
+<tr><td>Last updated</td><td>{{ p.updated_at.strftime('%d %b %Y') if p.updated_at else '' }}</td></tr>
+{% if p.show_contact and p.contact %}<tr><td>Contact</td><td>{{ p.contact }}</td></tr>{% endif %}
+</table>
+{% if est %}<p class="small" style="margin-top:12px">For 1 tonne of this product imported into the EU in 2027, CBAM costs about <b>€{{ est.actual.cost_per_t|num(2) }}</b> with this figure against <b>€{{ est.defaults.cost_per_t|num(2) }}</b> with the EU default value (€{{ est.price|num(2) }} per certificate). Goods made from it carry their own emissions on top.</p>{% endif %}
+{% if not p.verified %}<p class="small bad">Until an accredited verifier has verified this figure, an EU declarant must use the default value.</p>{% endif %}
+<p><a class="btn wa" href="{{ share }}" target="_blank" rel="noopener">Share on WhatsApp</a> <a class="small" href="/p/{{p.token}}/data.json">Data (JSON)</a></p>
+<p class="small muted">Exporters: add this supplier in your CBAM Desk workspace under Suppliers, "Use a carbon passport", with this link.</p>
+</div>
+<div class="card" style="text-align:center"><img class="qr" src="/p/{{p.token}}/qr.svg" alt="QR code"><div class="small muted">{{ url }}</div></div>
+<p class="small muted" style="text-align:center">What stays private: the supplier's costs, production volumes and customers. <a href="/check">Free CBAM cost check</a></p>
+</div>{% endblock %}

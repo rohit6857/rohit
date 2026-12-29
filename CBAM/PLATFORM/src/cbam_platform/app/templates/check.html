@@ -1,0 +1,53 @@
+{% extends "base.html" %}{% set active='check' %}{% block title %}CBAM cost check{% endblock %}{% block body %}
+<h1>CBAM cost check</h1>
+<p class="muted">What your EU buyer pays in CBAM on one shipment. Free, no sign-up. The link to this page keeps your figures, so you can share it.</p>
+<div class="grid g2">
+<form class="card stack" method="get" action="/check">
+<label>Product (CN code or words like "bolts", "rebar", "urea")<input name="cn" id="cn" value="{{form.cn}}" list="cnlist" autocomplete="off" required placeholder="7214 20 00"></label>
+<datalist id="cnlist"></datalist>
+<div class="grid g2">
+<label>Tonnes in the shipment<input name="t" type="number" step="any" min="0" value="{{form.t or 100}}" required></label>
+<label>Country of origin<select name="country">{% for c in countries %}<option {{ 'selected' if c==form.country }}>{{c}}</option>{% endfor %}</select></label>
+<label>Quarter it clears EU customs<select name="quarter">{% for q in quarters %}<option {{ 'selected' if q==form.quarter }}>{{q}}</option>{% endfor %}</select></label>
+<label>Certificate price, EUR (blank = official)<input name="price" type="number" step="any" value="{{form.price}}"></label>
+</div>
+<details {{ 'open' if form.see }}><summary><b>Add your own emissions data</b> (from your emissions report)</summary>
+<div class="grid g2">
+<label>Direct emissions, tCO₂e per tonne<input name="see" type="number" step="any" min="0" value="{{form.see}}"></label>
+<label>Indirect, tCO₂e per tonne (cement, fertilisers)<input name="see_ind" type="number" step="any" min="0" value="{{form.see_ind}}"></label>
+<label>Production route<select name="route"><option value="">as in the default value</option>{% for r in routes %}<option value="{{r.code}}" {{ 'selected' if r.code==form.route }}>{{r.code}}: {{r.label}}</option>{% endfor %}</select></label>
+<label>Verified by an accredited verifier?<select name="verified"><option value="">Not yet</option><option value="1" {{ 'selected' if form.verified=='1' }}>Yes</option></select></label>
+</div></details>
+<details><summary>More</summary><div class="grid g2">
+<label>Carbon price paid in origin, EUR/tCO₂e<input name="cpp" type="number" step="any" min="0" value="{{form.cpp}}"></label>
+<label>Buyer's total CBAM imports a year, t<input name="annual" type="number" step="any" min="0" value="{{form.annual}}"></label></div></details>
+<p><button class="green">Work it out</button></p></form>
+<div>
+{% if est %}
+<div class="card result">
+<div class="muted small">{{ est.sector }} · CN {{ est.cn_code }} · {{ est.description[:140] }}</div>
+<div class="grid g2" style="margin-top:10px">
+<div><div class="muted">With EU default values</div><div class="big bad">€{{ est.defaults.cost_total|num(0) }}</div><div class="small">€{{ est.defaults.cost_per_t|num(2) }} per tonne · {{ est.defaults.certificates_total|num(1) }} certificates</div></div>
+{% if est.actual %}<div><div class="muted">{{ est.actual.title }}</div><div class="big good">€{{ est.actual.cost_total|num(0) }}</div><div class="small">€{{ est.actual.cost_per_t|num(2) }} per tonne</div></div>{% endif %}
+</div>
+{% if est.actual %}<p><b>Your data saves your buyer €{{ est.saving_total|num(0) }}</b> on this shipment{% if not est.actual_verified %}, once it is verified{% endif %}.</p>{% else %}<p class="small">Add your own emissions data to see how much lower it could be.</p>{% endif %}
+{% for w in est.warnings %}<div class="flash err small">{{ w }}</div>{% endfor %}
+{% if share %}<p><a class="btn wa" href="{{share}}" target="_blank" rel="noopener">Share on WhatsApp</a></p>{% endif %}
+</div>
+<div class="card"><h3>How it was worked out</h3>
+{% for sc in [est.defaults, est.actual] if sc %}<b>{{ sc.title }}</b><div class="scroll"><table class="steps">
+{% for s in sc.steps %}<tr><td>{{ s.label }}</td><td class="small muted">{{ s.working }}</td><td class="n">{{ s.value|num(4) }}</td><td class="small">{{ s.unit }}</td></tr>{% endfor %}</table></div>{% endfor %}
+<p class="small muted">Certificate price €{{ est.price|num(2) }} ({{ est.price_source }}). CBAM factor {{ est.cbam_factor }}, mark-up {{ (est.markup*100)|round|int }}% for {{ est.year }}. Default value from {{ est.default_from }}.</p>
+{% for n in est.notes %}<p class="small muted">{{ n }}</p>{% endfor %}</div>
+<div class="card"><h3>Cost per tonne each year to 2034</h3><p class="small muted">Same certificate price; free allocation falls to zero by 2034 and the mark-up on default values rises.</p>
+<div class="scroll"><table><tr><th>Year</th><th class="n">Defaults €/t</th>{% if est.actual %}<th class="n">Your data €/t</th>{% endif %}<th class="n">CBAM factor</th></tr>
+{% for p in path %}<tr><td>{{p.year}}</td><td class="n">{{ p.defaults|num(2) }}</td>{% if est.actual %}<td class="n">{{ p.actual|num(2) }}</td>{% endif %}<td class="n">{{ p.cbam_factor }}</td></tr>{% endfor %}</table></div></div>
+{% else %}<div class="card"><p>Type a CN code or a product, the tonnes and the quarter. You get the EU buyer's CBAM bill with EU default values, and with your own data if you have it.</p>
+<p class="small muted">Covers every CBAM good: iron and steel (including fasteners and other articles of chapter 73), aluminium, cement, fertilisers and hydrogen.</p></div>{% endif %}
+</div></div>
+<script>
+const cn=document.getElementById('cn'),dl=document.getElementById('cnlist');let tm;
+cn.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(async()=>{if(cn.value.length<2)return;
+const r=await fetch('/api/goods?q='+encodeURIComponent(cn.value));const hits=await r.json();
+dl.innerHTML='';for(const h of hits){const o=document.createElement('option');o.value=h.cn_code;o.label=h.cn_code+' '+h.description.slice(0,90);o.textContent=o.label;dl.appendChild(o);}},250)});
+</script>{% endblock %}

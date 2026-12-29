@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% block body %}<div class="auth card"><h1>Create an account</h1>
 <form method="post" action="/signup"><input type="hidden" name="csrf" value="{{csrf}}">
+{% if invite_required() %}<p><label>Invite code<br><input name="invite" required style="width:100%" autocomplete="off"></label><br><span class="small muted">We are testing with a few exporters. Ask us for a code.</span></p>{% endif %}
 <p><label>Your name<br><input name="name" style="width:100%"></label></p>
 <p><label>Email<br><input name="email" type="email" required style="width:100%"></label></p>
 <p><label>Password (8+ characters)<br><input name="password" type="password" minlength="8" required style="width:100%"></label></p>

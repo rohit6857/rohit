@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% set active='rules' %}{% block title %}EU CBAM rules applied{% endblock %}{% block body %}
+<h1>The EU rules this tool applies</h1>
+<p class="muted">Rule set: {{ r.rule_set }} Checked on {{ r.checked_on }}. Default values and benchmarks were loaded from the Commission's own workbooks on {{ src.retrieved }} ({{ src.default_values.rows }} default values, {{ src.benchmarks.rows }} benchmarks).</p>
+<div class="card"><h2>1. Which goods, and which emissions count</h2>
+<div class="scroll"><table><tr><th>Sector</th><th>CN codes</th><th>Indirect emissions count?</th><th>50 t de minimis applies?</th><th>Mark-up on default values</th></tr>
+{% for s, pre in r.sectors.cn_prefixes.items() %}<tr><td>{{ s }}</td><td>{{ pre|join(', ') }}</td><td>{{ 'Yes' if r.sectors.indirect_counted[s] else 'No, direct only' }}</td><td>{{ 'Yes' if r.sectors.de_minimis_applies[s] else 'No' }}</td>
+<td>{% for y, v in r.sectors.default_markup[s].items() %}{{ y }}: {{ (v*100)|round(1) }}%{% if not loop.last %} · {% endif %}{% endfor %}{% if s != 'Electricity' %} (and after){% endif %}</td></tr>{% endfor %}</table></div>
+<p class="small muted">{{ r.sectors._source }}</p></div>
+<div class="card"><h2>2. The calculation</h2>
+<pre class="small">embedded emissions (SEE)   actual: from the operator's verified emissions report
+                           default: country value (Annex I), or the highest value (Annex IV) where none
+                           x (1 + mark-up for the year)
+free allocation (SEFA)     = CBAM factor x CSCF x benchmark   (Column B with default values,
+                             Column A + precursors' benchmarks with actual data)
+carbon price paid          deducted (Art. 9)
+certificates per tonne     = max(0, SEE - SEFA - deduction)
+CBAM cost                  = certificates x certificate price</pre>
+<p class="small">Production routes in the benchmark table: {% for k, v in routes.items() %}<b>{{k}}</b> {{v}}{% if not loop.last %}; {% endif %}{% endfor %}. Where a benchmark carries (1) it applies to 2026-27, (2) to 2028-30.</p>
+<p class="small muted">The full factory calculation (fuels, process materials, precursors, stocks, attribution) follows Commission Guidance No. 3 eq. 55-63 and Impl. Reg. 2025/2547: see the factory's "how every number was worked out" page.</p></div>
+<div class="card"><h2>3. CBAM factor (share of free allocation still given)</h2>
+<div class="scroll"><table><tr>{% for y in r.cbam_factor["values"] %}<th class="n">{{y}}</th>{% endfor %}</tr><tr>{% for y, v in r.cbam_factor["values"].items() %}<td class="n">{{ (v*100)|round(1) }}%</td>{% endfor %}</tr></table></div>
+<p class="small muted">{{ r.cbam_factor.source }}. Cross-sectoral correction factor: 1.0 (preliminary, Guidance No. 4).</p></div>
+<div class="card"><h2>4. Certificate price</h2>
+<table><tr><th>Quarter</th><th class="n">EUR per certificate</th></tr>{% for q, v in r.certificate_price_eur["values"].items() %}<tr><td>{{q}}</td><td class="n">{{ v|num(2) }}</td></tr>{% endfor %}
+{% for q, v in r.certificate_price_eur.pending.items() %}<tr><td>{{q}}</td><td class="muted small">{{ v }}</td></tr>{% endfor %}</table>
+<p class="small">{{ r.deadlines.price_2026 }}. {{ r.deadlines.price_2027 }}.</p><p class="small muted">{{ r.certificate_price_eur.source }}</p></div>
+<div class="card"><h2>5. Deadlines and obligations</h2><ul>
+<li>{{ r.deadlines.first_declaration }}</li><li>{{ r.deadlines.certificate_sales_start }}</li><li>{{ r.deadlines.quarterly_holding }}</li>
+<li>De minimis: {{ r.de_minimis_t_per_year.value }} t a year per importer ({{ r.de_minimis_t_per_year.source }})</li>
+<li>Only an accredited verifier can verify actual emissions; unverified data cannot be declared.</li></ul>
+<p class="small muted">{{ r.deadlines._source }}</p></div>
+<div class="card"><h2>6. Carbon price paid in the country of origin</h2><p>{{ r.carbon_price_paid._source }}</p></div>
+<div class="card"><h2>7. Not covered</h2><p class="small">Electricity as a CBAM good (priced per MWh with Annex III values, not exported from India to the EU). Automatic filling of the Commission's official communication template (the field map is in the Excel output). Goods added by the proposed downstream extension, which is not law yet.</p></div>
+{% endblock %}

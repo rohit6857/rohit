@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% set active='passports' %}{% block title %}Carbon passports{% endblock %}{% block body %}
+<h1>Supplier carbon passport</h1>
+<p class="muted">For billet makers and other suppliers: enter your emissions per tonne once, then share one link or QR code with every exporter you sell to. It shows your emissions, route and verification status. Your costs, production and customers stay private.</p>
+{% macro fields(p) %}
+<div class="grid g3 stack">
+<label>Installation name<input name="installation_name" value="{{p.installation_name if p}}" required></label>
+<label>Company (operator)<input name="operator" value="{{p.operator if p}}"></label>
+<label>City<input name="city" value="{{p.city if p}}"></label>
+<label>Country<input name="country" value="{{p.country if p else 'India'}}"></label>
+<label>Product<input name="product" value="{{p.product if p}}" placeholder="MS billets 100x100"></label>
+<label>CN code<input name="cn_code" value="{{p.cn_code if p}}" placeholder="7207 11 14"></label>
+<label>Production route<select name="production_route"><option value="">not stated</option>{% for k, v in routes.items() %}<option value="{{k}}" {{ 'selected' if p and p.production_route==k }}>{{k}}: {{v}}</option>{% endfor %}</select></label>
+<label>Period the figure covers<input name="period" value="{{p.period if p}}" placeholder="Apr 2025 - Mar 2026"></label>
+<label>Embedded emissions, direct (tCO₂e per t)<input name="see_direct" type="number" step="any" min="0" value="{{p.see_direct if p}}" required></label>
+<label>Indirect (only cement, fertilisers)<input name="see_indirect" type="number" step="any" min="0" value="{{p.see_indirect if p and p.see_indirect is not none}}"></label>
+<label>Verifier (accredited)<input name="verifier_name" value="{{p.verifier_name if p}}"></label>
+<label>Verification statement reference<input name="statement_ref" value="{{p.statement_ref if p}}"></label>
+<label>Verification date<input name="verification_date" value="{{p.verification_date if p}}"></label>
+<label>Verification statement (PDF)<input type="file" name="statement" accept="application/pdf"></label>
+<label>Contact (phone or email)<input name="contact" value="{{p.contact if p}}"></label>
+<label>Show contact on the passport?<select name="show_contact"><option value="">No</option><option value="1" {{ 'selected' if p and p.show_contact }}>Yes</option></select></label>
+</div>{% endmacro %}
+{% for p in passports if p.active %}<div class="card" id="p{{p.id}}">
+<div class="grid g2"><div><h2 style="margin-top:0">{{ p.installation_name }} <span class="tag {{ 'ok' if p.verified else 'no' }}">{{ 'verification statement on file' if p.verified else 'self-declared' }}</span></h2>
+<p><b>{{ p.see_direct }}</b> tCO₂e per tonne of {{ p.product or 'product' }} · opened {{ p.views }} times</p>
+<p><input value="{{ base_url }}/p/{{ p.token }}" size="40" readonly onclick="this.select()"> <a href="/p/{{p.token}}" target="_blank">Open</a></p>
+<p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text={{ ('Our carbon passport for CBAM: ' ~ base_url ~ '/p/' ~ p.token)|urlencode }}">Send on WhatsApp</a></p></div>
+<div><img class="qr" src="/p/{{p.token}}/qr.svg" alt="QR code for the passport"><div class="small muted">Print it on invoices and test certificates.</div></div></div>
+<details><summary>Edit</summary><form method="post" action="/passports/{{p.id}}" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{csrf}}">{{ fields(p) }}
+<button>Save</button> <button class="ghost" name="action" value="delete" onclick="return confirm('Take this passport down? The link will stop working.')">Take down</button></form></details>
+</div>{% endfor %}
+<div class="card"><h2 style="margin-top:0">New passport</h2>
+<form method="post" action="/passports" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{csrf}}">{{ fields(None) }}<button class="green">Create passport</button></form>
+<p class="small muted">"Verification statement on file" means you named an accredited verifier and uploaded the statement. We do not check the statement; your customers' verifier will.</p></div>
+{% endblock %}
