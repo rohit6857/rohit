@@ -2,6 +2,7 @@
 
     cbam-report example OUT_DIR             reports for the worked example (TMT rebar, Ludhiana)
     cbam-report calc INPUTS.json OUT_DIR    reports from a saved ReportInputs JSON
+    cbam-report quote-example OUT_DIR       sample order quote (exporter worksheet + buyer CBAM cost statement)
     cbam-report seed-demo                   create a demo login and factory filled from the worked example
     cbam-report serve [--port 8000]         run the web app
 """
@@ -99,6 +100,8 @@ def main(argv: list[str] | None = None) -> int:
     e = sub.add_parser("example")
     e.add_argument("out", type=Path)
     e.add_argument("--workbook-benchmarks", action="store_true", help="use the workbook's benchmark placeholders")
+    qe = sub.add_parser("quote-example", help="sample order quote: exporter worksheet + buyer CBAM cost statement")
+    qe.add_argument("out", type=Path)
     c = sub.add_parser("calc")
     c.add_argument("inputs", type=Path)
     c.add_argument("out", type=Path)
@@ -111,6 +114,13 @@ def main(argv: list[str] | None = None) -> int:
         from .demo import reroller_inputs
         return _print(generate_reports(reroller_inputs(EXAMPLE, workbook_benchmarks=a.workbook_benchmarks), a.out,
                                        documents=[EXAMPLE], stem="example"))
+    if a.cmd == "quote-example":
+        from .reports.quote import build_sample
+        w, b, f = build_sample(EXAMPLE, a.out)
+        print(f"CBAM on {f.q.tonnes:,.0f} t: EUR {f.cbam_order['actual']:,.0f} with own data, "
+              f"EUR {f.cbam_order['defaults']:,.0f} on EU defaults (saving EUR {f.saving_order:,.0f})")
+        print(f"wrote {w}\n      {b}")
+        return 0
     if a.cmd == "calc":
         inputs = ReportInputs.model_validate(json.loads(a.inputs.read_text()))
         return _print(generate_reports(inputs, a.out, stem=a.inputs.stem))
